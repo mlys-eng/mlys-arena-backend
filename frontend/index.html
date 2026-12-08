@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLYS Elite Series — Clash of Clans Tournament</title>
+  <style>
+    /* [RESET] Ensure consistent sizing across all elements */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* [BASE-LAYOUT] Full-viewport dark base styling */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #060504;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    /* [ANIM-FLOAT] Gentle vertical floating motion for logo */
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) rotateZ(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotateZ(0.8deg);
+      }
+    }
+
+    /* [ANIM-HALO] Soft pulsing glow behind the logo */
+    @keyframes haloPulse {
+      0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.95);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.07);
+      }
+    }
+
+    /* [HERO-STAGE] Full-screen responsive stage with arena background */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 175, 15, 0.16) 0%, rgba(12, 9, 5, 0.64) 56%, #050507 100%),
+        url("./arena-bg.png") center center / cover no-repeat;
+    }
+
+    /* [3D-CANVAS] Background 3D scene mount layer */
+    #arena-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* [TOP-BAR] Clean responsive navigation header */
+    .top-bar {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(14px, 2vw, 24px) clamp(16px, 3vw, 36px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* [BRAND-LEFT] Left side brand badge */
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      font-size: clamp(15px, 1.5vw, 19px);
+      color: #f5d36c;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffbf1a;
+      box-shadow: 0 0 12px rgba(255, 191, 26, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* [TOP-NAV] Top navigation links */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 28px);
+      font-size: clamp(13px, 1.3vw, 15px);
+    }
+
+    .top-nav a:not(.top-register-btn) {
+      color: #e9e4da;
+      text-decoration: none;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .top-nav a:not(.top-register-btn):hover {
+      color: #ffd43b;
+    }
+
+    /* [TOP-REG-BTN] Top header Register button pointing to register.html */
+    .top-register-btn {
+      padding: clamp(8px, 0.85vw, 10px) clamp(14px, 1.4vw, 19px);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffe259 0%, #d89500 100%);
+      color: #090806;
+      font-weight: 900;
+      font-size: clamp(11px, 1.05vw, 13px);
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 196, 20, 0.35);
+    }
+
+    /* [HERO-CENTER] 3D perspective stage for logo and title block */
+    .hero-center {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 20px 34px;
+      perspective: 1100px;
+    }
+
+    .presents-tag {
+      font-size: clamp(12px, 1.25vw, 15px);
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #efe6d6;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [3D-LOGO] Balanced 3D crest container */
+    .logo-3d-stage {
+      position: relative;
+      width: clamp(185px, 21vw, 240px);
+      height: clamp(185px, 21vw, 240px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      perspective: 900px;
+    }
+
+    .logo-3d-halo {
+      position: absolute;
+      width: 86%;
+      height: 86%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 205, 40, 0.42) 0%, rgba(255, 105, 0, 0.16) 52%, rgba(0, 0, 0, 0) 76%);
+      filter: blur(12px);
+      animation: haloPulse 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .logo-3d-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      animation: logoFloat 4.2s ease-in-out infinite;
+    }
+
+    .logo-3d-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: translateZ(28px);
+      filter:
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.96))
+        drop-shadow(0 0 22px rgba(255, 195, 35, 0.42));
+      user-select: none;
+    }
+
+    .logo-3d-fallback {
+      display: none;
+      padding: 18px 28px;
+      border-radius: 16px;
+      border: 2px solid #ffcf33;
+      background: radial-gradient(circle, #2a1d0b 0%, #0d0b08 100%);
+      color: #ffd43b;
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      transform: translateZ(24px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 195, 35, 0.35);
+    }
+
+    /* [3D-TITLE-WRAP] Tilts slightly in 3D with pointer */
+    .title-3d-group {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+
+    /* [3D-TEXT] Extruded multi-layer gold 3D typography */
+    .series-title {
+      margin: 0;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(40px, 5.6vw, 68px);
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      line-height: 1.05;
+      color: #ffe23a;
+      text-transform: uppercase;
+      transform: translateZ(22px);
+      text-shadow:
+        0 1px 0 #d99600,
+        0 2px 0 #b87800,
+        0 3px 0 #945b00,
+        0 4px 0 #6e3f00,
+        0 5px 0 #4a2800,
+        0 10px 18px rgba(0, 0, 0, 0.95),
+        0 0 30px rgba(255, 190, 0, 0.48);
+    }
+
+    .tournament-sub {
+      margin: 10px 0 14px;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(19px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      transform: translateZ(14px);
+      text-shadow:
+        0 1px 0 #8a7b62,
+        0 2px 0 #42392b,
+        0 6px 14px rgba(0, 0, 0, 0.98),
+        0 0 16px rgba(255, 210, 90, 0.22);
+    }
+
+    .season-pill {
+      display: inline-block;
+      padding: clamp(7px, 0.85vw, 10px) clamp(20px, 2.3vw, 28px);
+      border-radius: 6px;
+      border-top: 1px solid #fff099;
+      background: linear-gradient(180deg, #ffe55c 0%, #dc9600 100%);
+      color: #090806;
+      font-size: clamp(14px, 1.45vw, 17px);
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      transform: translateZ(18px);
+      box-shadow:
+        0 4px 0 #7a4b00,
+        0 10px 22px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(255, 195, 20, 0.35);
+    }
+
+    .powered-by {
+      margin-top: 14px;
+      font-size: clamp(13px, 1.3vw, 15px);
+      color: #e6dfd2;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [COUNTDOWN] Tournament countdown timer cards */
+    .countdown-grid {
+      display: flex;
+      gap: clamp(10px, 1.5vw, 15px);
+      margin-top: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cd-card {
+      min-width: clamp(68px, 8.5vw, 88px);
+      padding: clamp(10px, 1.1vw, 13px) clamp(12px, 1.3vw, 15px);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(24, 19, 13, 0.92) 0%, rgba(10, 8, 6, 0.94) 100%);
+      border: 1px solid rgba(255, 204, 51, 0.38);
+      box-shadow:
+        0 4px 0 rgba(45, 28, 0, 0.85),
+        0 10px 22px rgba(0, 0, 0, 0.8);
+    }
+
+    .cd-card strong {
+      display: block;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 800;
+      color: #ffd43b;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(255, 180, 0, 0.3);
+    }
+
+    .cd-card span {
+      display: block;
+      margin-top: 3px;
+      font-size: clamp(10px, 0.95vw, 11px);
+      color: #c2bcb0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* [CTA-ROW] Primary call-to-action buttons row */
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .btn-gold,
+    .btn-dark {
+      padding: clamp(12px, 1.25vw, 14px) clamp(22px, 2.4vw, 28px);
+      border-radius: 7px;
+      font-size: clamp(13px, 1.25vw, 14px);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-gold {
+      border-top: 1px solid #fff099;
+      background: linear-gradient(180deg, #ffe259 0%, #d89500 100%);
+      color: #090806;
+      box-shadow:
+        0 4px 0 #7a4b00,
+        0 8px 22px rgba(255, 196, 20, 0.35);
+    }
+
+    .btn-dark {
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0.94) 0%, rgba(11, 10, 8, 0.96) 100%);
+      color: #f3efe6;
+      border: 1px solid rgba(255, 212, 59, 0.4);
+      box-shadow:
+        0 4px 0 rgba(12, 10, 8, 0.95),
+        0 8px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-gold:hover,
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    /* [MOBILE-SCALE] Responsive sizing for mobile screens */
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 14px 16px;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .top-nav {
+        gap: 12px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .logo-3d-stage {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 14px;
+      }
+
+      .presents-tag {
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .series-title {
+        font-size: 44px;
+        line-height: 1.05;
+      }
+
+      .tournament-sub {
+        font-size: 21px;
+        letter-spacing: 1.5px;
+      }
+
+      .season-pill {
+        font-size: 15px;
+        padding: 8px 22px;
+      }
+
+      .powered-by {
+        font-size: 13px;
+        padding: 0 8px;
+      }
+
+      .cd-card {
+        min-width: 70px;
+        padding: 10px 10px;
+      }
+
+      .cd-card strong {
+        font-size: 23px;
+      }
+
+      .cd-card span {
+        font-size: 10px;
+      }
+
+      .cta-row {
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .btn-gold,
+      .btn-dark {
+        flex: 1 1 145px;
+        padding: 14px 18px;
+        font-size: 13px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-stage">
+    <div id="arena-3d-canvas"></div>
+
+    <!-- [TOP-HEADER] Brand and navigation links -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <span class="brand-dot"></span>
+        <span>MALAYALEES</span>
+      </div>
+
+      <nav class="top-nav">
+        <a href="./rules.html#entry-process">How to Join</a>
+        <a href="./bracket.html">Bracket</a>
+        <a href="./rules.html">Rules</a>
+        <!-- [NAV-REGISTER-LINK] Goes directly to separate register.html page -->
+        <a href="./register.html" class="top-register-btn">Register</a>
+      </nav>
+    </header>
+
+    <!-- [HERO-MAIN] Center 3D logo, title, countdown, and action buttons -->
+    <main class="hero-center">
+      <div class="presents-tag">MALAYALEES PRESENTS</div>
+
+      <div class="logo-3d-stage" id="logo-3d-stage">
+        <div class="logo-3d-halo"></div>
+        <div class="logo-3d-card" id="logo-3d-card">
+          <img
+            id="mlys-logo-img"
+            src="./mlys-logo.png"
+            alt="MLYS Logo"
+            onerror="handleLogoFallback(this)"
+          />
+          <div class="logo-3d-fallback" id="logo-3d-fallback">MLYS</div>
+        </div>
+      </div>
+
+      <div class="title-3d-group" id="title-3d-group">
+        <h1 class="series-title" id="series-title">MLYS ELITE SERIES</h1>
+        <div class="tournament-sub" id="tournament-sub">CLASH OF CLANS TOURNAMENT</div>
+        <div class="season-pill" id="season-pill">SEASON 1</div>
+      </div>
+
+      <div class="powered-by" id="powered-by">Powered by Aanapara Brothers Gaming Community</div>
+
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-card"><strong id="cd-days">05</strong><span>Days</span></div>
+        <div class="cd-card"><strong id="cd-hours">21</strong><span>Hours</span></div>
+        <div class="cd-card"><strong id="cd-mins">32</strong><span>Mins</span></div>
+        <div class="cd-card"><strong id="cd-secs">21</strong><span>Secs</span></div>
+      </div>
+
+      <div class="cta-row">
+        <!-- [HERO-REGISTER-BTN] Opens separate register.html registration page -->
+        <a href="./register.html" class="btn-gold">Register Now</a>
+        <a href="./rules.html" class="btn-dark">Official Rules</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // [TARGET-TIME] Tournament kickoff timestamp
+    const targetTime = new Date("2026-12-15T19:00:00+05:30").getTime();
+
+    // [LOGO-FALLBACK] Fallback image and text if primary logo fails
+    function handleLogoFallback(img) {
+      if (!img.dataset.triedAlt) {
+        img.dataset.triedAlt = "1";
+        img.src = "./Team-02-YODHA.png";
+        return;
+      }
+      img.style.display = "none";
+      const fallback = document.getElementById("logo-3d-fallback");
+      if (fallback) fallback.style.display = "block";
+    }
+
+    // [3D-PARALLAX] Tilt both logo and title stack smoothly with pointer
+    const logoCard = document.getElementById("logo-3d-card");
+    const titleGroup = document.getElementById("title-3d-group");
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+        const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+
+        if (logoCard) {
+          logoCard.style.transform = `rotateX(${(-ny * 15).toFixed(2)}deg) rotateY(${(nx * 19).toFixed(2)}deg)`;
+        }
+        if (titleGroup) {
+          titleGroup.style.transform = `rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
+        }
+      },
+      { passive: true }
+    );
+
+    // [COUNTDOWN-TIMER] Update days, hours, minutes, and seconds every second
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+  <script type="module">
+    // [ARENA-3D-INIT] Mount 3D arena background scene
+    import { ArenaScene } from "./arena3d.js";
+    new ArenaScene("arena-3d-canvas").mount();
+  </script>
+</body>
+</html>

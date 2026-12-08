@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Tournament Bracket — MLYS Elite Series Season 1</title>
+  <style>
+    /* [RESET] Normalize box model across all elements */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* [ANIM-PAGE] Flicker-free fade-in on arrival */
+    @keyframes pageFade {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+
+    /* [ANIM-TITLE] Pulsing golden glow on main tournament heading */
+    @keyframes titleGlow {
+      0%, 100% {
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 0 18px rgba(255, 130, 15, 0.45);
+      }
+      50% {
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 1), 0 0 34px rgba(255, 205, 45, 0.75);
+      }
+    }
+
+    /* [ANIM-LIVE-DOT] Pulsing indicator dot for live status */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.65; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* [ANIM-CLICK-RIPPLE] Gold ripple animation on pointer click */
+    @keyframes clickRippleAnim {
+      0% { width: 10px; height: 10px; opacity: 0.95; border-width: 3px; }
+      100% { width: 92px; height: 92px; opacity: 0; border-width: 1px; }
+    }
+
+    /* [BODY-BASE] Full-viewport dark base behind transparent glass layers */
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #070505;
+      color: #f4f4f6;
+      padding: 18px 14px 56px;
+      overflow-x: hidden;
+      animation: pageFade 0.35s ease-out forwards;
+    }
+
+    /* [BG-VIDEO-WRAP] Looping knight battle background video */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.76) contrast(1.08);
+    }
+
+    /* [BG-VIDEO-OVERLAY] Light veil with darkened bottom-right corner */
+    .bg-video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 97% 97%, rgba(4, 3, 3, 0.98) 0%, rgba(4, 3, 3, 0.88) 10%, rgba(4, 3, 3, 0.35) 24%, rgba(7, 5, 5, 0) 44%),
+        radial-gradient(circle at 50% 18%, rgba(255, 195, 40, 0.1) 0%, rgba(7, 5, 5, 0.28) 78%),
+        linear-gradient(180deg, rgba(10, 6, 4, 0.14) 0%, rgba(7, 5, 5, 0.34) 100%);
+    }
+
+    /* [CORNER-DARK-MASK] Extra dark corner fade over bottom-right logo */
+    .corner-dark-mask {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 155px;
+      height: 100px;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 100% 100%, rgba(5, 4, 4, 0.98) 0%, rgba(5, 4, 4, 0.84) 50%, rgba(5, 4, 4, 0) 100%);
+    }
+
+    /* [CLICK-RIPPLE-RING] Visual ring spawned at pointer click coordinates */
+    .click-ripple-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 2px solid #ffd84d;
+      box-shadow: 0 0 16px rgba(255, 204, 51, 0.65);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* [WRAP] Main content container */
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* [TOP-BAR] Top navigation bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* [GLASS-BTN] High-transparency gold-bordered button */
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(18, 13, 9, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 195, 50, 0.65);
+      color: #ffd84d;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 145, 20, 0.24);
+      border-color: #ffe566;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #ffdf4d 0%, #d96b00 100%);
+      color: #090806;
+      border: none;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(255, 125, 10, 0.35);
+    }
+
+    /* [HEADER] Tournament championship title block */
+    .head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(20, 12, 8, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 195, 50, 0.78);
+      color: #ffd84d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    .head .presents {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      color: #f7f1e5;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    .head h1 {
+      margin: 0;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      font-size: clamp(28px, 4.4vw, 48px);
+      color: #ffe23a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: titleGlow 3.2s ease-in-out infinite;
+    }
+
+    .head p {
+      margin: 4px 0 0;
+      color: #f2ece0;
+      font-size: 13px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [STATS-STRIP] Compact transparent stats pills */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(18, 13, 9, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 195, 50, 0.58);
+      font-size: 12px;
+      color: #f2ece0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .stat-pill strong {
+      color: #ffd43b;
+    }
+
+    /* [CHAMPION-BANNER] Compact transparent champion banner */
+    .champion-banner {
+      max-width: 740px;
+      margin: 0 auto 18px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(38, 24, 11, 0.28) 0%, rgba(12, 9, 7, 0.36) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 205, 55, 0.74);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .finalists-line {
+      font-size: 12.5px;
+      color: #f2ece0;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98);
+    }
+
+    .champ-line {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffe885;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [GLASS-CARD] High-transparency glass container */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 14, 9, 0.26) 0%, rgba(10, 8, 7, 0.34) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 195, 50, 0.58);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    /* [BRACKET-BOARD] Compact transparent horizontal bracket board */
+    .bracket-board {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow-x: auto;
+      padding: 14px 10px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 11, 7, 0.22) 0%, rgba(9, 7, 6, 0.3) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 195, 50, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* [ROUND-COLUMN] Compact round column width */
+    .round-col {
+      position: relative;
+      min-width: 236px;
+      flex: 1 0 236px;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px;
+    }
+
+    /* [ROUND-PILL] Compact round header badge */
+    .round-header-pill {
+      margin: 0 auto 12px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #ffe259 0%, #d88900 100%);
+      color: #090806;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(255, 175, 20, 0.3);
+    }
+
+    /* [PAIR-GROUP] Connects 2 matches in current round into 1 match in next round */
+    .round-pairs-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+    }
+
+    .bracket-pair-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* [BRACKET-ELBOW] True tournament bracket connector bracket (]) joining pair to next round */
+    .round-col:not(:last-child) .bracket-pair-group.has-sibling::after {
+      content: "";
+      position: absolute;
+      top: 25%;
+      bottom: 25%;
+      right: -12px;
+      width: 12px;
+      border-top: 2px solid rgba(255, 212, 75, 0.85);
+      border-right: 2px solid rgba(255, 212, 75, 0.85);
+      border-bottom: 2px solid rgba(255, 212, 75, 0.85);
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* [BRACKET-FEED-LINE] Horizontal line from bracket elbow into next round column */
+    .round-col:not(:last-child) .bracket-pair-group.has-sibling::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      width: 8px;
+      height: 2px;
+      background: rgba(255, 212, 75, 0.85);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* [SINGLE-FEED-LINE] Straight connector when only one match feeds forward */
+    .round-col:not(:last-child) .bracket-pair-group:not(.has-sibling) .match-pair-box::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      width: 20px;
+      height: 2px;
+      background: rgba(255, 212, 75, 0.85);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* [MATCH-PAIR-BOX] Compact transparent 1v1 match box */
+    .match-pair-box {
+      position: relative;
+      background: rgba(15, 11, 8, 0.32);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 195, 50, 0.58);
+      border-radius: 9px;
+      padding: 7px 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .match-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #e6dccb;
+      margin-bottom: 5px;
+      padding: 0 2px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [SLOT-BOX] Compact transparent player slot */
+    .slot-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(24, 17, 12, 0.36);
+      border: 1px solid rgba(255, 190, 50, 0.36);
+      color: #f7f2e8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    .slot-box.qualified {
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.38) 0%, rgba(15, 82, 40, 0.24) 100%);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .slot-box.eliminated {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.36) 0%, rgba(127, 29, 29, 0.22) 100%);
+      border-color: #ef4444;
+      color: #fecaca;
+      opacity: 0.94;
+    }
+
+    .slot-box.bye-box {
+      color: #cfc5b4;
+      font-style: italic;
+    }
+
+    .vs-tag {
+      text-align: center;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #ffd43b;
+      margin: 3px 0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    .slot-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .star-pill {
+      font-size: 10px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(255, 212, 59, 0.22);
+      border: 1px solid rgba(255, 212, 59, 0.6);
+      color: #ffe066;
+      font-weight: 800;
+    }
+
+    .badge-qualified {
+      font-size: 9px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .badge-eliminated {
+      font-size: 9px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .badge-active {
+      font-size: 9px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(255, 195, 50, 0.25);
+      border: 1px solid rgba(255, 195, 50, 0.6);
+      color: #ffd84d;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    input {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(14, 11, 8, 0.38);
+      border: 1px solid rgba(255, 190, 50, 0.52);
+      color: #f4f4f6;
+      font-size: 13px;
+    }
+
+    input:focus {
+      outline: none;
+      background: rgba(20, 15, 11, 0.58);
+      border-color: #ffd43b;
+    }
+
+    .bottom-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .status-result-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(14, 11, 8, 0.34);
+      border: 1px solid rgba(255, 190, 50, 0.42);
+      font-size: 12.5px;
+      color: #f0e9dc;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .decide-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #f4eee2;
+      line-height: 1.6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    .decide-list strong {
+      color: #ffd84d;
+    }
+
+    .roster-section {
+      margin-top: 20px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    /* [ROSTER-TABLE] Transparent glass roster table */
+    .roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .roster-table th {
+      padding: 9px 11px;
+      background: rgba(255, 195, 50, 0.14);
+      color: #ffd84d;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid rgba(255, 195, 50, 0.45);
+    }
+
+    .roster-table td {
+      padding: 8px 11px;
+      background: rgba(14, 10, 7, 0.22);
+      border-bottom: 1px solid rgba(255, 195, 50, 0.18);
+      color: #f4f0e6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+    }
+
+    .roster-table tr.row-qualified td {
+      background: rgba(22, 163, 74, 0.22);
+    }
+
+    .roster-table tr.row-eliminated td {
+      background: rgba(220, 38, 38, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <!-- [PAGE-BG-VIDEO] Looping knight battle background video -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="metadata">
+      <source src="./black_background_f528bc47.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+  <div class="corner-dark-mask" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- [TOP-NAV] Top navigation links -->
+    <div class="top-bar">
+      <a href="./index.html" class="glass-btn">&larr; Home</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="./register.html" class="glass-btn gold-btn">Register Player</a>
+        <a href="./rules.html" class="glass-btn">Rules</a>
+        <a href="./admin.html" class="glass-btn">Admin Login</a>
+      </div>
+    </div>
+
+    <!-- [HERO-TITLE] Championship heading synced with admin settings -->
+    <header class="head">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span id="header-season-badge">Championship Bracket &bull; Season 1</span>
+      </div>
+      <div class="presents">Malayalees Presents</div>
+      <h1 id="header-tournament-title">MLYS Elite Series Bracket</h1>
+      <p>Dynamic Clash of Clans 1v1 Knockout &bull; Auto Rounds by Player Count</p>
+    </header>
+
+    <!-- [STATS] Dynamic player & round count strip -->
+    <div class="stats-strip" id="stats-strip"></div>
+
+    <!-- [CHAMPION-BANNER] Grand finalists and champion banner -->
+    <div class="champion-banner">
+      <div class="finalists-line" id="finalists-line">Grand Finalists: TBD vs TBD</div>
+      <div class="champ-line" id="champion-banner">Champion: Pending</div>
+    </div>
+
+    <!-- [BRACKET-SECTION] Dynamically generated knockout rounds with accurate flow lines -->
+    <section>
+      <div class="bracket-board" id="bracket-board"></div>
+    </section>
+
+    <!-- [STATUS-AND-RULES] Tag status checker and match rules -->
+    <section class="bottom-info-grid">
+      <div class="glass-card">
+        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">Check My Tag Status</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="status-tag-input" type="text" placeholder="Enter Player Tag (e.g. #2P9Q8L)" style="flex:1;min-width:170px;" />
+          <button type="button" class="glass-btn gold-btn" id="check-status-btn">Check Status</button>
+        </div>
+        <div class="status-result-box" id="status-result-box">Enter your Player Tag to check bracket placement.</div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">How a Match Is Decided</h3>
+        <ol class="decide-list" id="dynamic-rules-list">
+          <li><strong>Total Stars:</strong> Higher Stars wins immediately.</li>
+          <li><strong>Destruction %:</strong> If Stars are tied, higher Destruction % wins.</li>
+          <li><strong>Attack Timing:</strong> If Stars and Destruction % match, faster attack time wins.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- [REGISTERED-ROSTER] Complete registered players list at bottom -->
+    <section class="glass-card roster-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:#ffd43b;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
+          Registered Players List (<span id="roster-count">0</span>)
+        </h3>
+        <span style="font-size:12px;color:#dfd6c7;">Green = Qualified &bull; Red = Eliminated</span>
+      </div>
+      <div class="table-scroll">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>IGN</th>
+              <th>Player Tag</th>
+              <th>Town Hall</th>
+              <th>Total Stars</th>
+              <th>Match Status</th>
+            </tr>
+          </thead>
+          <tbody id="registered-players-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // [STORAGE-KEYS] Local storage keys shared across pages
+    const STATE_KEY = "mlys_unlimited_dynamic_bracket_v2";
+    const LEGACY_RESULT_KEY = "mlys_dragon_arena_state_v1";
+
+    let appState = loadAppState();
+
+    // [CLICK-FX] Spawn gold ripple on pointer click
+    document.addEventListener("pointerdown", (e) => {
+      const ring = document.createElement("span");
+      ring.className = "click-ripple-ring";
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 550);
+    }, { passive: true });
+
+    // [LOAD-STATE] Load tournament state safely
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            players: Array.isArray(parsed.players) ? parsed.players : [],
+            winners: parsed.winners && typeof parsed.winners === "object" ? parsed.winners : {},
+            matchStars: parsed.matchStars && typeof parsed.matchStars === "object" ? parsed.matchStars : {},
+            tournamentTitle: parsed.tournamentTitle || "MLYS Elite Series Bracket",
+            tournamentSeason: parsed.tournamentSeason || "Championship Bracket • Season 1",
+            rulesText: typeof parsed.rulesText === "string" ? parsed.rulesText : "",
+            manualChampionId: parsed.manualChampionId || ""
+          };
+        }
+      } catch (_e) {}
+      return {
+        players: [],
+        winners: {},
+        matchStars: {},
+        tournamentTitle: "MLYS Elite Series Bracket",
+        tournamentSeason: "Championship Bracket • Season 1",
+        rulesText: "",
+        manualChampionId: ""
+      };
+    }
+
+    // [BRACKET-GRID-SIZE] Next power of two (2, 4, 8, 16, 32...) based on player count
+    function nextPowerOfTwo(n) {
+      let p = 2;
+      while (p < n) p *= 2;
+      return p;
+    }
+
+    // [ROUND-NAMES] Automatic round naming matching the grid size
+    function getRoundLabel(roundIndex, totalRounds) {
+      const fromEnd = totalRounds - 1 - roundIndex;
+      if (fromEnd === 0) return "Final";
+      if (fromEnd === 1) return "Semi Finals";
+      if (fromEnd === 2) return "Quarter Finals";
+      if (fromEnd === 3) return "Round of 16";
+      if (fromEnd === 4) return "Round of 32";
+      if (fromEnd === 5) return "Round of 64";
+      return `Round ${roundIndex + 1}`;
+    }
+
+    // [COMPUTE-DYNAMIC-BRACKET] Build rounds dynamically from active players count
+    function computeBracket() {
+      const activePlayers = appState.players
+        .filter((p) => Boolean(p.qualified))
+        .sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
+
+      const playerSummary = {};
+      appState.players.forEach((p) => {
+        playerSummary[p.id] = {
+          stars: 0,
+          status: p.qualified ? "ACTIVE" : "ELIMINATED"
+        };
+      });
+
+      const count = activePlayers.length;
+      if (count < 2) {
+        const manualChamp = appState.players.find((p) => p.id === appState.manualChampionId);
+        return {
+          activePlayers,
+          bracketSize: 0,
+          rounds: [],
+          finalists: [null, null],
+          champion: manualChamp ? `${manualChamp.ign} (${manualChamp.tag})` : null,
+          playerSummary
+        };
+      }
+
+      const bracketSize = nextPowerOfTwo(count);
+      const totalRounds = Math.log2(bracketSize);
+
+      const round0Slots = Array.from({ length: bracketSize }, (_, idx) => {
+        const p = activePlayers[idx];
+        return p
+          ? { id: p.id, label: `#${idx + 1} ${p.ign} (${p.tag})`, isBye: false }
+          : { id: `bye_${idx}`, label: "BYE", isBye: true };
+      });
+
+      const rounds = [];
+      let currentSlots = round0Slots;
+
+      for (let r = 0; r < totalRounds; r++) {
+        const matches = [];
+        const nextSlots = [];
+
+        for (let m = 0; m < currentSlots.length; m += 2) {
+          const p1 = currentSlots[m];
+          const p2 = currentSlots[m + 1];
+          const matchKey = `r${r}_m${m / 2}`;
+          const savedStars = appState.matchStars[matchKey] || { p1: 0, p2: 0 };
+
+          if (p1 && !p1.isBye && playerSummary[p1.id]) {
+            playerSummary[p1.id].stars += Number(savedStars.p1 || 0);
+          }
+          if (p2 && !p2.isBye && playerSummary[p2.id]) {
+            playerSummary[p2.id].stars += Number(savedStars.p2 || 0);
+          }
+
+          let winner = null;
+          let loser = null;
+
+          if (p1 && p2) {
+            if (p1.isBye && !p2.isBye) {
+              winner = p2;
+            } else if (p2.isBye && !p1.isBye) {
+              winner = p1;
+            } else if (!p1.isBye && !p2.isBye) {
+              const savedWinnerId = appState.winners[matchKey];
+              if (savedWinnerId === p1.id) {
+                winner = p1;
+                loser = p2;
+              } else if (savedWinnerId === p2.id) {
+                winner = p2;
+                loser = p1;
+              }
+            }
+          }
+
+          if (winner && !winner.isBye && playerSummary[winner.id]) {
+            playerSummary[winner.id].status = "QUALIFIED";
+          }
+          if (loser && !loser.isBye && playerSummary[loser.id]) {
+            playerSummary[loser.id].status = "ELIMINATED";
+          }
+
+          matches.push({
+            key: matchKey,
+            p1,
+            p2,
+            p1Stars: Number(savedStars.p1 || 0),
+            p2Stars: Number(savedStars.p2 || 0),
+            winner,
+            loser
+          });
+          nextSlots.push(winner);
+        }
+
+        rounds.push({
+          title: getRoundLabel(r, totalRounds),
+          matches
+        });
+        currentSlots = nextSlots;
+      }
+
+      const finalMatch = rounds[rounds.length - 1].matches[0];
+      const finalists = [
+        finalMatch && finalMatch.p1 && !finalMatch.p1.isBye ? finalMatch.p1.label : null,
+        finalMatch && finalMatch.p2 && !finalMatch.p2.isBye ? finalMatch.p2.label : null
+      ];
+
+      const manualChamp = appState.players.find((p) => p.id === appState.manualChampionId);
+      const champion = manualChamp
+        ? `${manualChamp.ign} (${manualChamp.tag})`
+        : (finalMatch && finalMatch.winner ? finalMatch.winner.label : null);
+
+      try {
+        localStorage.setItem(
+          LEGACY_RESULT_KEY,
+          JSON.stringify({
+            finalistOne: finalists[0] || "TBD",
+            finalistTwo: finalists[1] || "TBD",
+            championText: champion ? `Champion: ${champion}` : "Champion: Pending"
+          })
+        );
+      } catch (_e) {}
+
+      return { activePlayers, bracketSize, rounds, finalists, champion, playerSummary };
+    }
+
+    function createMatchCardElement(m, mIdx) {
+      const card = document.createElement("div");
+      card.className = "match-pair-box";
+      card.innerHTML = `
+        <div class="match-meta-top">
+          <span>Match ${mIdx + 1}</span>
+          <span>${m.winner ? "Result Out" : "1v1"}</span>
+        </div>
+      `;
+
+      const buildSlot = (slot, stars) => {
+        const box = document.createElement("div");
+        const isWin = slot && m.winner && slot.id === m.winner.id;
+        const isLoss = slot && m.loser && slot.id === m.loser.id;
+        const isBye = slot && slot.isBye;
+
+        let cls = "slot-box";
+        if (isWin) cls += " qualified";
+        else if (isLoss) cls += " eliminated";
+        else if (isBye) cls += " bye-box";
+
+        box.className = cls;
+        const showStars = slot && !isBye && (stars > 0 || m.winner);
+        const starHtml = showStars ? `<span class="star-pill">&#9733; ${stars}</span>` : "";
+        const badgeHtml = isWin
+          ? `<span class="badge-qualified">Qualified</span>`
+          : isLoss
+            ? `<span class="badge-eliminated">Eliminated</span>`
+            : "";
+
+        box.innerHTML = `
+          <span>${slot ? slot.label : "TBD — Waiting"}</span>
+          <span class="slot-meta">${starHtml}${badgeHtml}</span>
+        `;
+        return box;
+      };
+
+      card.appendChild(buildSlot(m.p1, m.p1Stars));
+
+      const vsEl = document.createElement("div");
+      vsEl.className = "vs-tag";
+      vsEl.textContent = "VS";
+      card.appendChild(vsEl);
+
+      card.appendChild(buildSlot(m.p2, m.p2Stars));
+      return card;
+    }
+
+    // [RENDER-BRACKET] Render rounds grouped in pairs so connector lines match next round feed
+    function renderBracket() {
+      appState = loadAppState();
+
+      document.getElementById("header-tournament-title").textContent = appState.tournamentTitle;
+      document.getElementById("header-season-badge").textContent = appState.tournamentSeason;
+      document.title = `${appState.tournamentTitle} — MLYS`;
+
+      if (appState.rulesText && appState.rulesText.trim()) {
+        const lines = appState.rulesText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length) {
+          document.getElementById("dynamic-rules-list").innerHTML =
+            lines.map((line) => `<li>${line}</li>`).join("");
+        }
+      }
+
+      const { activePlayers, bracketSize, rounds, finalists, champion, playerSummary } = computeBracket();
+
+      document.getElementById("stats-strip").innerHTML = `
+        <div class="stat-pill">Registered: <strong>${appState.players.length}</strong></div>
+        <div class="stat-pill">Active: <strong>${activePlayers.length}</strong></div>
+        <div class="stat-pill">Grid: <strong>${bracketSize || 0} Slots</strong></div>
+        <div class="stat-pill">Rounds: <strong>${rounds.length}</strong></div>
+      `;
+
+      document.getElementById("finalists-line").textContent =
+        `Grand Finalists: ${finalists[0] || "TBD"}  VS  ${finalists[1] || "TBD"}`;
+      document.getElementById("champion-banner").textContent =
+        champion ? `Season 1 Champion: ${champion}` : "Champion: Pending";
+
+      const board = document.getElementById("bracket-board");
+      board.innerHTML = "";
+
+      if (rounds.length === 0) {
+        board.innerHTML = `
+          <div style="width:100%;text-align:center;padding:28px;">
+            <strong style="color:#ffd43b;font-size:15px;">Awaiting Players for Dynamic Bracket</strong>
+            <p style="color:#e6dfd2;margin:6px 0 0;font-size:13px;">
+              Register at least 2 players from "Register Player" — rounds and connector lines adjust automatically.
+            </p>
+          </div>
+        `;
+      } else {
+        rounds.forEach((round) => {
+          const col = document.createElement("section");
+          col.className = "round-col";
+          col.innerHTML = `<div class="round-header-pill">${round.title} (${round.matches.length})</div>`;
+
+          const list = document.createElement("div");
+          list.className = "round-pairs-list";
+
+          for (let i = 0; i < round.matches.length; i += 2) {
+            const pairGroup = document.createElement("div");
+            const hasSibling = i + 1 < round.matches.length;
+            pairGroup.className = hasSibling ? "bracket-pair-group has-sibling" : "bracket-pair-group";
+
+            pairGroup.appendChild(createMatchCardElement(round.matches[i], i));
+            if (hasSibling) {
+              pairGroup.appendChild(createMatchCardElement(round.matches[i + 1], i + 1));
+            }
+
+            list.appendChild(pairGroup);
+          }
+
+          col.appendChild(list);
+          board.appendChild(col);
+        });
+      }
+
+      renderRegisteredPlayersTable(playerSummary);
+    }
+
+    // [RENDER-ROSTER] Populate bottom registered players table
+    function renderRegisteredPlayersTable(playerSummary) {
+      const tbody = document.getElementById("registered-players-tbody");
+      const countEl = document.getElementById("roster-count");
+      if (!tbody || !countEl) return;
+
+      countEl.textContent = String(appState.players.length);
+      tbody.innerHTML = "";
+
+      if (appState.players.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center;color:#cfc5b4;padding:16px;">
+              No players registered yet. Click "Register Player" above to join.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      appState.players.forEach((p, idx) => {
+        const info = playerSummary[p.id] || { stars: 0, status: p.qualified ? "ACTIVE" : "ELIMINATED" };
+        const tr = document.createElement("tr");
+
+        let badgeHtml = `<span class="badge-active">In Bracket</span>`;
+        if (info.status === "QUALIFIED") {
+          tr.className = "row-qualified";
+          badgeHtml = `<span class="badge-qualified">Qualified</span>`;
+        } else if (info.status === "ELIMINATED") {
+          tr.className = "row-eliminated";
+          badgeHtml = `<span class="badge-eliminated">Eliminated</span>`;
+        }
+
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${p.ign}</strong></td>
+          <td>${p.tag}</td>
+          <td>${p.th}</td>
+          <td><span class="star-pill">&#9733; ${info.stars}</span></td>
+          <td>${badgeHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // [TAG-CHECK] Check player placement and status by tag
+    document.getElementById("check-status-btn").addEventListener("click", () => {
+      appState = loadAppState();
+      const { playerSummary } = computeBracket();
+      let rawTag = document.getElementById("status-tag-input").value.trim().toUpperCase();
+      const box = document.getElementById("status-result-box");
+      if (!rawTag) {
+        box.textContent = "Please enter a Player Tag first.";
+        return;
+      }
+      if (!rawTag.startsWith("#")) rawTag = "#" + rawTag;
+
+      const found = appState.players.find((p) => (p.tag || "").toUpperCase() === rawTag);
+      if (!found) {
+        box.innerHTML = `No entry found for <strong style="color:#ffd43b;margin:0 4px;">${rawTag}</strong>. Check tag or register via "Register Player".`;
+        return;
+      }
+
+      const info = playerSummary[found.id] || { stars: 0, status: "ACTIVE" };
+      const statusBadge =
+        info.status === "QUALIFIED"
+          ? `<span class="badge-qualified">Qualified</span>`
+          : info.status === "ELIMINATED"
+            ? `<span class="badge-eliminated">Eliminated</span>`
+            : `<span class="badge-active">In Bracket</span>`;
+
+      box.innerHTML = `
+        <span>
+          <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull; ${found.th} &bull;
+          Stars: <strong style="color:#ffe066;">&#9733; ${info.stars}</strong> &bull; ${statusBadge}
+        </span>
+      `;
+    });
+
+    window.addEventListener("storage", renderBracket);
+    renderBracket();
+  </script>
+</body>
+</html>

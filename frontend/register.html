@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Registration — MLYS Elite Series</title>
+  <style>
+    /* [RESET] Normalize box model across all elements */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* [ANIM-PAGE] Flicker-free fade-in on arrival */
+    @keyframes pageFade {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+
+    /* [ANIM-TITLE] Subtle golden glow pulse on main title */
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96), 0 0 18px rgba(255, 140, 20, 0.45); }
+      50% { text-shadow: 0 4px 24px rgba(0, 0, 0, 1), 0 0 34px rgba(255, 210, 55, 0.72); }
+    }
+
+    /* [ANIM-SHIMMER] Periodic golden light sweep across card */
+    @keyframes cardShimmer {
+      0%, 68% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* [ANIM-POP] Pop-in effect when confirmation appears */
+    @keyframes boxPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* [ANIM-CLICK-RIPPLE] Expanding golden ring when clicking anywhere */
+    @keyframes clickRippleAnim {
+      0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.95;
+        border-width: 3px;
+      }
+      100% {
+        width: 92px;
+        height: 92px;
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+
+    /* [BODY-BASE] Full-viewport dark base with flicker-free fade */
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #050404;
+      color: #f4f4f6;
+      padding: 0 16px 56px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      animation: pageFade 0.35s ease-out forwards;
+    }
+
+    /* [BG-VIDEO-WRAP] Full-screen looping video background layer */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* [BG-VIDEO-MEDIA] Cover screen cleanly so wizard & fire effects shine through */
+    .bg-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.76) contrast(1.08);
+    }
+
+    /* [BG-VIDEO-OVERLAY] Light gradient veil with extra dark corner near bottom-right badge */
+    .bg-video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 96% 96%, rgba(4, 3, 3, 0.92) 0%, rgba(4, 3, 3, 0.58) 16%, rgba(4, 3, 3, 0) 34%),
+        linear-gradient(
+          180deg,
+          rgba(10, 6, 4, 0.22) 0%,
+          rgba(7, 5, 5, 0.52) 100%
+        );
+    }
+
+    /* [BOTTOM-RIGHT-DARK-ACCENT] Clean dark corner plate around bottom-right area */
+    .corner-dark-plate {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(5, 4, 4, 0.86);
+      border: 1px solid rgba(255, 195, 50, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    /* [FX-CANVAS] Floating golden dust particles above video */
+    #reg-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* [CLICK-RIPPLE-RING] Visual ring spawned at pointer click coordinates */
+    .click-ripple-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 2px solid #ffd84d;
+      box-shadow: 0 0 16px rgba(255, 204, 51, 0.65);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* [MODERN-NAVBAR] Translucent glass navigation header */
+    .top-navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      width: 100%;
+      max-width: 1040px;
+      margin: 14px auto 26px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(18, 12, 8, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 195, 50, 0.52);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* [NAV-BRAND] Left side tournament brand badge */
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ffe23a;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-brand svg {
+      width: 20px;
+      height: 20px;
+      color: #ffae2b;
+      flex-shrink: 0;
+    }
+
+    /* [NAV-LINKS] Right side modern button group */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* [MODERN-NAV-BTN] Glass pill button with icon and hover glow */
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 195, 50, 0.46);
+      color: #f7e7b4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 195, 50, 0.22);
+      border-color: #ffe23a;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(255, 185, 45, 0.25);
+    }
+
+    .nav-btn.primary-nav {
+      background: linear-gradient(180deg, rgba(255, 210, 65, 0.26) 0%, rgba(217, 107, 0, 0.28) 100%);
+      border-color: rgba(255, 210, 65, 0.72);
+      color: #ffe47a;
+    }
+
+    /* [MAIN-WRAP] Centered container above background video and particles */
+    .wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    /* [HERO-HEAD] Tournament title and subtitle */
+    .arena-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .war-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(20, 12, 8, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 175, 45, 0.72);
+      color: #ffc45c;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .arena-head h1 {
+      margin: 0;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      font-size: clamp(30px, 4.5vw, 52px);
+      color: #ffe23a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: titleGlow 3.2s ease-in-out infinite;
+    }
+
+    .arena-head p {
+      margin: 8px auto 0;
+      max-width: 60ch;
+      color: #f4eee2;
+      font-size: clamp(13.5px, 1.3vw, 15.5px);
+      line-height: 1.45;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    }
+
+    /* [ENTRY-CARD] Glass-type card letting background video shine through */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(24, 15, 9, 0.56) 0%, rgba(11, 9, 8, 0.68) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 195, 50, 0.62);
+      border-radius: 18px;
+      padding: clamp(22px, 3.2vw, 36px);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.62), 0 0 28px rgba(255, 175, 40, 0.14);
+    }
+
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 195, 50, 0) 0%,
+        rgba(255, 195, 50, 0.1) 50%,
+        rgba(255, 195, 50, 0) 100%
+      );
+      transform: skewX(-20deg);
+      animation: cardShimmer 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 195, 50, 0.32);
+      flex-wrap: wrap;
+    }
+
+    .card-top-row h2 {
+      margin: 0;
+      color: #ffe23a;
+      font-size: clamp(19px, 2.1vw, 24px);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .live-count-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 195, 50, 0.18);
+      border: 1px solid rgba(255, 195, 50, 0.55);
+      color: #ffe484;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* [FORM-GRID] Responsive 3-column input grid */
+    .reg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f0e6d5;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 8px;
+    }
+
+    /* [GLASS-INPUTS] Semi-transparent frosted glass columns */
+    input, select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: rgba(16, 12, 9, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 195, 50, 0.52);
+      color: #ffffff;
+      font-size: 15px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input::placeholder {
+      color: rgba(244, 240, 232, 0.65);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      background: rgba(22, 16, 11, 0.74);
+      border-color: #ffd43b;
+      box-shadow: 0 0 14px rgba(255, 212, 59, 0.32);
+    }
+
+    select option {
+      background: #14100c;
+      color: #ffffff;
+    }
+
+    /* [SUBMIT-ROW] Action button and feedback row */
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* [MODERN-CTA-BTN] Glossy gold submit button with icon */
+    .cta-gold-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 230px;
+      min-height: 50px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffe566 0%, #f59e0b 55%, #d97706 100%);
+      color: #0b0804;
+      border: 1px solid #fff099;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .cta-gold-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .cta-gold-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .cta-gold-btn:active {
+      transform: translateY(0);
+    }
+
+    .reg-msg {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* [WA-BOX] Glass confirmation panel shown immediately after submission */
+    .wa-invite-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.45) 0%, rgba(12, 22, 16, 0.74) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid #22c55e;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      animation: boxPop 0.3s ease-out forwards;
+    }
+
+    .wa-invite-box.show {
+      display: block;
+    }
+
+    .wa-title {
+      margin: 0 0 6px;
+      color: #86efac;
+      font-size: 17.5px;
+      font-weight: 900;
+    }
+
+    .wa-text {
+      margin: 0 0 14px;
+      color: #e6f4ea;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* [WA-BUTTON] Modern WhatsApp button with SVG icon */
+    .wa-join-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #25d366 0%, #15803d 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14.5px;
+      border: 1px solid #86efac;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .wa-join-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .wa-join-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(34, 197, 94, 0.58);
+    }
+
+    /* [INFO-STRIP] Glass tournament feature cards */
+    .entry-perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 195, 50, 0.28);
+    }
+
+    .perk-box {
+      padding: 14px;
+      border-radius: 11px;
+      background: rgba(18, 13, 9, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 195, 50, 0.32);
+      font-size: 13px;
+      color: #e8dfd0;
+      line-height: 1.45;
+    }
+
+    .perk-box strong {
+      display: block;
+      color: #ffd84d;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    /* [MOBILE-RESPONSIVE] Full-width touch buttons on phone screens */
+    @media (max-width: 640px) {
+      .top-navbar {
+        padding: 10px 12px;
+      }
+
+      .nav-links {
+        width: 100%;
+      }
+
+      .nav-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 12.5px;
+      }
+
+      .cta-gold-btn,
+      .wa-join-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- [REG-BG-VIDEO] Background video using exact filename video_1.mp4 -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video id="bg-hero-video" autoplay loop muted playsinline preload="metadata">
+      <source src="./video_1.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- [BG-VIDEO-OVERLAY] Darkened bottom-right corner so badge/mark reads cleanly -->
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+  <!-- [CORNER-DARK-PLATE] Subtle dark frame near bottom-right corner -->
+  <div class="corner-dark-plate" aria-hidden="true">
+    <span style="width:7px;height:7px;border-radius:50%;background:#ffd43b;"></span>
+    <span style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#ffd84d;text-transform:uppercase;">MLYS Arena</span>
+  </div>
+
+  <!-- [DUST-OVERLAY] Canvas for floating golden dust -->
+  <canvas id="reg-dust-canvas"></canvas>
+
+  <!-- [MODERN-NAVBAR] Glass top bar with brand and icon buttons -->
+  <nav class="top-navbar" aria-label="Main Navigation">
+    <a href="./index.html" class="nav-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l7 4v6c0 5-3.5 9.7-7 10-3.5-.3-7-5-7-10V6l7-4z"/>
+      </svg>
+      <span>MLYS Elite Series</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="./index.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="./bracket.html" class="nav-btn primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3v6h6"/><path d="M6 15v6h6"/><path d="M12 9h6v6h-6"/><path d="M18 12h3"/>
+        </svg>
+        <span>Live Bracket</span>
+      </a>
+      <a href="./rules.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Rules</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <!-- [ARENA-HEAD] Tournament title and subtitle -->
+    <header class="arena-head">
+      <div class="war-badge">Malayalees Presents &bull; Season 1</div>
+      <h1>MLYS Elite Series Entry</h1>
+      <p>Register your Clash of Clans profile to join the 1v1 Knockout Tournament</p>
+    </header>
+
+    <!-- [ENTRY-PANEL] Translucent glass registration card -->
+    <div class="glass-card">
+      <div class="card-top-row">
+        <h2>Tournament Player Entry</h2>
+        <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span></span>
+      </div>
+
+      <!-- [REG-FORM] Player entry form with IGN, Tag, and TH 1-19 -->
+      <form id="reg-form">
+        <div class="reg-grid">
+          <div>
+            <label for="reg-ign">In-Game Name (IGN) *</label>
+            <input id="reg-ign" type="text" required placeholder="e.g. Yodha" />
+          </div>
+          <div>
+            <label for="reg-tag">Player Tag *</label>
+            <input id="reg-tag" type="text" required placeholder="e.g. #2P9Q8L" />
+          </div>
+          <div>
+            <label for="reg-th">Town Hall Level (TH 1 – TH 19) *</label>
+            <!-- [TH-SELECT] Dynamically filled with TH 1 to TH 19 options -->
+            <select id="reg-th" required></select>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="cta-gold-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+            </svg>
+            <span>Submit Registration</span>
+          </button>
+          <span id="reg-msg" class="reg-msg"></span>
+        </div>
+      </form>
+
+      <!-- [WA-CONFIRMATION] Appears right after submit with status and WhatsApp join button -->
+      <div id="wa-invite-box" class="wa-invite-box" aria-live="polite">
+        <h3 class="wa-title" id="wa-title">Registration Submitted</h3>
+        <p class="wa-text">
+          Your registration is complete. Tap the button below to join the WhatsApp group for match updates:
+        </p>
+        <a id="wa-join-btn" href="#" target="_blank" rel="noopener noreferrer" class="wa-join-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>Join WhatsApp Group</span>
+        </a>
+      </div>
+
+      <!-- [PERKS] Quick tournament entry highlights -->
+      <div class="entry-perks">
+        <div class="perk-box">
+          <strong>Instant Bracket Slot</strong>
+          Your tag appears live in the knockout bracket immediately after entry.
+        </div>
+        <div class="perk-box">
+          <strong>Fair 1v1 Tie-Breaker</strong>
+          Decided by Total Stars, Destruction %, and faster Attack Timing.
+        </div>
+        <div class="perk-box">
+          <strong>Live Status Tracking</strong>
+          Track Qualified (Green) &amp; Eliminated (Red) progress on the Live Bracket page.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // [CONFIG] Shared storage key and WhatsApp group invite link
+    const STATE_KEY = "mlys_unlimited_dynamic_bracket_v2";
+    const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE";
+
+    // [CLICK-FX] Spawn a golden ripple animation where the user clicks
+    document.addEventListener("pointerdown", (e) => {
+      const ring = document.createElement("span");
+      ring.className = "click-ripple-ring";
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 550);
+    }, { passive: true });
+
+    // [LOAD-STATE] Load saved players and optional admin Town Hall range
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const thCfg = parsed.thConfig && typeof parsed.thConfig === "object"
+            ? { minTh: Number(parsed.thConfig.minTh) || 1, maxTh: Number(parsed.thConfig.maxTh) || 19 }
+            : { minTh: 1, maxTh: 19 };
+          return {
+            players: Array.isArray(parsed.players) ? parsed.players : [],
+            winners: parsed.winners && typeof parsed.winners === "object" ? parsed.winners : {},
+            matchStars: parsed.matchStars && typeof parsed.matchStars === "object" ? parsed.matchStars : {},
+            thConfig: thCfg
+          };
+        }
+      } catch (_e) {}
+      return { players: [], winners: {}, matchStars: {}, thConfig: { minTh: 1, maxTh: 19 } };
+    }
+
+    // [POPULATE-TH] Add Town Hall 1 through 19 options to dropdown
+    function populateTownHallLevels() {
+      const state = loadState();
+      const { minTh, maxTh } = state.thConfig;
+      const selectEl = document.getElementById("reg-th");
+      if (!selectEl) return;
+
+      selectEl.innerHTML = "";
+      for (let lvl = 1; lvl <= 19; lvl++) {
+        if (lvl >= minTh && lvl <= maxTh) {
+          const opt = document.createElement("option");
+          opt.value = `TH ${lvl}`;
+          opt.textContent = `Town Hall ${lvl}`;
+          selectEl.appendChild(opt);
+        }
+      }
+    }
+
+    // [UPDATE-BADGE] Refresh total registered player counter
+    function updatePlayerBadge() {
+      const state = loadState();
+      const badge = document.getElementById("reg-total-badge");
+      if (badge) badge.textContent = String(state.players.length);
+    }
+
+    // [SHOW-WHATSAPP] Show "Registration Submitted" message and WhatsApp button
+    function showSubmittedAndWhatsApp(ign, tag) {
+      const box = document.getElementById("wa-invite-box");
+      const titleEl = document.getElementById("wa-title");
+      const btnEl = document.getElementById("wa-join-btn");
+
+      titleEl.textContent = `Registration Submitted — ${ign} (${tag})`;
+      btnEl.href = WHATSAPP_GROUP_LINK;
+      box.classList.add("show");
+    }
+
+    // [REGISTER-SUBMIT] Save player entry and trigger confirmation + WhatsApp button
+    document.getElementById("reg-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const state = loadState();
+      const ign = document.getElementById("reg-ign").value.trim();
+      let tag = document.getElementById("reg-tag").value.trim().toUpperCase();
+      if (!tag.startsWith("#")) tag = "#" + tag;
+      const th = document.getElementById("reg-th").value;
+      const msg = document.getElementById("reg-msg");
+
+      if (state.players.some((p) => (p.tag || "").toUpperCase() === tag)) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = `${tag} is already registered!`;
+        return;
+      }
+
+      state.players.push({
+        id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        ign,
+        tag,
+        th,
+        slot: state.players.length + 1,
+        qualified: true
+      });
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      updatePlayerBadge();
+
+      e.target.reset();
+      populateTownHallLevels();
+      msg.style.color = "#86efac";
+      msg.textContent = "Registration Submitted";
+      showSubmittedAndWhatsApp(ign, tag);
+    });
+
+    // [FORCE-VIDEO-PLAY] Ensure background video starts playing smoothly
+    const bgVid = document.getElementById("bg-hero-video");
+    if (bgVid) {
+      bgVid.muted = true;
+      bgVid.play().catch(() => {});
+    }
+
+    // [GOLDEN-DUST] Floating golden dust motes animation
+    (() => {
+      const canvas = document.getElementById("reg-dust-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const motes = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function init() {
+        motes.length = 0;
+        const count = Math.min(60, Math.max(28, Math.floor(window.innerWidth / 28)));
+        for (let i = 0; i < count; i++) {
+          motes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.9 + Math.random() * 1.8,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.15 - Math.random() * 0.22,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function loop(t) {
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.x += m.vx + Math.sin(t * 0.0008 + m.phase) * 0.14;
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 214, 115, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("resize", () => { resize(); init(); });
+      resize();
+      init();
+      requestAnimationFrame(loop);
+    })();
+
+    populateTownHallLevels();
+    updatePlayerBadge();
+  </script>
+</body>
+</html>
