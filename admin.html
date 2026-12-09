@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Command Center — MLYS Elite Series</title>
   <style>
-    /* Normalize box model across all elements */
+    /* [EN: Normalize box model across all elements] [ML: Ella elements-inum box-sizing border-box set cheyyunnu] */
     * {
       box-sizing: border-box;
     }
@@ -147,15 +147,20 @@
       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .glass-btn:hover {
+    .glass-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       background: rgba(255, 145, 20, 0.24);
       border-color: #ffe566;
       box-shadow: 0 6px 18px rgba(255, 185, 45, 0.22);
     }
 
-    .glass-btn:active {
+    .glass-btn:active:not(:disabled) {
       transform: scale(0.96);
+    }
+
+    .glass-btn:disabled, .green-btn:disabled, .red-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     /* Primary high-contrast gold button */
@@ -180,7 +185,7 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .green-btn:hover {
+    .green-btn:hover:not(:disabled) {
       transform: translateY(-1px);
       filter: brightness(1.08);
     }
@@ -198,7 +203,7 @@
       transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
-    .red-btn:hover {
+    .red-btn:hover:not(:disabled) {
       transform: translateY(-1px);
       background: rgba(220, 38, 38, 0.45);
       color: #ffffff;
@@ -672,7 +677,8 @@
       <section class="panel-card">
         <h3 class="panel-title">
           <span>3. Players Control (Qualified / Eliminated / Stars / Delete)</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="save-note" id="players-saved-msg"></span>
             <button type="button" class="glass-btn gold-btn" style="padding:7px 14px;font-size:12px;" id="save-all-stars-btn">Save Stars</button>
             <button type="button" class="red-btn" id="clear-all-players-btn">Delete All Players</button>
           </div>
@@ -786,6 +792,17 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
+    // [EN: Show temporary feedback message on a target status element] [ML: Status element-il temporary message kanikkunnu]
+    function setStatusNote(el, text, isError = false, duration = 2600) {
+      if (!el) return;
+      el.style.color = isError ? "#fca5a5" : "#86efac";
+      el.textContent = text;
+      if (duration > 0) {
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.textContent = ""; }, duration);
+      }
+    }
+
     // Load saved season winner showcase for Home page
     function loadHomeWinner() {
       try {
@@ -795,7 +812,7 @@
       return { title: "Season Champion", name: "", photo: "" };
     }
 
-    // Save season winner showcase for Home page
+    // Save season winner showcase for Home page and notify other tabs/pages
     function saveHomeWinner(payload) {
       localStorage.setItem(HOME_WINNER_KEY, JSON.stringify(payload));
       window.dispatchEvent(new Event("storage"));
@@ -814,18 +831,20 @@
         const name = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
         let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
         if (tag && !tag.startsWith("#")) tag = "#" + tag;
-        const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
+        const id = `${String(row.ID || row.id || tag || "p")}_${idx + 1}`;
         const rawStatus = String(row.Status || row.status || "Registered").trim();
         const lower = rawStatus.toLowerCase();
         const isEliminated = lower.includes("elim");
         const isQualified = lower.includes("qual");
-        const parsedStars = row.Stars !== undefined ? Number(row.Stars) : parseStarsFromStatus(rawStatus);
+        const parsedStars = row.Stars !== undefined && row.Stars !== ""
+          ? Number(row.Stars)
+          : parseStarsFromStatus(rawStatus);
 
         return {
           id,
           ign: name,
           tag: tag || "#TAG",
-          th: activeTh || "TH19 - TH15",
+          th: String(row.TH || row.th || activeTh || "TH19 - TH15").trim(),
           stars: Number.isFinite(parsedStars) ? parsedStars : 0,
           status: rawStatus,
           isEliminated,
@@ -835,9 +854,18 @@
       });
     }
 
-    // Load live tournament state from Google Apps Script GET endpoint
+    // [EN: Load live tournament state with cache-busting query & no-store] [ML: Cache-busting vechu fresh data sheet-il ninnum load cheyyunnu]
     async function loadStateFromScript() {
-      const res = await fetch(SCRIPT_URL, { method: "GET" });
+      const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+      const res = await fetch(bustUrl, {
+        method: "GET",
+        cache: "no-store"
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} while loading sheet data.`);
+      }
+
       const data = await res.json();
       if (!data.ok) {
         throw new Error(data.error || "Failed to load data from Google Apps Script.");
@@ -874,18 +902,35 @@
       };
     }
 
-    // Send authenticated POST action to Google Apps Script
+    // [EN: Send POST action safely without preflight issues and validate response] [ML: POST action safe aayi ayachu response check cheyyunnu]
     async function postAdminAction(action, extraPayload = {}) {
-      if (!isAdminAuthenticated) return { ok: false, error: "Not authenticated" };
+      if (!isAdminAuthenticated) {
+        return { ok: false, error: "Not authenticated" };
+      }
+
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
         body: JSON.stringify({
           action,
           passcode: ADMIN_PASS,
           ...extraPayload
         })
       });
-      return await res.json();
+
+      if (!res.ok) {
+        return { ok: false, error: `Server returned HTTP ${res.status}` };
+      }
+
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (_err) {
+        return { ok: false, error: "Invalid JSON response from Apps Script. Check deployment." };
+      }
     }
 
     // Unlock admin workspace only when password matches mlys2026
@@ -920,10 +965,12 @@
     });
 
     // Save all rules boxes, rewards, tie-breaker, and rules text to Google Sheet
-    document.getElementById("save-tournament-cfg-btn").addEventListener("click", async () => {
+    document.getElementById("save-tournament-cfg-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
+      const btn = e.currentTarget;
       const note = document.getElementById("settings-saved-msg");
-      note.textContent = "Saving...";
+      btn.disabled = true;
+      setStatusNote(note, "Saving...", false, 0);
 
       const format = document.getElementById("cfg-format").value.trim() || "1v1 Knockout";
       const thRange = document.getElementById("cfg-th").value.trim() || "TH19 - TH15";
@@ -935,100 +982,133 @@
       const tieBreakerText = document.getElementById("cfg-tiebreaker-text").value.trim() || arenaState.tieBreakerText;
       const rulesText = document.getElementById("cfg-rules").value.trim() || DEFAULT_RULES;
 
-      arenaState.tournamentFormat = format;
-      arenaState.activeTh = thRange;
-      arenaState.streamTime = streamTime;
-      arenaState.matchTime = matchTime;
-      arenaState.attendanceLabel = attendanceLabel;
-      arenaState.matchMode = matchMode;
-      arenaState.rewardsText = rewardsText;
-      arenaState.tieBreakerText = tieBreakerText;
-      arenaState.rulesText = rulesText;
+      try {
+        const res = await postAdminAction("updateConfig", {
+          format,
+          thRange,
+          streamTime,
+          matchTime,
+          attendanceLabel,
+          matchMode,
+          rewardsText,
+          tieBreakerText,
+          rulesText
+        });
 
-      const res = await postAdminAction("updateConfig", {
-        format,
-        thRange,
-        streamTime,
-        matchTime,
-        attendanceLabel,
-        matchMode,
-        rewardsText,
-        tieBreakerText,
-        rulesText
-      });
+        if (!res.ok) {
+          setStatusNote(note, res.error || "Save failed!", true, 4000);
+          return;
+        }
 
-      if (res.ok) {
         await loadStateFromScript();
-        note.textContent = "Saved & Synced!";
-      } else {
-        note.textContent = "Saved (Deploy updated Code.gs to sync with Sheet)";
+        renderAdminAll();
+        setStatusNote(note, "Saved & Synced!", false, 2600);
+      } catch (err) {
+        setStatusNote(note, err.message || "Network error while saving.", true, 4000);
+      } finally {
+        btn.disabled = false;
       }
-
-      renderAdminAll();
-      setTimeout(() => { note.textContent = ""; }, 2600);
     });
 
     // Manually re-fetch latest rows from Google Sheets
-    document.getElementById("refresh-sheet-btn").addEventListener("click", async () => {
+    document.getElementById("refresh-sheet-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
+      const btn = e.currentTarget;
       const note = document.getElementById("settings-saved-msg");
-      note.textContent = "Syncing...";
+      btn.disabled = true;
+      setStatusNote(note, "Syncing...", false, 0);
       try {
         await loadStateFromScript();
         renderAdminAll();
-        note.textContent = "Synced!";
+        setStatusNote(note, "Synced!", false, 2200);
       } catch (err) {
-        note.textContent = err.message;
+        setStatusNote(note, err.message, true, 3500);
+      } finally {
+        btn.disabled = false;
       }
-      setTimeout(() => { note.textContent = ""; }, 2200);
     });
 
     // Generate bracket matches in Google Sheet Matches tab
-    document.getElementById("generate-bracket-btn").addEventListener("click", async () => {
+    document.getElementById("generate-bracket-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
-      const res = await postAdminAction("generateBracket");
-      if (!res.ok) {
-        alert(res.error || "Could not generate bracket.");
-        return;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      try {
+        const res = await postAdminAction("generateBracket");
+        if (!res.ok) {
+          alert(res.error || "Could not generate bracket.");
+          return;
+        }
+        await loadStateFromScript();
+        renderAdminAll();
+      } catch (err) {
+        alert(err.message || "Error generating bracket.");
+      } finally {
+        btn.disabled = false;
       }
-      await loadStateFromScript();
-      renderAdminAll();
     });
 
     // Clear all players and matches from Google Sheet
-    document.getElementById("clear-all-players-btn").addEventListener("click", async () => {
+    document.getElementById("clear-all-players-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
       if (!confirm("Delete all registered players and match results from Google Sheet?")) return;
-      const res = await postAdminAction("clearAll");
-      if (res.ok) {
+      const btn = e.currentTarget;
+      const msgEl = document.getElementById("players-saved-msg");
+      btn.disabled = true;
+      setStatusNote(msgEl, "Deleting all...", false, 0);
+      try {
+        const res = await postAdminAction("clearAll");
+        if (!res.ok) {
+          setStatusNote(msgEl, res.error || "Failed to delete all players.", true, 4000);
+          return;
+        }
         await loadStateFromScript();
-      } else {
-        arenaState.players = [];
-        arenaState.matches = [];
+        renderAdminAll();
+        setStatusNote(msgEl, "All players deleted!", false, 2500);
+      } catch (err) {
+        setStatusNote(msgEl, err.message || "Error deleting players.", true, 4000);
+      } finally {
+        btn.disabled = false;
       }
-      renderAdminAll();
     });
 
-    // Save stars for all players in the table
-    document.getElementById("save-all-stars-btn").addEventListener("click", async () => {
+    // [EN: Save stars for all players in the table and reload from sheet] [ML: Ella players-inte stars sheet-il save cheythu fresh data load cheyyunnu]
+    document.getElementById("save-all-stars-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
-      const inputs = Array.from(document.querySelectorAll(".star-input"));
-      for (const inp of inputs) {
-        const tag = inp.dataset.tag;
-        const starsVal = Math.max(0, Number(inp.value || 0));
-        const player = arenaState.players.find((pl) => pl.tag === tag);
-        if (player) {
-          player.stars = starsVal;
-          const baseStatus = player.isEliminated ? "Eliminated" : (player.isQualified ? "Qualified" : "Registered");
-          await postAdminAction("updatePlayerStatus", {
-            playerTag: tag,
-            status: starsVal > 0 ? `${baseStatus} | ${starsVal} ★` : baseStatus,
-            stars: starsVal
-          });
+      const btn = e.currentTarget;
+      const msgEl = document.getElementById("players-saved-msg");
+      btn.disabled = true;
+      setStatusNote(msgEl, "Saving stars...", false, 0);
+
+      try {
+        const inputs = Array.from(document.querySelectorAll(".star-input"));
+        for (const inp of inputs) {
+          const tag = inp.dataset.tag;
+          const starsVal = Math.max(0, Number(inp.value || 0));
+          const player = arenaState.players.find((pl) => pl.tag === tag);
+          if (player) {
+            const baseStatus = player.isEliminated
+              ? "Eliminated"
+              : (player.isQualified ? "Qualified" : "Registered");
+            const nextStatus = starsVal > 0 ? `${baseStatus} | ${starsVal} ★` : baseStatus;
+            const res = await postAdminAction("updatePlayerStatus", {
+              playerTag: tag,
+              status: nextStatus,
+              stars: starsVal
+            });
+            if (!res.ok) {
+              throw new Error(res.error || `Failed updating stars for ${tag}`);
+            }
+          }
         }
+        await loadStateFromScript();
+        renderAdminAll();
+        setStatusNote(msgEl, "Stars saved!", false, 2500);
+      } catch (err) {
+        setStatusNote(msgEl, err.message || "Error saving stars.", true, 4000);
+      } finally {
+        btn.disabled = false;
       }
-      await loadStateFromScript();
-      renderAdminAll();
     });
 
     // Handle photo file upload into base64 data URL
@@ -1083,17 +1163,14 @@
       const msgEl = document.getElementById("winner-post-msg");
 
       if (!nameVal && !photoVal) {
-        msgEl.style.color = "#fca5a5";
-        msgEl.textContent = "Enter winner name or photo first!";
+        setStatusNote(msgEl, "Enter winner name or photo first!", true, 3000);
         return;
       }
 
       saveHomeWinner({ title: titleVal, name: nameVal, photo: photoVal });
       renderWinnerPreview();
       updateKpis(arenaState);
-      msgEl.style.color = "#86efac";
-      msgEl.textContent = "Posted to Home Page!";
-      setTimeout(() => { msgEl.textContent = ""; }, 2500);
+      setStatusNote(msgEl, "Posted to Home Page!", false, 2500);
     });
 
     // Clear Season Winner from Home page
@@ -1108,9 +1185,7 @@
       renderWinnerPreview();
       updateKpis(arenaState);
       const msgEl = document.getElementById("winner-post-msg");
-      msgEl.style.color = "#ffd84d";
-      msgEl.textContent = "Cleared from Home Page.";
-      setTimeout(() => { msgEl.textContent = ""; }, 2200);
+      setStatusNote(msgEl, "Cleared from Home Page.", false, 2200);
     });
 
     // Refresh top KPI counters
@@ -1121,7 +1196,9 @@
       document.getElementById("kpi-total").textContent = String(state.players.length);
       document.getElementById("kpi-th").textContent = state.activeTh || "TH19 - TH15";
       document.getElementById("kpi-format").textContent = state.tournamentFormat || "1v1 Knockout";
-      document.getElementById("kpi-champion").textContent = savedWinner.name ? savedWinner.name : (savedWinner.photo ? (savedWinner.title || "Winner Posted") : "Pending");
+      document.getElementById("kpi-champion").textContent = savedWinner.name
+        ? savedWinner.name
+        : (savedWinner.photo ? (savedWinner.title || "Winner Posted") : "Pending");
     }
 
     // Render all sections in admin workspace
@@ -1253,12 +1330,19 @@
           if (!winner || winner === "TBD" || winner === "BYE") return;
           const stars = arenaState.matchStars[matchId] || { p1: 0, p2: 0 };
           const notes = `Stars P1:${stars.p1} / P2:${stars.p2}`;
-          const res = await postAdminAction("updateMatch", { matchId, winner, notes });
-          if (res.ok) {
+          btn.disabled = true;
+          try {
+            const res = await postAdminAction("updateMatch", { matchId, winner, notes });
+            if (!res.ok) {
+              alert(res.error || "Failed to update match.");
+              return;
+            }
             await loadStateFromScript();
             renderAdminAll();
-          } else {
-            alert(res.error || "Failed to update match.");
+          } catch (err) {
+            alert(err.message || "Error updating match.");
+          } finally {
+            btn.disabled = false;
           }
         });
       });
@@ -1266,10 +1350,19 @@
       container.querySelectorAll("[data-reset-mid]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const matchId = btn.dataset.resetMid;
-          const res = await postAdminAction("updateMatch", { matchId, winner: "", notes: "Reset" });
-          if (res.ok) {
+          btn.disabled = true;
+          try {
+            const res = await postAdminAction("updateMatch", { matchId, winner: "", notes: "Reset" });
+            if (!res.ok) {
+              alert(res.error || "Failed to reset match.");
+              return;
+            }
             await loadStateFromScript();
             renderAdminAll();
+          } catch (err) {
+            alert(err.message || "Error resetting match.");
+          } finally {
+            btn.disabled = false;
           }
         });
       });
@@ -1315,40 +1408,56 @@
       tbody.querySelectorAll("[data-qual-tag]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ptag = btn.dataset.qualTag;
+          const msgEl = document.getElementById("players-saved-msg");
           const target = arenaState.players.find((pl) => pl.tag === ptag);
           const starsVal = target ? Number(target.stars || 0) : 0;
-          const res = await postAdminAction("updatePlayerStatus", {
-            playerTag: ptag,
-            status: starsVal > 0 ? `Qualified | ${starsVal} ★` : "Qualified"
-          });
-          if (res.ok) {
+          btn.disabled = true;
+          try {
+            const res = await postAdminAction("updatePlayerStatus", {
+              playerTag: ptag,
+              status: starsVal > 0 ? `Qualified | ${starsVal} ★` : "Qualified",
+              stars: starsVal
+            });
+            if (!res.ok) {
+              setStatusNote(msgEl, res.error || "Failed to update status.", true, 3500);
+              return;
+            }
             await loadStateFromScript();
-          } else if (target) {
-            target.isQualified = true;
-            target.isEliminated = false;
-            target.status = "Qualified";
+            renderAdminAll();
+            setStatusNote(msgEl, `${ptag} marked Qualified`, false, 2000);
+          } catch (err) {
+            setStatusNote(msgEl, err.message || "Error updating status.", true, 3500);
+          } finally {
+            btn.disabled = false;
           }
-          renderAdminAll();
         });
       });
 
       tbody.querySelectorAll("[data-elim-tag]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ptag = btn.dataset.elimTag;
+          const msgEl = document.getElementById("players-saved-msg");
           const target = arenaState.players.find((pl) => pl.tag === ptag);
           const starsVal = target ? Number(target.stars || 0) : 0;
-          const res = await postAdminAction("updatePlayerStatus", {
-            playerTag: ptag,
-            status: starsVal > 0 ? `Eliminated | ${starsVal} ★` : "Eliminated"
-          });
-          if (res.ok) {
+          btn.disabled = true;
+          try {
+            const res = await postAdminAction("updatePlayerStatus", {
+              playerTag: ptag,
+              status: starsVal > 0 ? `Eliminated | ${starsVal} ★` : "Eliminated",
+              stars: starsVal
+            });
+            if (!res.ok) {
+              setStatusNote(msgEl, res.error || "Failed to update status.", true, 3500);
+              return;
+            }
             await loadStateFromScript();
-          } else if (target) {
-            target.isEliminated = true;
-            target.isQualified = false;
-            target.status = "Eliminated";
+            renderAdminAll();
+            setStatusNote(msgEl, `${ptag} marked Eliminated`, false, 2000);
+          } catch (err) {
+            setStatusNote(msgEl, err.message || "Error updating status.", true, 3500);
+          } finally {
+            btn.disabled = false;
           }
-          renderAdminAll();
         });
       });
 
@@ -1362,15 +1471,23 @@
 
       tbody.querySelectorAll("[data-del-player]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const pid = btn.dataset.delPlayer;
           const ptag = btn.dataset.tag;
-          const res = await postAdminAction("deletePlayer", { playerTag: ptag });
-          if (res.ok) {
+          const msgEl = document.getElementById("players-saved-msg");
+          btn.disabled = true;
+          try {
+            const res = await postAdminAction("deletePlayer", { playerTag: ptag });
+            if (!res.ok) {
+              setStatusNote(msgEl, res.error || `Failed to delete ${ptag}`, true, 3500);
+              return;
+            }
             await loadStateFromScript();
-          } else {
-            arenaState.players = arenaState.players.filter((pl) => pl.id !== pid);
+            renderAdminAll();
+            setStatusNote(msgEl, `Deleted ${ptag}`, false, 2000);
+          } catch (err) {
+            setStatusNote(msgEl, err.message || "Error deleting player.", true, 3500);
+          } finally {
+            btn.disabled = false;
           }
-          renderAdminAll();
         });
       });
     }
