@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MLYS Elite Series — Clash of Clans Tournament</title>
   <style>
-- {
+    * {
       box-sizing: border-box;
     }
 
@@ -261,6 +261,7 @@
       position: relative;
       z-index: 6;
       width: 100%;
+      max-width: 100%;
       margin: 0;
       padding: clamp(12px, 1.5vw, 18px) clamp(14px, 2.4vw, 34px);
       display: flex;
@@ -296,8 +297,10 @@
     .top-nav {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: clamp(12px, 2.2vw, 28px);
       font-size: clamp(13px, 1.25vw, 15px);
+      flex-wrap: wrap;
       max-width: 100%;
     }
 
@@ -314,6 +317,8 @@
     }
 
     .top-register-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
       padding: clamp(7px, 0.75vw, 9px) clamp(14px, 1.3vw, 18px);
       border-radius: 6px;
       background: linear-gradient(180deg, #ffe259 0%, #d89500 100%);
