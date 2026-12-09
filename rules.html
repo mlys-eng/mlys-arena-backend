@@ -559,10 +559,9 @@
   </div>
 
   <script>
-    // Deployed Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
+    const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
 
-    // Button actions to expand or collapse all sections
     const ruleSections = Array.from(document.querySelectorAll(".rule-section"));
     const expandBtn = document.getElementById("expand-all-btn");
     const collapseBtn = document.getElementById("collapse-all-btn");
@@ -579,47 +578,108 @@
       });
     }
 
-    // Sync all rules boxes and cards from Google Apps Script / Admin Panel
-    async function syncRulesMeta() {
+    function readLocalRulesConfig() {
       try {
-        const res = await fetch(SCRIPT_URL, { method: "GET" });
-        const data = await res.json();
-        if (!data || !data.ok || !data.config) return;
-        const cfg = data.config;
+        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_e) {
+        return null;
+      }
+    }
 
-        const formatText = String(cfg.format || "1v1 Knockout (16 Players)").trim();
-        const thText = String(cfg.thRange || "TH19 - TH15").trim();
-        const streamText = String(cfg.streamTime || "7:30 PM IST").trim();
-        const matchText = String(cfg.matchTime || "8:00 PM IST").trim();
-        const attText = String(cfg.attendanceLabel || `${cfg.attendanceMinutes || 5}-Min Attendance`).trim();
-        const modeText = String(cfg.matchMode || "eSports Mode Only").trim();
-        const rewardsText = String(cfg.rewardsText || "Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion.").trim();
-        const tieBreakerText = String(cfg.tieBreakerText || `Eligible Town Halls: ${thText}. Tie-breaker: ${cfg.tieBreaker || "higher destruction % or faster time / friendly rematch."}`).trim();
+    function applyRulesConfig(cfg) {
+      if (!cfg) return;
 
-        if (cfg.brand && cfg.hashtag) {
-          document.getElementById("rules-presents-line").textContent = `${String(cfg.brand).toUpperCase()} • #${String(cfg.hashtag).toUpperCase()}`;
-          document.getElementById("rules-footer").textContent = `${cfg.series || "MLYS Elite Series - Season 1"} • ${cfg.brand} • #${cfg.hashtag}`;
+      const formatText = String(cfg.format || "1v1 Knockout (16 Players)").trim();
+      const thText = String(cfg.thRange || "TH19 - TH15").trim();
+      const streamText = String(cfg.streamTime || "7:30 PM IST").trim();
+      const matchText = String(cfg.matchTime || "8:00 PM IST").trim();
+      const attText = String(cfg.attendanceLabel || `${cfg.attendanceMinutes || 5}-Min Attendance`).trim();
+      const modeText = String(cfg.matchMode || "eSports Mode Only").trim();
+      const rewardsText = String(cfg.rewardsText || "Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion.").trim();
+      const tieBreakerText = String(cfg.tieBreakerText || `Eligible Town Halls: ${thText}. Tie-breaker: ${cfg.tieBreaker || "higher destruction % or faster time / friendly rematch."}`).trim();
+
+      const seriesName = String(cfg.homeTitleText || cfg.series || "MLYS Elite Series - Season 1").trim();
+      const brandTagEl = document.getElementById("rules-brand-tag");
+      if (brandTagEl) brandTagEl.textContent = seriesName;
+
+      if (cfg.brand && cfg.hashtag) {
+        document.getElementById("rules-presents-line").textContent = `${String(cfg.brand).toUpperCase()} • #${String(cfg.hashtag).toUpperCase()}`;
+        document.getElementById("rules-footer").textContent = `${seriesName} • ${cfg.brand} • #${cfg.hashtag}`;
+      } else {
+        document.getElementById("rules-footer").textContent = `${seriesName} • Malayalees Esports • #GROWWITHMLYS`;
+      }
+
+      document.getElementById("rules-subtitle").textContent =
+        `${formatText} • Town Hall ${thText} • Stream ${streamText} / Match ${matchText}`;
+      document.getElementById("q-format").textContent = formatText;
+      document.getElementById("q-schedule").textContent = `${streamText} • ${matchText}`;
+      document.getElementById("q-attendance").textContent = attText;
+      document.getElementById("q-mode").textContent = modeText;
+      document.getElementById("q-th").textContent = thText;
+      document.getElementById("rewards-text").textContent = rewardsText;
+      document.getElementById("tiebreaker-text").textContent = tieBreakerText;
+
+      if (cfg.rulesText && String(cfg.rulesText).trim()) {
+        const lines = String(cfg.rulesText).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length) {
+          document.getElementById("sec-01-body").innerHTML =
+            lines.map((line, i) => `<div class="rule-item"><strong>Rule ${i + 1}:</strong> ${line}</div>`).join("");
         }
+      }
+    }
 
-        document.getElementById("rules-subtitle").textContent =
-          `${formatText} • Town Hall ${thText} • Stream ${streamText} / Match ${matchText}`;
-        document.getElementById("q-format").textContent = formatText;
-        document.getElementById("q-schedule").textContent = `${streamText} • ${matchText}`;
-        document.getElementById("q-attendance").textContent = attText;
-        document.getElementById("q-mode").textContent = modeText;
-        document.getElementById("q-th").textContent = thText;
-        document.getElementById("rewards-text").textContent = rewardsText;
-        document.getElementById("tiebreaker-text").textContent = tieBreakerText;
+    async function syncRulesMeta() {
+      const localCfg = readLocalRulesConfig();
+      if (localCfg) applyRulesConfig(localCfg);
 
-        if (cfg.rulesText && String(cfg.rulesText).trim()) {
-          const lines = String(cfg.rulesText).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          if (lines.length) {
-            document.getElementById("sec-01-body").innerHTML =
-              lines.map((line, i) => `<div class="rule-item"><strong>Rule ${i + 1}:</strong> ${line}</div>`).join("");
-          }
+      try {
+        const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+        const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        const sheetCfg = data.config || {};
+        const latestLocal = readLocalRulesConfig() || {};
+        const localUpdatedAt = Number(latestLocal._updatedAt || 0);
+        const sheetUpdatedAt = Number(sheetCfg._updatedAt || 0);
+
+        if (localUpdatedAt > 0 && localUpdatedAt > sheetUpdatedAt) {
+          applyRulesConfig(latestLocal);
+        } else {
+          const merged = Object.assign({}, sheetCfg, {
+            format: sheetCfg.format ?? latestLocal.format,
+            thRange: sheetCfg.thRange ?? latestLocal.thRange,
+            streamTime: sheetCfg.streamTime ?? latestLocal.streamTime,
+            matchTime: sheetCfg.matchTime ?? latestLocal.matchTime,
+            attendanceLabel: sheetCfg.attendanceLabel ?? latestLocal.attendanceLabel,
+            matchMode: sheetCfg.matchMode ?? latestLocal.matchMode,
+            rewardsText: sheetCfg.rewardsText ?? latestLocal.rewardsText,
+            tieBreakerText: sheetCfg.tieBreakerText ?? latestLocal.tieBreakerText,
+            rulesText: sheetCfg.rulesText ?? latestLocal.rulesText,
+            homeTitleText: sheetCfg.homeTitleText ?? latestLocal.homeTitleText
+          });
+          applyRulesConfig(merged);
+          try {
+            localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(merged));
+          } catch (_e) {}
         }
       } catch (_err) {}
     }
+
+    window.addEventListener("storage", () => {
+      const localCfg = readLocalRulesConfig();
+      if (localCfg) applyRulesConfig(localCfg);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncRulesMeta();
+    });
+
+    window.addEventListener("focus", () => {
+      const localCfg = readLocalRulesConfig();
+      if (localCfg) applyRulesConfig(localCfg);
+    });
 
     // Animation for floating golden embers in background
     (() => {

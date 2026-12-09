@@ -454,9 +454,12 @@
     .powered-by {
       margin-top: 10px;
       font-size: clamp(12.5px, 1.3vw, 15.5px);
-      font-weight: 600;
-      color: #ece5d8;
+      font-weight: 700;
+      color: #f4efe6;
       letter-spacing: 0.7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(10, 8, 6, 0.72);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
@@ -503,11 +506,12 @@
 
     .smooth-reveal {
       opacity: 0;
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
       transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
     }
 
     .smooth-reveal.revealed {
@@ -525,46 +529,71 @@
       text-align: center;
     }
 
+    /* Normal photo + gold pill title + glowing green winner name */
     .home-winner-showcase {
       display: none;
-      margin: 0 auto 18px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(35, 23, 9, 0.84) 0%, rgba(12, 10, 8, 0.9) 100%);
-      border: 1.5px solid #ffd84d;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      margin: 0 auto 24px;
+      padding: 8px 18px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 18px;
       justify-content: center;
+      text-align: left;
+      max-width: 720px;
     }
 
     .home-winner-showcase.visible {
       display: inline-flex;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .home-winner-photo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: clamp(92px, 12vw, 128px);
+      height: clamp(92px, 12vw, 128px);
       object-fit: cover;
-      border: 2px solid #ffd84d;
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
       display: none;
+      flex-shrink: 0;
+    }
+
+    .home-winner-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
     }
 
     .home-winner-label {
-      font-size: 10px;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(255, 205, 45, 0.16);
+      border-left: 3px solid #ffd84d;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: #ffd84d;
-      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffe259;
+      font-weight: 900;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
     .home-winner-name {
-      font-size: 16px;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(24px, 3.2vw, 36px);
       font-weight: 900;
-      color: #86efac;
-      margin-top: 1px;
+      letter-spacing: 1px;
+      color: #4ade80;
+      margin-top: 5px;
+      line-height: 1.08;
+      text-shadow:
+        0 2px 0 #0b3b1e,
+        0 6px 16px rgba(0, 0, 0, 0.98),
+        0 0 22px rgba(74, 222, 128, 0.32);
     }
 
     .cta-row {
@@ -827,7 +856,8 @@
     .follow-note {
       margin: 12px 0 0;
       font-size: 12.5px;
-      color: #b8b0a2;
+      color: #d6cbb8;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
     .disclaimer-block {
@@ -836,12 +866,15 @@
       width: 100%;
       max-width: 1060px;
       margin: 20px auto 8px;
-      padding: 16px 16px 6px;
-      border-top: 1px solid rgba(255, 204, 51, 0.24);
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(10, 8, 6, 0.88);
+      border: 1px solid rgba(255, 204, 51, 0.28);
       text-align: center;
-      font-size: 12px;
-      color: #b8b0a2;
-      line-height: 1.6;
+      font-size: 12.5px;
+      color: #e8dfd0;
+      line-height: 1.65;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
     .bottom-bar {
@@ -855,8 +888,8 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 11.5px;
-      color: #d0cabf;
+      font-size: 12px;
+      color: #e2dbd0;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
@@ -900,6 +933,15 @@
 
       .tournament-sub {
         font-size: 20px;
+      }
+
+      .home-winner-showcase {
+        gap: 14px;
+      }
+
+      .home-winner-photo {
+        width: 84px;
+        height: 84px;
       }
 
       .btn-gold,
@@ -977,10 +1019,10 @@
         </div>
 
         <nav class="top-nav">
-          <a href="./rules.html#entry-process">How to Join</a>
-          <a href="./bracket.html">Bracket</a>
-          <a href="./rules.html">Rules</a>
-          <a href="./register.html" class="top-register-btn">Register</a>
+          <a href="./rules.html#entry-process" id="nav-how-to-join">How to Join</a>
+          <a href="./bracket.html" id="nav-bracket">Bracket</a>
+          <a href="./rules.html" id="nav-rules">Rules</a>
+          <a href="./register.html" class="top-register-btn" id="nav-register">Register</a>
         </nav>
       </header>
 
@@ -1006,7 +1048,7 @@
           <div class="season-pill intro-anim" style="--intro-delay: 440ms;" id="season-pill">SEASON 1</div>
         </div>
 
-        <div class="powered-by intro-anim" style="--intro-delay: 520ms;" id="powered-by">1v1 Knockout &bull; TH19 - TH15 &bull; #GROWWITHMLYS</div>
+        <div class="powered-by intro-anim" style="--intro-delay: 520ms; display: none;" id="powered-by"></div>
 
         <div class="countdown-grid intro-anim" style="--intro-delay: 600ms;" id="countdown-grid">
           <div class="cd-card"><strong id="cd-days">00</strong><span>Days</span></div>
@@ -1018,20 +1060,20 @@
     </div>
 
     <div class="below-countdown-wrap">
-      <div class="home-winner-showcase smooth-reveal" style="--reveal-delay: 0ms;" id="home-winner-showcase">
+      <div class="home-winner-showcase" id="home-winner-showcase">
         <img id="home-winner-photo" class="home-winner-photo" alt="Season Winner" />
-        <div style="text-align:left;">
-          <div class="home-winner-label" id="home-winner-label">Season Champion</div>
+        <div class="home-winner-info">
+          <div class="home-winner-label" id="home-winner-label">SEASON CHAMPION 1</div>
           <div class="home-winner-name" id="home-winner-name"></div>
         </div>
       </div>
 
       <div class="cta-row" id="hero-cta-row">
-        <a href="./register.html" class="btn-gold smooth-reveal" style="--reveal-delay: 40ms;">Register Now</a>
+        <a href="./register.html" class="btn-gold smooth-reveal" style="--reveal-delay: 40ms;" id="home-cta-primary">Register Now</a>
         <a href="https://www.youtube.com/@punnakkadangaming" target="_blank" rel="noopener noreferrer" class="btn-live smooth-reveal" style="--reveal-delay: 90ms;" id="watch-live-btn">
           <span class="live-dot" aria-hidden="true"></span>Watch Live
         </a>
-        <a href="./rules.html" class="btn-dark smooth-reveal" style="--reveal-delay: 140ms;">Official Rules</a>
+        <a href="./rules.html" class="btn-dark smooth-reveal" style="--reveal-delay: 140ms;" id="home-cta-secondary">Official Rules</a>
       </div>
 
       <div class="live-meta-bar" id="hero-meta-bar">
@@ -1042,7 +1084,7 @@
     </div>
 
     <section class="lower-reveal-section" id="champion-rewards-section" aria-label="Champion Rewards">
-      <h2 class="prize-section-heading smooth-reveal" style="--reveal-delay: 30ms;">CHAMPION REWARDS</h2>
+      <h2 class="prize-section-heading smooth-reveal" style="--reveal-delay: 30ms;" id="home-rewards-heading">CHAMPION REWARDS</h2>
       <div class="mlys-prize-card smooth-reveal" style="--reveal-delay: 90ms;">
         <div class="mlys-prize-left-bar"></div>
 
@@ -1101,11 +1143,11 @@
         </div>
 
         <div class="mlys-prize-content">
-          <div class="mlys-prize-kicker">CHAMPION PRIZE</div>
-          <div class="mlys-prize-headline">
+          <div class="mlys-prize-kicker" id="home-prize-kicker">CHAMPION PRIZE</div>
+          <div class="mlys-prize-headline" id="home-prize-headline">
             GOLD <span class="mlys-prize-gold-word">PASS</span> &amp; CERTIFICATE
           </div>
-          <p class="mlys-prize-desc">
+          <p class="mlys-prize-desc" id="home-prize-desc">
             Every Town Hall champion wins a Gold Pass and<br>
             MLYS Elite Series Champion Certificate.
           </p>
@@ -1133,35 +1175,35 @@
     </section>
 
     <section class="follow-section" id="follow-us-section" aria-label="Follow Us">
-      <h2 class="follow-heading smooth-reveal" style="--reveal-delay: 30ms;">FOLLOW US</h2>
+      <h2 class="follow-heading smooth-reveal" style="--reveal-delay: 30ms;" id="home-follow-heading">FOLLOW US</h2>
       <div class="follow-buttons">
         <a href="https://www.youtube.com/@punnakkadangaming" target="_blank" rel="noopener noreferrer" class="follow-btn smooth-reveal" style="--reveal-delay: 70ms;" id="social-yt">YOUTUBE</a>
         <a href="https://www.instagram.com/punnakkadangaming/" target="_blank" rel="noopener noreferrer" class="follow-btn smooth-reveal" style="--reveal-delay: 120ms;" id="social-ig">INSTAGRAM</a>
         <a href="./register.html" class="follow-btn smooth-reveal" style="--reveal-delay: 170ms;" id="social-wa">WHATSAPP GROUP</a>
       </div>
-      <p class="follow-note smooth-reveal" style="--reveal-delay: 200ms;">The tournament WhatsApp group link appears after you register.</p>
+      <p class="follow-note smooth-reveal" style="--reveal-delay: 200ms;" id="home-follow-note">The tournament WhatsApp group link appears after you register.</p>
     </section>
 
     <div class="disclaimer-block smooth-reveal" style="--reveal-delay: 50ms;" id="disclaimer-block">
-      <div>Organized by Malayalees Clash of Clans Team &middot; Powered by Aanapara Brothers Gaming Community</div>
-      <div>Not affiliated with, endorsed, sponsored or approved by Supercell.</div>
+      <div id="footer-org-line">Organized by Malayalees Clash of Clans Team &middot; Powered by Aanapara Brothers Gaming Community</div>
+      <div id="footer-disc-line">Not affiliated with, endorsed, sponsored or approved by Supercell.</div>
     </div>
 
     <footer class="bottom-bar smooth-reveal" style="--reveal-delay: 80ms;" id="bottom-bar">
-      <span>MLYS Elite Series &bull; Malayalees Esports</span>
-      <a href="./admin.html">Admin Panel</a>
+      <span id="footer-bottom-left">MLYS Elite Series &bull; Malayalees Esports</span>
+      <a href="./admin.html" id="footer-admin-link">Admin Panel</a>
     </footer>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
     const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
+    const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
     const targetTime = new Date("2026-12-15T20:00:00+05:30").getTime();
 
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 700;
 
-    // Ember particles
     (function initEmbers() {
       const canvas = document.getElementById("ambient-fire-canvas");
       if (!canvas || reduceMotion) return;
@@ -1254,28 +1296,34 @@
       requestAnimationFrame(render);
     })();
 
-    // Replay shield emblem pop animation on load
-    (function refreshShieldEmblem() {
+    function replayShieldPop() {
       const shield = document.getElementById("gold-pass-shield-logo");
-      if (!shield) return;
+      if (!shield || reduceMotion) return;
       shield.style.animation = "none";
       void shield.offsetWidth;
       shield.style.animation = "shieldRefreshPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both";
-    })();
+    }
 
-    // Reliable mobile & desktop scroll reveal so no section stays hidden
     (function initScrollReveal() {
       const items = Array.from(document.querySelectorAll(".smooth-reveal"));
       if (!items.length) return;
 
-      const revealVisible = () => {
+      if (reduceMotion) {
+        items.forEach((el) => el.classList.add("revealed"));
+        return;
+      }
+
+      const revealInView = () => {
         const vh = window.innerHeight || document.documentElement.clientHeight || 800;
         for (let i = 0; i < items.length; i++) {
           const el = items[i];
           if (el.classList.contains("revealed")) continue;
           const rect = el.getBoundingClientRect();
-          if (rect.top <= vh + 80) {
+          if (rect.top <= vh * 0.96 && rect.bottom >= -60) {
             el.classList.add("revealed");
+            if (el.closest("#champion-rewards-section")) {
+              replayShieldPop();
+            }
           }
         }
       };
@@ -1286,22 +1334,24 @@
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add("revealed");
+                if (entry.target.closest("#champion-rewards-section")) {
+                  replayShieldPop();
+                }
                 io.unobserve(entry.target);
               }
             });
           },
-          { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
+          { threshold: 0.02, rootMargin: "0px 0px -20px 0px" }
         );
         items.forEach((el) => io.observe(el));
       }
 
-      window.addEventListener("scroll", revealVisible, { passive: true });
-      window.addEventListener("resize", revealVisible, { passive: true });
-      setTimeout(revealVisible, 120);
-      setTimeout(revealVisible, 600);
+      window.addEventListener("scroll", revealInView, { passive: true });
+      window.addEventListener("resize", revealInView, { passive: true });
+      requestAnimationFrame(revealInView);
+      setTimeout(revealInView, 180);
     })();
 
-    // Dragon keying
     const dragonRenderers = [];
 
     function registerKeyedRenderer(videoEl, canvasEl) {
@@ -1372,7 +1422,6 @@
 
     initDragonVideos();
 
-    // Click FX overlay
     const fxCanvas = document.getElementById("fx-overlay");
     const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
     const fxBolts = [];
@@ -1660,12 +1709,35 @@
       cdEls.s.textContent = String(secs).padStart(2, "0");
     }
 
-    function renderSeasonWinnerOnHome() {
-      let data = { title: "Season Champion", name: "", photo: "" };
+    function readLocalConfigSafe() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    // Render normal image without background cutout or blend distortion
+    function renderSeasonWinnerOnHome(overrideData = null) {
+      let data = { title: "SEASON CHAMPION 1", name: "", photo: "" };
       try {
         const raw = localStorage.getItem(HOME_WINNER_KEY);
-        if (raw) data = JSON.parse(raw);
+        if (raw) data = Object.assign(data, JSON.parse(raw));
       } catch (_e) {}
+
+      const localCfg = readLocalConfigSafe();
+      if (!data.name && !data.photo && localCfg && (localCfg.winnerName || localCfg.winnerPhoto)) {
+        data = {
+          title: localCfg.winnerTitle || "SEASON CHAMPION 1",
+          name: localCfg.winnerName || "",
+          photo: localCfg.winnerPhoto || ""
+        };
+      }
+
+      if (overrideData && (overrideData.name || overrideData.photo)) {
+        data = Object.assign(data, overrideData);
+      }
 
       const box = document.getElementById("home-winner-showcase");
       const imgEl = document.getElementById("home-winner-photo");
@@ -1674,59 +1746,190 @@
 
       if (!data.name && !data.photo) {
         box.classList.remove("visible");
+        if (imgEl) {
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+        }
         return;
       }
 
       box.classList.add("visible");
-      labelEl.textContent = data.title || "Season Champion";
+      labelEl.textContent = (data.title || "SEASON CHAMPION 1").toUpperCase();
       nameEl.textContent = data.name || (data.title || "Season Winner");
-      if (data.photo) {
-        imgEl.src = data.photo;
-        imgEl.style.display = "block";
-      } else {
-        imgEl.removeAttribute("src");
-        imgEl.style.display = "none";
+      if (imgEl) {
+        if (data.photo) {
+          imgEl.src = data.photo;
+          imgEl.style.display = "block";
+        } else {
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+        }
       }
     }
 
+    function applyAdminConfigToHome(cfg) {
+      if (!cfg) return;
+
+      const setOrHide = (el, val) => {
+        if (!el) return;
+        const clean = String(val ?? "").trim();
+        el.textContent = clean;
+        el.style.display = clean ? "" : "none";
+      };
+
+      if (cfg.homeBadgeText !== undefined) {
+        setOrHide(document.getElementById("presents-tag"), cfg.homeBadgeText);
+      }
+
+      if (cfg.homeTitleText !== undefined && String(cfg.homeTitleText).trim()) {
+        const parts = String(cfg.homeTitleText).trim().split(/\s+-\s+/);
+        const seriesEl = document.getElementById("series-title");
+        const pillEl = document.getElementById("season-pill");
+        if (seriesEl) seriesEl.textContent = parts[0] || String(cfg.homeTitleText).trim();
+        if (parts.length > 1 && pillEl) pillEl.textContent = parts.slice(1).join(" - ");
+      }
+
+      if (cfg.sublineText !== undefined) {
+        setOrHide(document.getElementById("powered-by"), cfg.sublineText);
+      }
+
+      if (cfg.homePrimaryBtnText && String(cfg.homePrimaryBtnText).trim()) {
+        const pBtn = document.getElementById("home-cta-primary");
+        if (pBtn) pBtn.textContent = String(cfg.homePrimaryBtnText).trim();
+      }
+
+      if (cfg.homeSecondaryBtnText && String(cfg.homeSecondaryBtnText).trim()) {
+        const sBtn = document.getElementById("home-cta-secondary");
+        if (sBtn) sBtn.textContent = String(cfg.homeSecondaryBtnText).trim();
+      }
+
+      if (cfg.homeSectionTitle && String(cfg.homeSectionTitle).trim()) {
+        const secTitle = document.getElementById("home-rewards-heading");
+        if (secTitle) secTitle.textContent = String(cfg.homeSectionTitle).trim();
+      }
+
+      if (cfg.rewardsText && String(cfg.rewardsText).trim()) {
+        const descEl = document.getElementById("home-prize-desc");
+        if (descEl) descEl.textContent = String(cfg.rewardsText).trim();
+      }
+
+      if (cfg.format) {
+        const fmtEl = document.getElementById("home-format-label");
+        if (fmtEl) fmtEl.textContent = cfg.format;
+      }
+
+      if (cfg.streamTime || cfg.matchTime) {
+        const timeEl = document.getElementById("home-time-label");
+        if (timeEl) timeEl.textContent = `${cfg.streamTime || "7:30 PM IST"} / ${cfg.matchTime || "8:00 PM IST"}`;
+      }
+
+      if (cfg.liveLink) {
+        const liveBtn = document.getElementById("watch-live-btn");
+        if (liveBtn) liveBtn.href = cfg.liveLink;
+      }
+
+      if (cfg.youtube) {
+        const ytBtn = document.getElementById("social-yt");
+        if (ytBtn) ytBtn.href = cfg.youtube;
+      }
+
+      if (cfg.instagram) {
+        const igBtn = document.getElementById("social-ig");
+        if (igBtn) igBtn.href = cfg.instagram;
+      }
+
+      if (cfg.winnerName !== undefined || cfg.winnerPhoto !== undefined) {
+        renderSeasonWinnerOnHome({
+          title: cfg.winnerTitle || "SEASON CHAMPION 1",
+          name: cfg.winnerName || "",
+          photo: cfg.winnerPhoto || ""
+        });
+      }
+
+      const discBlock = document.getElementById("disclaimer-block");
+      const orgEl = document.getElementById("footer-org-line");
+      const discEl = document.getElementById("footer-disc-line");
+
+      if (cfg.footerOrgText !== undefined && orgEl) {
+        const cleanOrg = String(cfg.footerOrgText).trim();
+        orgEl.textContent = cleanOrg;
+        orgEl.style.display = cleanOrg ? "block" : "none";
+      }
+
+      if (cfg.footerDiscText !== undefined && discEl) {
+        const cleanDisc = String(cfg.footerDiscText).trim();
+        discEl.textContent = cleanDisc;
+        discEl.style.display = cleanDisc ? "block" : "none";
+      }
+
+      if (discBlock && orgEl && discEl) {
+        const hasOrg = String(orgEl.textContent || "").trim().length > 0;
+        const hasDisc = String(discEl.textContent || "").trim().length > 0;
+        discBlock.style.display = (hasOrg || hasDisc) ? "" : "none";
+      }
+    }
+
+    function loadCachedHomeConfig() {
+      const localCfg = readLocalConfigSafe();
+      if (localCfg) applyAdminConfigToHome(localCfg);
+    }
+
     async function syncLiveConfig() {
+      loadCachedHomeConfig();
       try {
-        const res = await fetch(SCRIPT_URL, { method: "GET" });
+        const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+        const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
         const data = await res.json();
         if (!data || !data.ok) return;
 
         if (Array.isArray(data.players)) {
-          document.getElementById("home-player-count").textContent = String(data.players.length);
+          const countEl = document.getElementById("home-player-count");
+          if (countEl) countEl.textContent = String(data.players.length);
         }
 
-        const cfg = data.config || {};
-        if (cfg.format) {
-          document.getElementById("home-format-label").textContent = cfg.format;
-        }
-        if (cfg.streamTime || cfg.matchTime) {
-          document.getElementById("home-time-label").textContent =
-            `${cfg.streamTime || "7:30 PM IST"} / ${cfg.matchTime || "8:00 PM IST"}`;
-        }
-        if (cfg.format || cfg.thRange || cfg.hashtag) {
-          document.getElementById("powered-by").textContent =
-            `${cfg.format || "1v1 Knockout"} • ${cfg.thRange || "TH19 - TH15"} • #${cfg.hashtag || "GROWWITHMLYS"}`;
-        }
-        if (cfg.liveLink) {
-          const liveBtn = document.getElementById("watch-live-btn");
-          if (liveBtn) liveBtn.href = cfg.liveLink;
-        }
-        if (cfg.youtube) {
-          const ytBtn = document.getElementById("social-yt");
-          if (ytBtn) ytBtn.href = cfg.youtube;
-        }
-        if (cfg.instagram) {
-          const igBtn = document.getElementById("social-ig");
-          if (igBtn) igBtn.href = cfg.instagram;
+        if (data.config) {
+          const localCfg = readLocalConfigSafe() || {};
+          const localUpdatedAt = Number(localCfg._updatedAt || 0);
+          const sheetUpdatedAt = Number(data.config._updatedAt || 0);
+
+          if (localUpdatedAt > 0 && localUpdatedAt > sheetUpdatedAt) {
+            applyAdminConfigToHome(localCfg);
+          } else {
+            const merged = Object.assign({}, data.config);
+            if (localCfg.sublineText !== undefined && data.config.sublineText === undefined) {
+              merged.sublineText = localCfg.sublineText;
+            }
+            if ((localCfg.winnerName || localCfg.winnerPhoto) && !data.config.winnerName && !data.config.winnerPhoto) {
+              merged.winnerTitle = localCfg.winnerTitle;
+              merged.winnerName = localCfg.winnerName;
+              merged.winnerPhoto = localCfg.winnerPhoto;
+            }
+            applyAdminConfigToHome(merged);
+            try {
+              localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(merged));
+            } catch (_e) {}
+          }
         }
       } catch (_err) {}
     }
 
-    window.addEventListener("storage", renderSeasonWinnerOnHome);
+    window.addEventListener("storage", () => {
+      renderSeasonWinnerOnHome();
+      loadCachedHomeConfig();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        renderSeasonWinnerOnHome();
+        syncLiveConfig();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      renderSeasonWinnerOnHome();
+      loadCachedHomeConfig();
+    });
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
     renderSeasonWinnerOnHome();

@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Tournament Bracket — MLYS Elite Series Season 1</title>
   <style>
-    /* Normalize box model across all elements */
     * {
       box-sizing: border-box;
     }
 
-    /* Flicker-free fade-in on arrival */
     @keyframes pageFade {
       from { opacity: 0.25; }
       to { opacity: 1; }
     }
 
-    /* Pulsing golden glow on main tournament heading */
     @keyframes titleGlow {
       0%, 100% {
         text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 0 18px rgba(255, 130, 15, 0.45);
@@ -26,19 +23,16 @@
       }
     }
 
-    /* Pulsing indicator dot for live status */
     @keyframes livePulse {
       0%, 100% { transform: scale(0.9); opacity: 0.65; }
       50% { transform: scale(1.25); opacity: 1; }
     }
 
-    /* Gold ripple animation on pointer click */
     @keyframes clickRippleAnim {
       0% { width: 10px; height: 10px; opacity: 0.95; border-width: 3px; }
       100% { width: 92px; height: 92px; opacity: 0; border-width: 1px; }
     }
 
-    /* Full-viewport dark base behind transparent glass layers */
     body {
       margin: 0;
       min-height: 100dvh;
@@ -50,7 +44,6 @@
       animation: pageFade 0.35s ease-out forwards;
     }
 
-    /* Looping knight battle background video */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -69,7 +62,6 @@
       filter: brightness(0.76) contrast(1.08);
     }
 
-    /* Light veil with darkened bottom-right corner */
     .bg-video-overlay {
       position: fixed;
       inset: 0;
@@ -81,7 +73,6 @@
         linear-gradient(180deg, rgba(10, 6, 4, 0.14) 0%, rgba(7, 5, 5, 0.34) 100%);
     }
 
-    /* Extra dark corner fade over bottom-right logo */
     .corner-dark-mask {
       position: fixed;
       right: 0;
@@ -93,7 +84,6 @@
       background: radial-gradient(circle at 100% 100%, rgba(5, 4, 4, 0.98) 0%, rgba(5, 4, 4, 0.84) 50%, rgba(5, 4, 4, 0) 100%);
     }
 
-    /* Visual ring spawned at pointer click coordinates */
     .click-ripple-ring {
       position: fixed;
       border-radius: 50%;
@@ -105,15 +95,13 @@
       animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Main content container */
     .wrap {
       position: relative;
       z-index: 3;
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
-    /* Top navigation bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -123,14 +111,13 @@
       flex-wrap: wrap;
     }
 
-    /* High-transparency gold-bordered button */
     .glass-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 8px 14px;
       border-radius: 8px;
-      background: rgba(18, 13, 9, 0.32);
+      background: rgba(18, 13, 9, 0.38);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.65);
@@ -160,7 +147,6 @@
       box-shadow: 0 4px 16px rgba(255, 125, 10, 0.35);
     }
 
-    /* Tournament championship title block */
     .head {
       text-align: center;
       margin-bottom: 14px;
@@ -173,7 +159,7 @@
       margin-bottom: 6px;
       padding: 4px 13px;
       border-radius: 999px;
-      background: rgba(20, 12, 8, 0.38);
+      background: rgba(20, 12, 8, 0.45);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.78);
@@ -213,14 +199,6 @@
       animation: titleGlow 3.2s ease-in-out infinite;
     }
 
-    .head p {
-      margin: 4px 0 0;
-      color: #f2ece0;
-      font-size: 13px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
-    }
-
-    /* Compact transparent stats pills */
     .stats-strip {
       display: flex;
       justify-content: center;
@@ -232,7 +210,7 @@
     .stat-pill {
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(18, 13, 9, 0.34);
+      background: rgba(18, 13, 9, 0.42);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.58);
@@ -245,13 +223,12 @@
       color: #ffd43b;
     }
 
-    /* Compact transparent champion banner */
     .champion-banner {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 18px;
       padding: 12px 18px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(38, 24, 11, 0.38) 0%, rgba(12, 9, 7, 0.48) 100%);
+      background: linear-gradient(180deg, rgba(38, 24, 11, 0.45) 0%, rgba(12, 9, 7, 0.55) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1.5px solid rgba(255, 205, 55, 0.74);
@@ -274,9 +251,8 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
-    /* High-transparency glass container */
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 14, 9, 0.32) 0%, rgba(10, 8, 7, 0.42) 100%);
+      background: linear-gradient(180deg, rgba(22, 14, 9, 0.38) 0%, rgba(10, 8, 7, 0.48) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.58);
@@ -285,35 +261,32 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
     }
 
-    /* Compact transparent horizontal bracket board */
     .bracket-board {
       display: flex;
       align-items: stretch;
       gap: 0;
       overflow-x: auto;
-      padding: 14px 10px 18px;
+      padding: 16px 12px 20px;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(16, 11, 7, 0.28) 0%, rgba(9, 7, 6, 0.38) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: linear-gradient(180deg, rgba(16, 11, 7, 0.34) 0%, rgba(9, 7, 6, 0.44) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       border: 1.5px solid rgba(255, 195, 50, 0.65);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    /* Compact round column width */
     .round-col {
       position: relative;
-      min-width: 248px;
-      flex: 1 0 248px;
+      min-width: 274px;
+      flex: 1 0 274px;
       display: flex;
       flex-direction: column;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Compact round header badge */
     .round-header-pill {
-      margin: 0 auto 12px;
-      padding: 5px 12px;
+      margin: 0 auto 14px;
+      padding: 5px 14px;
       border-radius: 7px;
       background: linear-gradient(180deg, #ffe259 0%, #d88900 100%);
       color: #090806;
@@ -325,7 +298,6 @@
       box-shadow: 0 3px 12px rgba(255, 175, 20, 0.3);
     }
 
-    /* Connects 2 matches in current round into 1 match in next round */
     .round-pairs-list {
       flex: 1;
       display: flex;
@@ -338,10 +310,9 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    /* Tournament bracket elbow joining pair to next round */
     .round-col:not(:last-child) .bracket-pair-group.has-sibling::after {
       content: "";
       position: absolute;
@@ -349,50 +320,52 @@
       bottom: 25%;
       right: -12px;
       width: 12px;
-      border-top: 2px solid rgba(255, 212, 75, 0.85);
-      border-right: 2px solid rgba(255, 212, 75, 0.85);
-      border-bottom: 2px solid rgba(255, 212, 75, 0.85);
+      border-top: 2px solid rgba(255, 212, 75, 0.88);
+      border-right: 2px solid rgba(255, 212, 75, 0.88);
+      border-bottom: 2px solid rgba(255, 212, 75, 0.88);
       border-top-right-radius: 6px;
       border-bottom-right-radius: 6px;
       pointer-events: none;
     }
 
-    /* Horizontal line from bracket elbow into next round column */
     .round-col:not(:last-child) .bracket-pair-group.has-sibling::before {
       content: "";
       position: absolute;
       top: 50%;
-      right: -20px;
-      width: 8px;
+      right: -22px;
+      width: 10px;
       height: 2px;
-      background: rgba(255, 212, 75, 0.85);
+      background: rgba(255, 212, 75, 0.88);
       transform: translateY(-50%);
       pointer-events: none;
     }
 
-    /* Straight connector when only one match feeds forward */
     .round-col:not(:last-child) .bracket-pair-group:not(.has-sibling) .match-pair-box::after {
       content: "";
       position: absolute;
       top: 50%;
-      right: -20px;
-      width: 20px;
+      right: -22px;
+      width: 22px;
       height: 2px;
-      background: rgba(255, 212, 75, 0.85);
+      background: rgba(255, 212, 75, 0.88);
       transform: translateY(-50%);
       pointer-events: none;
     }
 
-    /* Compact transparent 1v1 match box */
     .match-pair-box {
       position: relative;
-      background: rgba(15, 11, 8, 0.42);
+      background: rgba(15, 11, 8, 0.48);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       border: 1px solid rgba(255, 195, 50, 0.58);
       border-radius: 9px;
       padding: 8px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .match-pair-box:hover {
+      border-color: rgba(255, 224, 90, 0.85);
     }
 
     .match-meta-top {
@@ -409,15 +382,13 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
-    /* Player slot with green winner and red loser styling */
     .slot-box {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 8px;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 8px;
       border-radius: 6px;
-      background: rgba(24, 17, 12, 0.48);
+      background: rgba(24, 17, 12, 0.54);
       border: 1px solid rgba(255, 190, 50, 0.36);
       color: #f7f2e8;
       font-size: 11.5px;
@@ -425,21 +396,41 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
+    .slot-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slot-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
     .slot-box.qualified {
-      background: linear-gradient(90deg, rgba(22, 163, 74, 0.52) 0%, rgba(20, 83, 45, 0.42) 100%);
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.58) 0%, rgba(20, 83, 45, 0.46) 100%);
       border-color: #22c55e;
       color: #bbf7d0;
     }
 
     .slot-box.eliminated {
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.5) 0%, rgba(127, 29, 29, 0.4) 100%);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.55) 0%, rgba(127, 29, 29, 0.44) 100%);
       border-color: #ef4444;
       color: #fecaca;
     }
 
-    .slot-box.bye-box {
+    .slot-box.in-match {
+      background: linear-gradient(90deg, rgba(255, 195, 50, 0.16) 0%, rgba(36, 25, 12, 0.52) 100%);
+      border-color: rgba(255, 212, 75, 0.65);
+    }
+
+    .slot-box.wait-box {
       color: #cfc5b4;
       font-style: italic;
+      border-style: dashed;
     }
 
     .vs-tag {
@@ -448,7 +439,7 @@
       font-weight: 900;
       letter-spacing: 1.4px;
       color: #ffd43b;
-      margin: 3px 0;
+      margin: 2px 0;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
@@ -466,6 +457,26 @@
       background: rgba(255, 212, 59, 0.22);
       border: 1px solid rgba(255, 212, 59, 0.6);
       color: #ffe066;
+      font-weight: 800;
+    }
+
+    .dmg-pill {
+      font-size: 10px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      font-weight: 800;
+    }
+
+    .time-pill {
+      font-size: 10px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
       font-weight: 800;
     }
 
@@ -559,7 +570,6 @@
       margin-top: 10px;
     }
 
-    /* Transparent glass roster table */
     .roster-table {
       width: 100%;
       border-collapse: collapse;
@@ -575,6 +585,7 @@
       font-size: 11px;
       letter-spacing: 0.7px;
       border-bottom: 1px solid rgba(255, 195, 50, 0.45);
+      white-space: nowrap;
     }
 
     .roster-table td {
@@ -595,7 +606,6 @@
   </style>
 </head>
 <body>
-  <!-- Looping knight battle background video -->
   <div class="bg-video-wrap" aria-hidden="true">
     <video autoplay loop muted playsinline preload="metadata">
       <source src="./black_background_f528bc47.mp4" type="video/mp4" />
@@ -605,7 +615,6 @@
   <div class="corner-dark-mask" aria-hidden="true"></div>
 
   <div class="wrap">
-    <!-- Top navigation links -->
     <div class="top-bar">
       <a href="./index.html" class="glass-btn">&larr; Home</a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -615,7 +624,6 @@
       </div>
     </div>
 
-    <!-- Championship heading synced with tournament config -->
     <header class="head">
       <div class="live-badge">
         <span class="live-dot"></span>
@@ -623,24 +631,19 @@
       </div>
       <div class="presents">Malayalees Esports &bull; GROWWITHMLYS</div>
       <h1 id="header-tournament-title">MLYS Elite Series - Season 1</h1>
-      <p id="header-subline">Clash of Clans 1v1 Knockout &bull; TH19 - TH15 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
     </header>
 
-    <!-- Dynamic player & round count strip -->
     <div class="stats-strip" id="stats-strip"></div>
 
-    <!-- Grand finalists and champion banner -->
     <div class="champion-banner">
       <div class="finalists-line" id="finalists-line">Grand Finalists: TBD vs TBD</div>
       <div class="champ-line" id="champion-banner">Winner: Pending</div>
     </div>
 
-    <!-- Dynamically generated knockout rounds with flow lines -->
     <section>
       <div class="bracket-board" id="bracket-board"></div>
     </section>
 
-    <!-- Tag status checker and match rules -->
     <section class="bottom-info-grid">
       <div class="glass-card">
         <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">Check My Tag Status</h3>
@@ -661,13 +664,12 @@
       </div>
     </section>
 
-    <!-- Complete registered players list at bottom -->
     <section class="glass-card roster-section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <h3 style="margin:0;color:#ffd43b;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
           Registered Players List (<span id="roster-count">0</span>)
         </h3>
-        <span style="font-size:12px;color:#dfd6c7;">Green = Winner / Qualified &bull; Red = Lost / Eliminated</span>
+        <span style="font-size:12px;color:#dfd6c7;">Green = Qualified / Winner &bull; Red = Eliminated / Lost</span>
       </div>
       <div class="table-scroll">
         <table class="roster-table">
@@ -677,7 +679,9 @@
               <th>Player Name</th>
               <th>Player Tag</th>
               <th>Town Hall</th>
-              <th>Total Stars</th>
+              <th>Stars</th>
+              <th>Damage (%)</th>
+              <th>Finish Time</th>
               <th>Match Status</th>
             </tr>
           </thead>
@@ -688,20 +692,21 @@
   </div>
 
   <script>
-    // Deployed Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
+    const LOCAL_STATS_KEY = "mlys_players_stats_v1";
+    const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
+    const LOCAL_BRACKET_HISTORY_KEY = "mlys_bracket_history_v1";
 
     let appState = {
       players: [],
       matches: [],
       winners: {},
-      matchStars: {},
+      matchStats: {},
       tournamentTitle: "MLYS Elite Series - Season 1",
       tournamentSeason: "1v1 Knockout",
       rulesText: ""
     };
 
-    // Spawn gold ripple on pointer click
     document.addEventListener("pointerdown", (e) => {
       const ring = document.createElement("span");
       ring.className = "click-ripple-ring";
@@ -711,62 +716,212 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
-    // Parse star counts from notes such as "Stars P1:2 / P2:1"
-    function parseStarsFromNotes(notes) {
+    function parseMatchNotes(notes) {
       const text = String(notes || "");
+      const p1New = text.match(/P1:\s*(\d+)★\s*([\d.]+)%\s*\(([^)]*)\)/i);
+      const p2New = text.match(/P2:\s*(\d+)★\s*([\d.]+)%\s*\(([^)]*)\)/i);
+      if (p1New || p2New) {
+        return {
+          p1Stars: p1New ? Number(p1New[1]) : 0,
+          p1Dmg: p1New ? Number(p1New[2]) : 0,
+          p1Time: p1New && p1New[3] !== "-" ? p1New[3].trim() : "",
+          p2Stars: p2New ? Number(p2New[1]) : 0,
+          p2Dmg: p2New ? Number(p2New[2]) : 0,
+          p2Time: p2New && p2New[3] !== "-" ? p2New[3].trim() : ""
+        };
+      }
       const m1 = text.match(/P1\s*:\s*(\d+)/i);
       const m2 = text.match(/P2\s*:\s*(\d+)/i);
       return {
-        p1: m1 ? Number(m1[1]) : 0,
-        p2: m2 ? Number(m2[1]) : 0
+        p1Stars: m1 ? Number(m1[1]) : 0,
+        p1Dmg: 0,
+        p1Time: "",
+        p2Stars: m2 ? Number(m2[1]) : 0,
+        p2Dmg: 0,
+        p2Time: ""
       };
     }
 
-    // Check whether a slot label matches a winner string
-    function matchesWinnerLabel(slotLabel, winnerText) {
-      const s = String(slotLabel || "").trim().toLowerCase();
-      const w = String(winnerText || "").trim().toLowerCase();
-      if (!s || !w || s === "tbd" || s === "bye") return false;
-      return s === w || s.includes(w) || w.includes(s);
+    function parseStarsFromStatus(statusText) {
+      const m = String(statusText || "").match(/(\d+)\s*★/);
+      return m ? Number(m[1]) : 0;
     }
 
-    // Fetch live tournament data from Google Apps Script GET endpoint
+    function parseDamageFromStatus(statusText) {
+      const m = String(statusText || "").match(/([\d.]+)\s*%/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function parseTimeFromStatus(statusText) {
+      const m = String(statusText || "").match(/(\d+\s*m\s*\d+\s*s|\d+\s*:\s*\d+|\d+\s*s)/i);
+      return m ? m[1].trim() : "";
+    }
+
+    function parseTimeToSeconds(timeStr) {
+      const s = String(timeStr || "").trim().toLowerCase();
+      if (!s || s === "-" || s === "—") return Infinity;
+      const minSec = s.match(/(\d+)\s*m\s*(\d+)\s*s?/);
+      if (minSec) return Number(minSec[1]) * 60 + Number(minSec[2]);
+      const colon = s.match(/(\d+)\s*:\s*(\d+)/);
+      if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
+      const secOnly = s.match(/(\d+)\s*s/);
+      if (secOnly) return Number(secOnly[1]);
+      const minOnly = s.match(/(\d+)\s*m/);
+      if (minOnly) return Number(minOnly[1]) * 60;
+      return Infinity;
+    }
+
+    function loadLocalStatsMap() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STATS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return {};
+    }
+
+    function loadLocalConfig() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return null;
+    }
+
+    function loadBracketHistory() {
+      try {
+        const raw = localStorage.getItem(LOCAL_BRACKET_HISTORY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return {};
+    }
+
+    function saveBracketHistory(historyObj) {
+      try {
+        localStorage.setItem(LOCAL_BRACKET_HISTORY_KEY, JSON.stringify(historyObj));
+      } catch (_e) {}
+    }
+
+    function findExplicitWinner(matchKey, p1, p2) {
+      const rawWinner = String(appState.winners[matchKey] || "").trim().toLowerCase();
+      if (!rawWinner) return null;
+
+      const matchesSlot = (slot) => {
+        if (!slot || !slot.playerObj) return false;
+        const ign = String(slot.playerObj.ign || "").trim().toLowerCase();
+        const tag = String(slot.playerObj.tag || "").trim().toLowerCase();
+        const tagNoHash = tag.replace(/^#/, "");
+        const label = String(slot.label || "").trim().toLowerCase();
+        return (
+          rawWinner === label ||
+          rawWinner === ign ||
+          (tag && rawWinner.includes(tag)) ||
+          (tagNoHash && rawWinner.includes(tagNoHash)) ||
+          (ign && rawWinner.includes(ign))
+        );
+      };
+
+      const m1 = matchesSlot(p1);
+      const m2 = matchesSlot(p2);
+      if (m1 && !m2) return p1;
+      if (m2 && !m1) return p2;
+      return null;
+    }
+
+    function getSavedWinner(history, matchKey, p1, p2) {
+      const savedId = history[matchKey];
+      if (!savedId) return null;
+      if (p1 && p1.playerObj && p1.id === savedId) return p1;
+      if (p2 && p2.playerObj && p2.id === savedId) return p2;
+      return null;
+    }
+
+    function comparePlayersByStats(p1, p2) {
+      const a = p1 && p1.playerObj;
+      const b = p2 && p2.playerObj;
+      if (!a || !b) return null;
+
+      const aStars = Number(a.stars || 0);
+      const bStars = Number(b.stars || 0);
+      if (aStars !== bStars) return aStars > bStars ? p1 : p2;
+
+      const aDmg = Number(a.damage || 0);
+      const bDmg = Number(b.damage || 0);
+      if (aDmg !== bDmg) return aDmg > bDmg ? p1 : p2;
+
+      const aTime = parseTimeToSeconds(a.finishTime);
+      const bTime = parseTimeToSeconds(b.finishTime);
+      if (aTime !== bTime && (Number.isFinite(aTime) || Number.isFinite(bTime))) {
+        return aTime < bTime ? p1 : p2;
+      }
+      return null;
+    }
+
     async function fetchArenaState() {
-      const res = await fetch(SCRIPT_URL, { method: "GET" });
+      const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+      const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
       const data = await res.json();
       if (!data.ok) {
         throw new Error(data.error || "Unable to fetch tournament data.");
       }
 
-      const cfg = data.config || {};
+      const localCfg = loadLocalConfig() || {};
+      const cfg = Object.assign({}, localCfg, data.config || {});
       const rawPlayers = Array.isArray(data.players) ? data.players : [];
       const matches = Array.isArray(data.matches) ? data.matches : [];
+      const cachedStats = loadLocalStatsMap();
 
       const players = rawPlayers.map((row, idx) => {
         const ign = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
         let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
         if (tag && !tag.startsWith("#")) tag = "#" + tag;
         const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
-        const statusRaw = String(row.Status || row.status || "Registered").toLowerCase();
-        const isEliminated = statusRaw.includes("elim");
+        const rawStatus = String(row.Status || row.status || "Registered").trim();
+        const statusLower = rawStatus.toLowerCase();
+        const isEliminated = statusLower.includes("elim");
+        const isQualified = statusLower.includes("qual");
+
+        const localEntry = cachedStats[tag] || {};
+
+        const sheetStars = row.Stars !== undefined && row.Stars !== ""
+          ? Number(row.Stars)
+          : parseStarsFromStatus(rawStatus);
+        const stars = Number.isFinite(sheetStars) && sheetStars > 0
+          ? sheetStars
+          : (localEntry.stars !== undefined ? Number(localEntry.stars) : (Number.isFinite(sheetStars) ? sheetStars : 0));
+
+        const sheetDmg = row.Damage !== undefined && row.Damage !== ""
+          ? Number(row.Damage)
+          : parseDamageFromStatus(rawStatus);
+        const damage = Number.isFinite(sheetDmg) && sheetDmg > 0
+          ? sheetDmg
+          : (localEntry.damage !== undefined ? Number(localEntry.damage) : (Number.isFinite(sheetDmg) ? sheetDmg : 0));
+
+        const sheetTime = String(row["Finish Time"] || row.finishTime || parseTimeFromStatus(rawStatus) || "").trim();
+        const finishTime = sheetTime || String(localEntry.finishTime || "").trim();
+
         return {
           id,
           ign,
           tag: tag || "#TAG",
-          th: cfg.thRange || "TH19 - TH15",
-          status: row.Status || row.status || "Registered",
+          th: String(row.TH || row.th || cfg.thRange || "TH19 - TH15").trim(),
+          stars: Number.isFinite(stars) ? stars : 0,
+          damage: Number.isFinite(damage) ? damage : 0,
+          finishTime,
+          status: rawStatus,
+          isEliminated,
+          isQualified,
           qualified: !isEliminated,
           slot: idx + 1
         };
       });
 
       const winners = {};
-      const matchStars = {};
+      const matchStats = {};
 
       matches.forEach((m, idx) => {
         const key = String(m["Match ID"] || `R1-M${idx + 1}`);
         const winnerText = String(m.Winner || "").trim();
-        matchStars[key] = parseStarsFromNotes(m.Notes);
+        matchStats[key] = parseMatchNotes(m.Notes);
         if (winnerText) {
           winners[key] = winnerText;
         }
@@ -776,22 +931,13 @@
         players,
         matches,
         winners,
-        matchStars,
-        tournamentTitle: cfg.series || "MLYS Elite Series - Season 1",
+        matchStats,
+        tournamentTitle: cfg.homeTitleText || cfg.series || "MLYS Elite Series - Season 1",
         tournamentSeason: cfg.format || "1v1 Knockout",
-        subline: `${cfg.brand || "Malayalees Esports"} • ${cfg.hashtag || "GROWWITHMLYS"} • ${cfg.thRange || "TH19 - TH15"} • Stream ${cfg.streamTime || "7:30 PM IST"} / Match ${cfg.matchTime || "8:00 PM IST"}`,
         rulesText: cfg.rulesText || ""
       };
     }
 
-    // Next power of two (2, 4, 8, 16, 32...) based on active player count
-    function nextPowerOfTwo(n) {
-      let p = 2;
-      while (p < n) p *= 2;
-      return p;
-    }
-
-    // Automatic round naming matching grid size
     function getRoundLabel(roundIndex, totalRounds) {
       const fromEnd = totalRounds - 1 - roundIndex;
       if (fromEnd === 0) return "Grand Final";
@@ -801,25 +947,27 @@
       return `Round ${roundIndex + 1}`;
     }
 
-    // Build rounds dynamically from active players and sheet matches
+    // Dynamic multi-round bracket tree with round-wise winner preservation
     function computeBracket() {
-      const activePlayers = appState.players
-        .filter((p) => Boolean(p.qualified))
-        .sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
+      const allRegistered = [...appState.players].sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
+      const activePlayers = allRegistered.filter((p) => !p.isEliminated);
+      const bracketHistory = loadBracketHistory();
 
       const playerSummary = {};
       appState.players.forEach((p) => {
         playerSummary[p.id] = {
-          stars: 0,
-          status: p.qualified ? "ACTIVE" : "ELIMINATED"
+          stars: Number(p.stars || 0),
+          damage: Number(p.damage || 0),
+          finishTime: String(p.finishTime || ""),
+          status: p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")
         };
       });
 
-      const count = activePlayers.length;
+      const count = allRegistered.length;
       if (count < 2) {
         return {
           activePlayers,
-          bracketSize: 0,
+          bracketSize: count,
           rounds: [],
           finalists: [null, null],
           champion: null,
@@ -827,122 +975,202 @@
         };
       }
 
-      const bracketSize = nextPowerOfTwo(count);
-      const totalRounds = Math.log2(bracketSize);
-
-      const round0Slots = Array.from({ length: bracketSize }, (_, idx) => {
-        const p = activePlayers[idx];
-        return p
-          ? { id: p.id, label: `${p.ign} (${p.tag})`, isBye: false }
-          : { id: `bye_${idx}`, label: "BYE", isBye: true };
-      });
-
       const rounds = [];
-      let currentSlots = round0Slots;
+      let currentSlots = allRegistered.map((p) => ({
+        id: p.id,
+        label: `${p.ign} (${p.tag})`,
+        playerObj: p
+      }));
 
-      for (let r = 0; r < totalRounds; r++) {
+      let r = 0;
+      while (currentSlots.length > 1 && r < 8) {
         const matches = [];
         const nextSlots = [];
 
         for (let m = 0; m < currentSlots.length; m += 2) {
-          const defaultP1 = currentSlots[m];
-          const defaultP2 = currentSlots[m + 1];
+          const s1 = currentSlots[m];
+          const s2 = currentSlots[m + 1] || null;
 
-          const sheetMatch = appState.matches.find((row) => {
-            const mid = String(row["Match ID"] || "");
-            const stage = String(row.Stage || "");
-            return mid === `R${r + 1}-M${m / 2 + 1}` || (r === 0 && mid === `R16-${m / 2 + 1}`) || stage === getRoundLabel(r, totalRounds) && String(row["Player 1"] || "").includes(defaultP1 && defaultP1.label ? defaultP1.label.split(" (")[0] : "");
-          }) || (r === 0 ? appState.matches[m / 2] : null);
+          const p1Player = s1 && s1.playerObj
+            ? (appState.players.find((pl) => pl.id === s1.playerObj.id) || null)
+            : null;
+          const p2Player = s2 && s2.playerObj
+            ? (appState.players.find((pl) => pl.id === s2.playerObj.id) || null)
+            : null;
 
-          const p1Label = sheetMatch && sheetMatch["Player 1"] && String(sheetMatch["Player 1"]).trim() !== "TBD"
-            ? String(sheetMatch["Player 1"]).trim()
-            : (defaultP1 ? defaultP1.label : "TBD");
+          const p1 = p1Player
+            ? { id: p1Player.id, label: `${p1Player.ign} (${p1Player.tag})`, playerObj: p1Player, isWait: false }
+            : { id: `tbd_${r}_${m}_1`, label: "TBD", playerObj: null, isWait: false };
 
-          const p2Label = sheetMatch && sheetMatch["Player 2"] && String(sheetMatch["Player 2"]).trim() !== "TBD"
-            ? String(sheetMatch["Player 2"]).trim()
-            : (defaultP2 ? defaultP2.label : "TBD");
+          const p2 = p2Player
+            ? { id: p2Player.id, label: `${p2Player.ign} (${p2Player.tag})`, playerObj: p2Player, isWait: false }
+            : (s2 === null
+                ? { id: `wait_${r}_${m}_2`, label: "Awaiting Opponent", playerObj: null, isWait: true }
+                : { id: `tbd_${r}_${m}_2`, label: "TBD", playerObj: null, isWait: false });
 
-          const p1 = { id: defaultP1 && !defaultP1.isBye ? defaultP1.id : `r${r}_m${m}_p1`, label: p1Label, isBye: p1Label === "BYE" };
-          const p2 = { id: defaultP2 && !defaultP2.isBye ? defaultP2.id : `r${r}_m${m}_p2`, label: p2Label, isBye: p2Label === "BYE" };
+          const matchKey = `R${r + 1}-M${Math.floor(m / 2) + 1}`;
+          const p1Stars = p1Player ? Number(p1Player.stars || 0) : 0;
+          const p1Dmg = p1Player ? Number(p1Player.damage || 0) : 0;
+          const p1Time = p1Player ? String(p1Player.finishTime || "") : "";
 
-          const matchKey = sheetMatch && sheetMatch["Match ID"] ? String(sheetMatch["Match ID"]) : `r${r}_m${m / 2}`;
-          const savedStars = appState.matchStars[matchKey] || { p1: 0, p2: 0 };
+          const p2Stars = p2Player ? Number(p2Player.stars || 0) : 0;
+          const p2Dmg = p2Player ? Number(p2Player.damage || 0) : 0;
+          const p2Time = p2Player ? String(p2Player.finishTime || "") : "";
 
-          if (!p1.isBye) {
-            const matchedP1 = appState.players.find((pl) => matchesWinnerLabel(p1.label, `${pl.ign} (${pl.tag})`));
-            if (matchedP1 && playerSummary[matchedP1.id]) {
-              playerSummary[matchedP1.id].stars += Number(savedStars.p1 || 0);
-            }
-          }
-          if (!p2.isBye) {
-            const matchedP2 = appState.players.find((pl) => matchesWinnerLabel(p2.label, `${pl.ign} (${pl.tag})`));
-            if (matchedP2 && playerSummary[matchedP2.id]) {
-              playerSummary[matchedP2.id].stars += Number(savedStars.p2 || 0);
-            }
-          }
+          const p1Elim = Boolean(p1Player && p1Player.isEliminated);
+          const p2Elim = Boolean(p2Player && p2Player.isEliminated);
+          const p1Qual = Boolean(p1Player && p1Player.isQualified && !p1Elim);
+          const p2Qual = Boolean(p2Player && p2Player.isQualified && !p2Elim);
 
+          let slot1Outcome = "PENDING";
+          let slot2Outcome = "PENDING";
           let winner = null;
-          let loser = null;
 
-          const explicitWinner = sheetMatch && String(sheetMatch.Winner || "").trim()
-            ? String(sheetMatch.Winner).trim()
-            : (appState.winners[matchKey] || "");
+          const explicitWinner = findExplicitWinner(matchKey, p1, p2);
 
-          if (p1.isBye && !p2.isBye && p2.label !== "TBD") {
-            winner = p2;
-          } else if (p2.isBye && !p1.isBye && p1.label !== "TBD") {
-            winner = p1;
-          } else if (explicitWinner) {
-            if (matchesWinnerLabel(p1.label, explicitWinner)) {
+          if (explicitWinner) {
+            winner = explicitWinner;
+            slot1Outcome = winner.id === p1.id ? "QUALIFIED" : (p1Player ? "ELIMINATED" : "PENDING");
+            slot2Outcome = winner.id === p2.id ? "QUALIFIED" : (p2Player ? "ELIMINATED" : "PENDING");
+          } else if (r === 0) {
+            if (p1Qual && !p2Qual) {
               winner = p1;
-              loser = !p2.isBye && p2.label !== "TBD" ? p2 : null;
-            } else if (matchesWinnerLabel(p2.label, explicitWinner)) {
+              slot1Outcome = "QUALIFIED";
+              if (p2Player) slot2Outcome = "ELIMINATED";
+            } else if (p2Qual && !p1Qual) {
               winner = p2;
-              loser = !p1.isBye && p1.label !== "TBD" ? p1 : null;
+              slot2Outcome = "QUALIFIED";
+              if (p1Player) slot1Outcome = "ELIMINATED";
+            } else if (p1Elim && p2Elim) {
+              // Both players are now eliminated: preserve the Round 1 winner so they stay in Round 2 as ELIMINATED
+              const preservedWinner =
+                getSavedWinner(bracketHistory, matchKey, p1, p2) ||
+                comparePlayersByStats(p1, p2);
+
+              if (preservedWinner) {
+                winner = preservedWinner;
+                slot1Outcome = winner.id === p1.id ? "QUALIFIED" : "ELIMINATED";
+                slot2Outcome = winner.id === p2.id ? "QUALIFIED" : "ELIMINATED";
+              } else {
+                slot1Outcome = "ELIMINATED";
+                slot2Outcome = "ELIMINATED";
+              }
+            } else if (p1Elim && !p2Player) {
+              const preservedByeWinner = getSavedWinner(bracketHistory, matchKey, p1, null);
+              if (preservedByeWinner) {
+                winner = preservedByeWinner;
+                slot1Outcome = "QUALIFIED";
+              } else {
+                slot1Outcome = "ELIMINATED";
+              }
             } else {
-              winner = { id: `win_${matchKey}`, label: explicitWinner, isBye: false };
+              if (p1Elim) slot1Outcome = "ELIMINATED";
+              else if (p1Qual) slot1Outcome = "QUALIFIED";
+
+              if (p2Player) {
+                if (p2Elim) slot2Outcome = "ELIMINATED";
+                else if (p2Qual) slot2Outcome = "QUALIFIED";
+              }
+            }
+          } else {
+            // Later rounds (Quarter-Finals, Semi-Finals, Grand Final)
+            if (p1Elim && p2Player && !p2Elim) {
+              winner = p2;
+              slot1Outcome = "ELIMINATED";
+              slot2Outcome = "QUALIFIED";
+            } else if (p2Elim && p1Player && !p1Elim) {
+              winner = p1;
+              slot2Outcome = "ELIMINATED";
+              slot1Outcome = "QUALIFIED";
+            } else if (p1Elim && p2Elim) {
+              const preservedWinner = getSavedWinner(bracketHistory, matchKey, p1, p2);
+              if (preservedWinner) {
+                winner = preservedWinner;
+                slot1Outcome = winner.id === p1.id ? "QUALIFIED" : "ELIMINATED";
+                slot2Outcome = winner.id === p2.id ? "QUALIFIED" : "ELIMINATED";
+              } else {
+                slot1Outcome = "ELIMINATED";
+                slot2Outcome = "ELIMINATED";
+              }
+            } else if (p1Elim && !p2Player) {
+              const preservedByeWinner = getSavedWinner(bracketHistory, matchKey, p1, null);
+              if (preservedByeWinner) {
+                winner = preservedByeWinner;
+                slot1Outcome = "QUALIFIED";
+              } else {
+                slot1Outcome = "ELIMINATED";
+              }
+            } else {
+              if (p1Elim) slot1Outcome = "ELIMINATED";
+              if (p2Elim) slot2Outcome = "ELIMINATED";
             }
           }
 
-          if (winner && !winner.isBye) {
-            const wp = appState.players.find((pl) => matchesWinnerLabel(winner.label, `${pl.ign} (${pl.tag})`));
-            if (wp && playerSummary[wp.id]) playerSummary[wp.id].status = "QUALIFIED";
-          }
-          if (loser && !loser.isBye) {
-            const lp = appState.players.find((pl) => matchesWinnerLabel(loser.label, `${pl.ign} (${pl.tag})`));
-            if (lp && playerSummary[lp.id]) playerSummary[lp.id].status = "ELIMINATED";
+          if (winner && winner.playerObj) {
+            bracketHistory[matchKey] = winner.id;
+          } else if (
+            (!p1Player || (!p1Elim && !p1Qual)) &&
+            (!p2Player || (!p2Elim && !p2Qual))
+          ) {
+            delete bracketHistory[matchKey];
           }
 
           matches.push({
             key: matchKey,
             p1,
             p2,
-            p1Stars: Number(savedStars.p1 || 0),
-            p2Stars: Number(savedStars.p2 || 0),
-            winner,
-            loser
+            p1Stars,
+            p1Dmg,
+            p1Time,
+            p2Stars,
+            p2Dmg,
+            p2Time,
+            slot1Outcome,
+            slot2Outcome,
+            winner
           });
-          nextSlots.push(winner || { id: `tbd_${r}_${m}`, label: "TBD", isBye: false });
+
+          // Keep the round winner in the next round even if they are later marked ELIMINATED
+          if (winner && winner.playerObj) {
+            nextSlots.push({
+              id: winner.id,
+              label: winner.label,
+              playerObj: winner.playerObj
+            });
+          } else {
+            nextSlots.push({
+              id: `tbd_${r}_${m}`,
+              label: "TBD",
+              playerObj: null
+            });
+          }
         }
 
-        rounds.push({
-          title: getRoundLabel(r, totalRounds),
-          matches
-        });
+        rounds.push({ title: "", matches });
+        if (matches.length === 1) break;
         currentSlots = nextSlots;
+        r++;
       }
+
+      saveBracketHistory(bracketHistory);
+
+      const totalRounds = rounds.length;
+      rounds.forEach((rd, idx) => {
+        rd.title = getRoundLabel(idx, totalRounds);
+      });
 
       const finalMatch = rounds[rounds.length - 1].matches[0];
       const finalists = [
-        finalMatch && finalMatch.p1 && !finalMatch.p1.isBye && finalMatch.p1.label !== "TBD" ? finalMatch.p1.label : null,
-        finalMatch && finalMatch.p2 && !finalMatch.p2.isBye && finalMatch.p2.label !== "TBD" ? finalMatch.p2.label : null
+        finalMatch && finalMatch.p1 && finalMatch.p1.playerObj ? finalMatch.p1.label : null,
+        finalMatch && finalMatch.p2 && finalMatch.p2.playerObj ? finalMatch.p2.label : null
       ];
 
-      const champion = finalMatch && finalMatch.winner && finalMatch.winner.label !== "TBD"
+      const champion = finalMatch && finalMatch.winner && finalMatch.winner.playerObj &&
+        !finalMatch.winner.playerObj.isEliminated
         ? finalMatch.winner.label
         : null;
 
-      return { activePlayers, bracketSize, rounds, finalists, champion, playerSummary };
+      return { activePlayers, bracketSize: count, rounds, finalists, champion, playerSummary };
     }
 
     function createMatchCardElement(m, mIdx) {
@@ -951,55 +1179,57 @@
       card.innerHTML = `
         <div class="match-meta-top">
           <span>${m.key || `Match ${mIdx + 1}`}</span>
-          <span>${m.winner && m.winner.label !== "TBD" ? `Winner: ${m.winner.label}` : "1v1"}</span>
+          <span>1v1</span>
         </div>
       `;
 
-      const buildSlot = (slot, stars) => {
+      const buildSlot = (slot, outcome, stars, dmg, timeStr) => {
         const box = document.createElement("div");
-        const isWin = slot && m.winner && (slot.id === m.winner.id || matchesWinnerLabel(slot.label, m.winner.label));
-        const isLoss = slot && m.loser && (slot.id === m.loser.id || matchesWinnerLabel(slot.label, m.loser.label));
-        const isBye = slot && slot.isBye;
+        const isRealPlayer = Boolean(slot && slot.playerObj);
+        const isWait = Boolean(slot && slot.isWait);
 
         let cls = "slot-box";
-        if (isWin) cls += " qualified";
-        else if (isLoss) cls += " eliminated";
-        else if (isBye) cls += " bye-box";
+        if (outcome === "QUALIFIED") cls += " qualified";
+        else if (outcome === "ELIMINATED") cls += " eliminated";
+        else if (isWait) cls += " wait-box";
+        else if (isRealPlayer) cls += " in-match";
 
         box.className = cls;
-        const showStars = slot && !isBye && slot.label !== "TBD" && (stars > 0 || isWin || isLoss);
-        const starHtml = showStars ? `<span class="star-pill">&#9733; ${stars}</span>` : "";
-        const badgeHtml = isWin
-          ? `<span class="badge-qualified">WINNER</span>`
-          : isLoss
-            ? `<span class="badge-eliminated">LOST</span>`
-            : "";
+
+        const starHtml = isRealPlayer ? `<span class="star-pill">&#9733; ${Number(stars || 0)}</span>` : "";
+        const dmgHtml = isRealPlayer ? `<span class="dmg-pill">${Number(dmg || 0)}%</span>` : "";
+        const timeHtml = isRealPlayer ? `<span class="time-pill">&#9201; ${timeStr || "—"}</span>` : "";
+
+        const badgeHtml = outcome === "QUALIFIED"
+          ? `<span class="badge-qualified">QUALIFIED</span>`
+          : outcome === "ELIMINATED"
+            ? `<span class="badge-eliminated">ELIMINATED</span>`
+            : (isRealPlayer ? `<span class="badge-active">READY</span>` : "");
 
         box.innerHTML = `
-          <span>${slot ? slot.label : "TBD"}</span>
-          <span class="slot-meta">${starHtml}${badgeHtml}</span>
+          <div class="slot-top-row">
+            <span>${slot ? slot.label : "TBD"}</span>
+            <span class="slot-meta">${badgeHtml}</span>
+          </div>
+          ${isRealPlayer ? `<div class="slot-stats-row">${starHtml}${dmgHtml}${timeHtml}</div>` : ""}
         `;
         return box;
       };
 
-      card.appendChild(buildSlot(m.p1, m.p1Stars));
+      card.appendChild(buildSlot(m.p1, m.slot1Outcome, m.p1Stars, m.p1Dmg, m.p1Time));
 
       const vsEl = document.createElement("div");
       vsEl.className = "vs-tag";
       vsEl.textContent = "VS";
       card.appendChild(vsEl);
 
-      card.appendChild(buildSlot(m.p2, m.p2Stars));
+      card.appendChild(buildSlot(m.p2, m.slot2Outcome, m.p2Stars, m.p2Dmg, m.p2Time));
       return card;
     }
 
-    // Render rounds grouped in pairs so connector lines match next round feed
     function renderBracket() {
       document.getElementById("header-tournament-title").textContent = appState.tournamentTitle;
       document.getElementById("header-season-badge").textContent = appState.tournamentSeason;
-      if (appState.subline) {
-        document.getElementById("header-subline").textContent = appState.subline;
-      }
       document.title = `${appState.tournamentTitle} — MLYS`;
 
       if (appState.rulesText && appState.rulesText.trim()) {
@@ -1015,7 +1245,7 @@
       document.getElementById("stats-strip").innerHTML = `
         <div class="stat-pill">Registered: <strong>${appState.players.length}</strong></div>
         <div class="stat-pill">Active: <strong>${activePlayers.length}</strong></div>
-        <div class="stat-pill">Grid: <strong>${bracketSize || 0} Slots</strong></div>
+        <div class="stat-pill">Players: <strong>${bracketSize || 0}</strong></div>
         <div class="stat-pill">Stages: <strong>${rounds.length || 0}</strong></div>
       `;
 
@@ -1032,7 +1262,7 @@
           <div style="width:100%;text-align:center;padding:28px;">
             <strong style="color:#ffd43b;font-size:15px;">Awaiting Players for Dynamic Bracket</strong>
             <p style="color:#e6dfd2;margin:6px 0 0;font-size:13px;">
-              Register players via "Register Player" — bracket updates automatically from Google Sheets.
+              Register at least 2 players via "Register Player" — bracket updates automatically from Google Sheets.
             </p>
           </div>
         `;
@@ -1066,7 +1296,6 @@
       renderRegisteredPlayersTable(playerSummary);
     }
 
-    // Populate bottom registered players table
     function renderRegisteredPlayersTable(playerSummary) {
       const tbody = document.getElementById("registered-players-tbody");
       const countEl = document.getElementById("roster-count");
@@ -1078,7 +1307,7 @@
       if (appState.players.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" style="text-align:center;color:#cfc5b4;padding:16px;">
+            <td colspan="8" style="text-align:center;color:#cfc5b4;padding:16px;">
               No players registered yet. Click "Register Player" above to join.
             </td>
           </tr>
@@ -1087,31 +1316,39 @@
       }
 
       appState.players.forEach((p, idx) => {
-        const info = playerSummary[p.id] || { stars: 0, status: p.qualified ? "ACTIVE" : "ELIMINATED" };
+        const info = playerSummary[p.id] || {
+          stars: p.stars || 0,
+          damage: p.damage || 0,
+          finishTime: p.finishTime || "",
+          status: p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")
+        };
         const tr = document.createElement("tr");
 
         let badgeHtml = `<span class="badge-active">In Bracket</span>`;
         if (info.status === "QUALIFIED") {
           tr.className = "row-qualified";
-          badgeHtml = `<span class="badge-qualified">Winner / Qualified</span>`;
+          badgeHtml = `<span class="badge-qualified">Qualified</span>`;
         } else if (info.status === "ELIMINATED") {
           tr.className = "row-eliminated";
           badgeHtml = `<span class="badge-eliminated">Eliminated</span>`;
         }
+
+        const timeDisplay = info.finishTime ? `<span class="time-pill">&#9201; ${info.finishTime}</span>` : `<span style="color:#a89f91;">—</span>`;
 
         tr.innerHTML = `
           <td>${idx + 1}</td>
           <td><strong>${p.ign}</strong></td>
           <td>${p.tag}</td>
           <td>${p.th}</td>
-          <td><span class="star-pill">&#9733; ${info.stars}</span></td>
+          <td><span class="star-pill">&#9733; ${Number(info.stars || 0)}</span></td>
+          <td><span class="dmg-pill">${Number(info.damage || 0)}%</span></td>
+          <td>${timeDisplay}</td>
           <td>${badgeHtml}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    // Check player placement and status by tag
     document.getElementById("check-status-btn").addEventListener("click", async () => {
       try {
         await fetchArenaState();
@@ -1132,10 +1369,10 @@
         return;
       }
 
-      const info = playerSummary[found.id] || { stars: 0, status: "ACTIVE" };
+      const info = playerSummary[found.id] || { stars: 0, damage: 0, finishTime: "", status: "ACTIVE" };
       const statusBadge =
         info.status === "QUALIFIED"
-          ? `<span class="badge-qualified">Winner / Qualified</span>`
+          ? `<span class="badge-qualified">Qualified</span>`
           : info.status === "ELIMINATED"
             ? `<span class="badge-eliminated">Eliminated</span>`
             : `<span class="badge-active">In Bracket</span>`;
@@ -1143,7 +1380,10 @@
       box.innerHTML = `
         <span>
           <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull; ${found.th} &bull;
-          Stars: <strong style="color:#ffe066;">&#9733; ${info.stars}</strong> &bull; ${statusBadge}
+          <span class="star-pill">&#9733; ${info.stars}</span>
+          <span class="dmg-pill">${info.damage}%</span>
+          ${info.finishTime ? `<span class="time-pill">&#9201; ${info.finishTime}</span>` : ""}
+          ${statusBadge}
         </span>
       `;
     });
@@ -1157,8 +1397,9 @@
       }
     }
 
+    window.addEventListener("storage", refreshFromSheet);
     refreshFromSheet();
-    setInterval(refreshFromSheet, 10000);
+    setInterval(refreshFromSheet, 5000);
   </script>
 </body>
 </html>
