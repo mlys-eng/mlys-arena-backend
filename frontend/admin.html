@@ -5,42 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Command Center — MLYS Elite Series</title>
   <style>
-    /* [RESET] Normalize box model across all elements */
+    /* Normalize box model across all elements */
     * {
       box-sizing: border-box;
     }
 
-    /* [ANIM-FADE] Smooth entrance without flicker */
+    /* Smooth entrance without flicker */
     @keyframes pageFade {
       from { opacity: 0.25; }
       to { opacity: 1; }
     }
 
-    /* [ANIM-HEADER-GLOW] Subtle golden glow on command header */
+    /* Subtle golden glow on command header */
     @keyframes headerGlow {
       0%, 100% { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 195, 50, 0.25); }
       50% { text-shadow: 0 2px 20px rgba(0, 0, 0, 1), 0 0 26px rgba(255, 215, 70, 0.52); }
     }
 
-    /* [ANIM-SHIMMER] Periodic golden sweep across desktop panels */
+    /* Periodic golden sweep across desktop panels */
     @keyframes panelShimmer {
       0%, 72% { left: -120%; }
       100% { left: 160%; }
     }
 
-    /* [ANIM-PULSE] Live status indicator pulse */
+    /* Live status indicator pulse */
     @keyframes livePulse {
       0%, 100% { transform: scale(0.92); opacity: 0.7; }
       50% { transform: scale(1.25); opacity: 1; }
     }
 
-    /* [ANIM-CLICK-RIPPLE] Gold ripple animation on pointer click */
+    /* Gold ripple animation on pointer click */
     @keyframes clickRippleAnim {
       0% { width: 10px; height: 10px; opacity: 0.95; border-width: 3px; }
       100% { width: 96px; height: 96px; opacity: 0; border-width: 1px; }
     }
 
-    /* [DESKTOP-BASE] Full-screen colosseum background for desktop admin */
+    /* Full-screen colosseum background for desktop admin */
     body {
       margin: 0;
       min-height: 100dvh;
@@ -54,7 +54,7 @@
       animation: pageFade 0.35s ease-out forwards;
     }
 
-    /* [DUST-CANVAS] Subtle floating embers/dust across desktop screen */
+    /* Floating embers/dust canvas */
     #admin-fx-canvas {
       position: fixed;
       inset: 0;
@@ -64,7 +64,7 @@
       z-index: 1;
     }
 
-    /* [CLICK-RIPPLE-RING] Visual ring spawned at pointer click coordinates */
+    /* Visual ripple ring spawned at click coordinates */
     .click-ripple-ring {
       position: fixed;
       border-radius: 50%;
@@ -76,7 +76,7 @@
       animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* [DESKTOP-WRAP] Wide desktop layout container */
+    /* Wide desktop layout container */
     .wrap {
       position: relative;
       z-index: 2;
@@ -84,7 +84,7 @@
       margin: 0 auto;
     }
 
-    /* [TOP-BAR] Desktop header navigation bar */
+    /* Desktop header navigation bar */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -128,7 +128,7 @@
       flex-wrap: wrap;
     }
 
-    /* [GLASS-BTN] Dynamic gold-bordered button */
+    /* Dynamic gold-bordered button */
     .glass-btn {
       display: inline-flex;
       align-items: center;
@@ -158,7 +158,7 @@
       transform: scale(0.96);
     }
 
-    /* [GOLD-BTN] Primary high-contrast gold button */
+    /* Primary high-contrast gold button */
     .gold-btn {
       background: linear-gradient(180deg, #ffe55c 0%, #f59e0b 60%, #d96b00 100%);
       color: #090806;
@@ -167,7 +167,7 @@
       box-shadow: 0 5px 20px rgba(255, 135, 15, 0.36);
     }
 
-    /* [GREEN-BTN] Qualify / set winner button */
+    /* Qualify / green button */
     .green-btn {
       padding: 8px 14px;
       border-radius: 8px;
@@ -185,7 +185,7 @@
       filter: brightness(1.08);
     }
 
-    /* [RED-BTN] Delete / reset button */
+    /* Delete / red button */
     .red-btn {
       padding: 8px 14px;
       border-radius: 8px;
@@ -204,7 +204,7 @@
       color: #ffffff;
     }
 
-    /* [KPI-STRIP] Desktop summary metrics bar */
+    /* Desktop summary metrics bar */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(180px, 1fr));
@@ -241,7 +241,7 @@
       color: #ffd84d;
     }
 
-    /* [PANEL-CARD] Dynamic desktop control card with shimmer */
+    /* Dynamic desktop control card with shimmer */
     .panel-card {
       position: relative;
       overflow: hidden;
@@ -295,8 +295,9 @@
       animation: headerGlow 4s ease-in-out infinite;
     }
 
-    /* [FORM-INPUTS] Inputs, selects, and textarea */
+    /* Inputs, selects, and textarea */
     input, select, textarea {
+      width: 100%;
       padding: 11px 14px;
       border-radius: 9px;
       background: rgba(12, 10, 8, 0.9);
@@ -314,13 +315,12 @@
     }
 
     textarea {
-      width: 100%;
-      min-height: 115px;
+      min-height: 110px;
       resize: vertical;
       line-height: 1.55;
     }
 
-    /* [DESKTOP-TWO-COL] Split workspace on wide screens for faster admin work */
+    /* Split workspace on wide screens */
     .desktop-split {
       display: grid;
       grid-template-columns: 1.05fr 1.25fr;
@@ -330,7 +330,7 @@
 
     .edit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 14px;
     }
@@ -345,30 +345,85 @@
       margin-bottom: 6px;
     }
 
-    /* [MATCH-BOX] Dynamic match control row */
+    /* Match control row with clear green winner / red loser highlights */
     .match-box {
-      background: rgba(16, 12, 8, 0.9);
-      border: 1px solid rgba(255, 175, 45, 0.36);
-      border-radius: 11px;
-      padding: 13px 15px;
+      background: rgba(16, 12, 8, 0.92);
+      border: 1px solid rgba(255, 175, 45, 0.38);
+      border-radius: 12px;
+      padding: 14px 16px;
       margin-bottom: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
       transition: border-color 0.18s ease, transform 0.18s ease;
     }
 
     .match-box:hover {
       border-color: rgba(255, 212, 59, 0.72);
-      transform: translateX(2px);
     }
 
-    .match-players {
-      font-size: 13.5px;
+    .match-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e6dccb;
+    }
+
+    .match-slots-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .admin-slot-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(24, 18, 12, 0.85);
+      border: 1px solid rgba(255, 190, 50, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 700;
-      color: #f4f0e6;
+    }
+
+    .admin-slot-card.is-winner {
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.36) 0%, rgba(20, 83, 45, 0.28) 100%);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .admin-slot-card.is-loser {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.34) 0%, rgba(127, 29, 29, 0.26) 100%);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .tag-win {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .tag-lose {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
     }
 
     .match-actions {
@@ -378,7 +433,13 @@
       flex-wrap: wrap;
     }
 
-    /* [ROSTER-TABLE] Full player management table */
+    .star-sel {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* Full player management table */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -411,6 +472,13 @@
       background: rgba(255, 195, 50, 0.06);
     }
 
+    .star-input {
+      width: 72px;
+      padding: 6px 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
     .status-pill {
       display: inline-block;
       padding: 4px 9px;
@@ -430,7 +498,29 @@
       color: #86efac;
     }
 
-    /* [ADMIN-LOCK-STATE] Hide all tournament data and controls until authenticated */
+    /* Winner showcase preview inside admin panel */
+    .winner-preview-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 12, 8, 0.9);
+      border: 1px solid rgba(255, 195, 50, 0.42);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .winner-preview-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #ffd84d;
+      display: none;
+    }
+
+    /* Hide all tournament data and controls until authenticated */
     #admin-workspace {
       display: none;
     }
@@ -446,11 +536,11 @@
   </style>
 </head>
 <body>
-  <!-- [FX-CANVAS] Floating golden dust / embers canvas -->
+  <!-- Floating golden dust / embers canvas -->
   <canvas id="admin-fx-canvas"></canvas>
 
   <div class="wrap">
-    <!-- [TOP-NAV] Desktop command bar navigation -->
+    <!-- Desktop command bar navigation -->
     <header class="top-bar">
       <div class="brand-cluster">
         <span class="live-dot"></span>
@@ -465,104 +555,139 @@
       </div>
     </header>
 
-    <!-- [ADMIN-LOGIN] Login panel with password mlys2026 -->
+    <!-- Login panel with password mlys2026 -->
     <section class="panel-card" id="admin-login-card">
       <h2 class="panel-title">Admin Authentication</h2>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <input id="admin-pass" type="password" placeholder="Enter Admin Password" style="min-width:240px;" />
+        <input id="admin-pass" type="password" placeholder="Enter Admin Password" style="width:auto;min-width:240px;" />
         <button type="button" class="glass-btn gold-btn" id="admin-login-btn">Unlock Admin Data</button>
         <span id="admin-auth-msg" style="font-size:13.5px;font-weight:700;color:#cfc5b4;">Restricted — Admin data is hidden until login.</span>
       </div>
     </section>
 
-    <!-- [ADMIN-WORKSPACE] Visible strictly after successful admin login -->
+    <!-- Admin workspace visible strictly after authentication -->
     <div id="admin-workspace" aria-hidden="true">
 
-      <!-- [KPI-BAR] Live overview cards (admins only) -->
+      <!-- Live overview cards -->
       <section class="kpi-grid">
         <div class="kpi-box">
           <div class="kpi-label">Total Registered</div>
           <div class="kpi-val" id="kpi-total">0</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Qualified / Active</div>
-          <div class="kpi-val" id="kpi-qualified" style="color:#4ade80;">0</div>
+          <div class="kpi-label">Eligible Town Halls</div>
+          <div class="kpi-val" id="kpi-th" style="font-size:18px;margin-top:7px;">TH19 - TH15</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Eliminated</div>
-          <div class="kpi-val" id="kpi-eliminated" style="color:#f87171;">0</div>
+          <div class="kpi-label">Format</div>
+          <div class="kpi-val" id="kpi-format" style="font-size:16px;margin-top:8px;color:#4ade80;">1v1 Knockout</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Current Champion</div>
+          <div class="kpi-label">Season Champion</div>
           <div class="kpi-val" id="kpi-champion" style="font-size:17px;margin-top:8px;">Pending</div>
         </div>
       </section>
 
-      <!-- [SPLIT-GRID] Left: Title/Season/Rules editor | Right: Match & Qualify/Winner control -->
+      <!-- Left: Full Rules & Info Box Editor | Right: Match & Bracket Control -->
       <div class="desktop-split">
 
-        <!-- [TOURNAMENT-SETTINGS] Change tournament title, season, champion, and rules -->
+        <!-- Complete Rules page boxes, rewards, tie-breaker, and rules editor -->
         <section class="panel-card">
           <h3 class="panel-title">
-            <span>1. Tournament Title &amp; Rules Editor</span>
+            <span>1. Full Rules &amp; Info Boxes Editor</span>
             <span class="save-note" id="settings-saved-msg"></span>
           </h3>
 
           <div class="edit-grid">
             <div>
-              <label for="cfg-title">Tournament Title</label>
-              <input id="cfg-title" type="text" placeholder="MLYS Elite Series Bracket" />
+              <label for="cfg-format">Format Box</label>
+              <input id="cfg-format" type="text" placeholder="1v1 Knockout" />
             </div>
             <div>
-              <label for="cfg-season">Season / Badge Label</label>
-              <input id="cfg-season" type="text" placeholder="Season 1 • 1v1 Knockout" />
+              <label for="cfg-th">Eligible Town Halls</label>
+              <input id="cfg-th" type="text" list="th-presets" placeholder="TH19 - TH15" />
+              <datalist id="th-presets">
+                <option value="TH19 - TH15"></option>
+                <option value="TH19"></option>
+                <option value="TH18"></option>
+                <option value="TH17"></option>
+                <option value="TH16"></option>
+                <option value="TH15"></option>
+              </datalist>
             </div>
             <div>
-              <label for="cfg-champion">Champion Override (Optional)</label>
-              <select id="cfg-champion-select">
-                <option value="">Auto (From Final Match)</option>
-              </select>
+              <label for="cfg-stream-time">Live Time</label>
+              <input id="cfg-stream-time" type="text" placeholder="7:30 PM IST" />
+            </div>
+            <div>
+              <label for="cfg-match-time">Kickoff Time</label>
+              <input id="cfg-match-time" type="text" placeholder="8:00 PM IST" />
+            </div>
+            <div>
+              <label for="cfg-attendance-label">Attendance Rule Box</label>
+              <input id="cfg-attendance-label" type="text" placeholder="5-Min Attendance" />
+            </div>
+            <div>
+              <label for="cfg-match-mode">Match Mode Box</label>
+              <input id="cfg-match-mode" type="text" placeholder="eSports Mode Only" />
             </div>
           </div>
 
-          <div>
+          <div style="margin-bottom:14px;">
+            <label for="cfg-rewards-text">Champion Rewards Card</label>
+            <input id="cfg-rewards-text" type="text" placeholder="Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion." />
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label for="cfg-tiebreaker-text">Town Hall &amp; Tie-Breaker Card</label>
+            <input id="cfg-tiebreaker-text" type="text" placeholder="Eligible Town Halls: TH19 - TH15. Tie-breaker: higher destruction % or faster time / friendly rematch." />
+          </div>
+
+          <div style="margin-bottom:14px;">
             <label for="cfg-rules">Tournament Rules (One rule per line)</label>
             <textarea id="cfg-rules" placeholder="Enter tournament rules here..."></textarea>
           </div>
 
-          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="glass-btn gold-btn" id="save-tournament-cfg-btn">Save Title &amp; Rules</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="glass-btn gold-btn" id="save-tournament-cfg-btn">Save &amp; Sync All To Rules</button>
+            <button type="button" class="glass-btn" id="refresh-sheet-btn">Sync From Google Sheet</button>
           </div>
         </section>
 
-        <!-- [MATCH-AND-WINNER] Select match stars and qualify P1/P2 -->
+        <!-- Match and bracket controls -->
         <section class="panel-card">
           <h3 class="panel-title">
-            <span>2. Match Control &amp; Qualify / Winner Selection</span>
-            <span id="match-summary-note" style="font-size:12px;color:#cfc5b4;"></span>
+            <span>2. Match Control &amp; Winner Selection</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="match-summary-note" style="font-size:12px;color:#cfc5b4;"></span>
+              <button type="button" class="glass-btn gold-btn" style="padding:7px 12px;font-size:12px;" id="generate-bracket-btn">Generate Bracket</button>
+            </div>
           </h3>
           <div id="admin-matches-container"></div>
         </section>
 
       </div>
 
-      <!-- [PLAYERS-MANAGER] Manage qualified status, winner, and delete players -->
+      <!-- Players management table with Qualified / Eliminated / Stars update -->
       <section class="panel-card">
         <h3 class="panel-title">
-          <span>3. Players Control (Qualify / Eliminate / Set Winner / Delete)</span>
-          <button type="button" class="red-btn" id="clear-all-players-btn">Delete All Players</button>
+          <span>3. Players Control (Qualified / Eliminated / Stars / Delete)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="glass-btn gold-btn" style="padding:7px 14px;font-size:12px;" id="save-all-stars-btn">Save Stars</button>
+            <button type="button" class="red-btn" id="clear-all-players-btn">Delete All Players</button>
+          </div>
         </h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>#</th>
-                <th>IGN</th>
+                <th>Player Name</th>
                 <th>Player Tag</th>
                 <th>TH</th>
                 <th>Stars</th>
                 <th>Status</th>
-                <th>Quick Actions</th>
+                <th>Actions (Qualified / Eliminated / Delete)</th>
               </tr>
             </thead>
             <tbody id="admin-players-tbody"></tbody>
@@ -570,22 +695,88 @@
         </div>
       </section>
 
+      <!-- Season Winner Showcase space with custom title, name, and photo for Home page -->
+      <section class="panel-card" id="home-winner-post-card">
+        <h3 class="panel-title">
+          <span>4. Season Winner Post (Custom Title, Winner Name or Photo on Home Page)</span>
+          <span class="save-note" id="winner-post-msg"></span>
+        </h3>
+
+        <div class="edit-grid">
+          <div>
+            <label for="winner-custom-title">Custom Title (Optional)</label>
+            <input id="winner-custom-title" type="text" placeholder="e.g. Season Champion" />
+          </div>
+          <div>
+            <label for="winner-select-player">Pick From Registered Players (Optional)</label>
+            <select id="winner-select-player">
+              <option value="">-- Pick Registered Player --</option>
+            </select>
+          </div>
+          <div>
+            <label for="winner-name-input">Season Winner Name</label>
+            <input id="winner-name-input" type="text" placeholder="e.g. Yodha (#2P9Q8L)" />
+          </div>
+          <div>
+            <label for="winner-photo-url">Winner Photo URL (Optional)</label>
+            <input id="winner-photo-url" type="text" placeholder="https://... or ./winner.png" />
+          </div>
+          <div>
+            <label for="winner-photo-file">Or Upload Winner Photo From Device</label>
+            <input id="winner-photo-file" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="glass-btn gold-btn" id="post-winner-home-btn">Post Winner to Home</button>
+          <button type="button" class="red-btn" id="clear-winner-home-btn">Clear Home Winner</button>
+        </div>
+
+        <div class="winner-preview-box">
+          <img id="winner-preview-img" class="winner-preview-img" alt="Winner Preview" />
+          <div>
+            <div id="winner-preview-title" style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#ffd84d;font-weight:800;">Season Champion</div>
+            <div id="winner-preview-name" style="font-size:16px;font-weight:900;color:#86efac;margin-top:4px;">Not Posted Yet</div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </div>
 
   <script>
-    // [CONFIG] Storage key and admin password
-    const STATE_KEY = "mlys_unlimited_dynamic_bracket_v2";
+    // Deployed Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
     const ADMIN_PASS = "mlys2026";
     let isAdminAuthenticated = false;
+    let uploadedWinnerPhotoData = "";
 
     const DEFAULT_RULES = [
-      "1. Fair 1v1 Knockout format; Town Hall TH 1 to TH 19 allowed.",
-      "2. Winner is decided by Total Stars first, then Destruction %, then faster Attack Timing.",
-      "3. Match results and qualified players are updated by the tournament admin."
+      "1. Format: 1v1 Knockout; dynamic bracket adapts automatically to registered/active player count.",
+      "2. Live stream starts at 7:30 PM IST; matches kick off at 8:00 PM IST with a 5-minute attendance rule.",
+      "3. Tie-breaker: higher destruction % or faster time / friendly rematch; eSports mode required.",
+      "4. Fair play: no modding, no account sharing; winner receives Gold Pass and Official Certificate."
     ].join("\n");
 
-    // [CLICK-FX] Spawn gold ripple animation at click location
+    let arenaState = {
+      players: [],
+      matches: [],
+      winners: {},
+      matchStars: {},
+      tournamentTitle: "MLYS Elite Series - Season 1",
+      tournamentFormat: "1v1 Knockout",
+      activeTh: "TH19 - TH15",
+      streamTime: "7:30 PM IST",
+      matchTime: "8:00 PM IST",
+      attendanceLabel: "5-Min Attendance",
+      matchMode: "eSports Mode Only",
+      rewardsText: "Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion.",
+      tieBreakerText: "Eligible Town Halls: TH19 - TH15. Tie-breaker: higher destruction % or faster time / friendly rematch.",
+      rulesText: DEFAULT_RULES
+    };
+
+    // Spawn gold ripple animation at pointer click location
     document.addEventListener("pointerdown", (e) => {
       const ring = document.createElement("span");
       ring.className = "click-ripple-ring";
@@ -595,264 +786,509 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
-    // [LOAD-STATE] Load tournament state safely only after authentication
-    function loadState() {
-      if (!isAdminAuthenticated) {
-        return {
-          players: [],
-          winners: {},
-          matchStars: {},
-          tournamentTitle: "",
-          tournamentSeason: "",
-          rulesText: "",
-          manualChampionId: ""
-        };
-      }
+    // Load saved season winner showcase for Home page
+    function loadHomeWinner() {
       try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            players: Array.isArray(parsed.players) ? parsed.players : [],
-            winners: parsed.winners && typeof parsed.winners === "object" ? parsed.winners : {},
-            matchStars: parsed.matchStars && typeof parsed.matchStars === "object" ? parsed.matchStars : {},
-            tournamentTitle: parsed.tournamentTitle || "MLYS Elite Series Bracket",
-            tournamentSeason: parsed.tournamentSeason || "Season 1 • 1v1 Knockout",
-            rulesText: typeof parsed.rulesText === "string" && parsed.rulesText.trim() ? parsed.rulesText : DEFAULT_RULES,
-            manualChampionId: parsed.manualChampionId || ""
-          };
-        }
+        const raw = localStorage.getItem(HOME_WINNER_KEY);
+        if (raw) return JSON.parse(raw);
       } catch (_e) {}
-      return {
-        players: [],
-        winners: {},
-        matchStars: {},
-        tournamentTitle: "MLYS Elite Series Bracket",
-        tournamentSeason: "Season 1 • 1v1 Knockout",
-        rulesText: DEFAULT_RULES,
-        manualChampionId: ""
-      };
+      return { title: "Season Champion", name: "", photo: "" };
     }
 
-    // [SAVE-STATE] Persist changes only when authenticated as admin
-    function saveState(next) {
-      if (!isAdminAuthenticated) return;
-      localStorage.setItem(STATE_KEY, JSON.stringify(next));
+    // Save season winner showcase for Home page
+    function saveHomeWinner(payload) {
+      localStorage.setItem(HOME_WINNER_KEY, JSON.stringify(payload));
       window.dispatchEvent(new Event("storage"));
     }
 
-    function nextPowerOfTwo(n) {
-      let p = 2;
-      while (p < n) p *= 2;
-      return p;
+    // Parse stars from player Status if present (e.g. "Qualified | 3 ★")
+    function parseStarsFromStatus(statusText) {
+      const m = String(statusText || "").match(/(\d+)\s*★/);
+      return m ? Number(m[1]) : 0;
     }
 
-    // [LOGIN] Unlock admin data strictly on valid password
-    document.getElementById("admin-login-btn").addEventListener("click", () => {
+    // Normalize raw player rows from Google Sheet
+    function normalizePlayers(rawPlayers, activeTh) {
+      if (!Array.isArray(rawPlayers)) return [];
+      return rawPlayers.map((row, idx) => {
+        const name = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
+        let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
+        if (tag && !tag.startsWith("#")) tag = "#" + tag;
+        const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
+        const rawStatus = String(row.Status || row.status || "Registered").trim();
+        const lower = rawStatus.toLowerCase();
+        const isEliminated = lower.includes("elim");
+        const isQualified = lower.includes("qual");
+        const parsedStars = row.Stars !== undefined ? Number(row.Stars) : parseStarsFromStatus(rawStatus);
+
+        return {
+          id,
+          ign: name,
+          tag: tag || "#TAG",
+          th: activeTh || "TH19 - TH15",
+          stars: Number.isFinite(parsedStars) ? parsedStars : 0,
+          status: rawStatus,
+          isEliminated,
+          isQualified,
+          slot: idx + 1
+        };
+      });
+    }
+
+    // Load live tournament state from Google Apps Script GET endpoint
+    async function loadStateFromScript() {
+      const res = await fetch(SCRIPT_URL, { method: "GET" });
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || "Failed to load data from Google Apps Script.");
+      }
+
+      const cfg = data.config || {};
+      const activeTh = String(cfg.thRange || arenaState.activeTh || "TH19 - TH15").trim();
+      const formatVal = String(cfg.format || arenaState.tournamentFormat || "1v1 Knockout").trim();
+      const streamTime = String(cfg.streamTime || arenaState.streamTime || "7:30 PM IST").trim();
+      const matchTime = String(cfg.matchTime || arenaState.matchTime || "8:00 PM IST").trim();
+      const attendanceLabel = String(cfg.attendanceLabel || `${cfg.attendanceMinutes || 5}-Min Attendance`).trim();
+      const matchMode = String(cfg.matchMode || arenaState.matchMode || "eSports Mode Only").trim();
+      const rewardsText = String(cfg.rewardsText || arenaState.rewardsText).trim();
+      const tieBreakerText = String(cfg.tieBreakerText || arenaState.tieBreakerText).trim();
+
+      const players = normalizePlayers(data.players || [], activeTh);
+      const matches = Array.isArray(data.matches) ? data.matches : [];
+
+      arenaState = {
+        players,
+        matches,
+        winners: arenaState.winners || {},
+        matchStars: arenaState.matchStars || {},
+        tournamentTitle: cfg.series || arenaState.tournamentTitle,
+        tournamentFormat: formatVal,
+        activeTh,
+        streamTime,
+        matchTime,
+        attendanceLabel,
+        matchMode,
+        rewardsText,
+        tieBreakerText,
+        rulesText: cfg.rulesText && String(cfg.rulesText).trim() ? String(cfg.rulesText) : DEFAULT_RULES
+      };
+    }
+
+    // Send authenticated POST action to Google Apps Script
+    async function postAdminAction(action, extraPayload = {}) {
+      if (!isAdminAuthenticated) return { ok: false, error: "Not authenticated" };
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action,
+          passcode: ADMIN_PASS,
+          ...extraPayload
+        })
+      });
+      return await res.json();
+    }
+
+    // Unlock admin workspace only when password matches mlys2026
+    document.getElementById("admin-login-btn").addEventListener("click", async () => {
       const val = document.getElementById("admin-pass").value;
       const msg = document.getElementById("admin-auth-msg");
-      if (val === ADMIN_PASS) {
-        isAdminAuthenticated = true;
-        const workspace = document.getElementById("admin-workspace");
-        workspace.style.display = "block";
-        workspace.setAttribute("aria-hidden", "false");
-        msg.style.color = "#86efac";
-        msg.textContent = "Admin Verified — Protected tournament data & controls unlocked.";
-        renderAdminAll();
-      } else {
+      const workspace = document.getElementById("admin-workspace");
+
+      if (val !== ADMIN_PASS) {
         isAdminAuthenticated = false;
-        const workspace = document.getElementById("admin-workspace");
         workspace.style.display = "none";
         workspace.setAttribute("aria-hidden", "true");
         msg.style.color = "#fca5a5";
         msg.textContent = "Invalid password — Access denied.";
+        return;
+      }
+
+      isAdminAuthenticated = true;
+      workspace.style.display = "block";
+      workspace.setAttribute("aria-hidden", "false");
+      msg.style.color = "#86efac";
+      msg.textContent = "Admin Verified — Loading live Google Sheet data...";
+
+      try {
+        await loadStateFromScript();
+        msg.textContent = "Admin Verified — Connected to Google Apps Script.";
+        renderAdminAll();
+      } catch (err) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = `Connection error: ${err.message}`;
       }
     });
 
-    // [SAVE-CONFIG] Save tournament title, season, winner, and rules
-    document.getElementById("save-tournament-cfg-btn").addEventListener("click", () => {
+    // Save all rules boxes, rewards, tie-breaker, and rules text to Google Sheet
+    document.getElementById("save-tournament-cfg-btn").addEventListener("click", async () => {
       if (!isAdminAuthenticated) return;
-      const state = loadState();
-      state.tournamentTitle = document.getElementById("cfg-title").value.trim() || "MLYS Elite Series Bracket";
-      state.tournamentSeason = document.getElementById("cfg-season").value.trim() || "Season 1 • 1v1 Knockout";
-      state.manualChampionId = document.getElementById("cfg-champion-select").value;
-      state.rulesText = document.getElementById("cfg-rules").value.trim() || DEFAULT_RULES;
-      saveState(state);
-
       const note = document.getElementById("settings-saved-msg");
-      note.textContent = "Saved & Synced!";
+      note.textContent = "Saving...";
+
+      const format = document.getElementById("cfg-format").value.trim() || "1v1 Knockout";
+      const thRange = document.getElementById("cfg-th").value.trim() || "TH19 - TH15";
+      const streamTime = document.getElementById("cfg-stream-time").value.trim() || "7:30 PM IST";
+      const matchTime = document.getElementById("cfg-match-time").value.trim() || "8:00 PM IST";
+      const attendanceLabel = document.getElementById("cfg-attendance-label").value.trim() || "5-Min Attendance";
+      const matchMode = document.getElementById("cfg-match-mode").value.trim() || "eSports Mode Only";
+      const rewardsText = document.getElementById("cfg-rewards-text").value.trim() || arenaState.rewardsText;
+      const tieBreakerText = document.getElementById("cfg-tiebreaker-text").value.trim() || arenaState.tieBreakerText;
+      const rulesText = document.getElementById("cfg-rules").value.trim() || DEFAULT_RULES;
+
+      arenaState.tournamentFormat = format;
+      arenaState.activeTh = thRange;
+      arenaState.streamTime = streamTime;
+      arenaState.matchTime = matchTime;
+      arenaState.attendanceLabel = attendanceLabel;
+      arenaState.matchMode = matchMode;
+      arenaState.rewardsText = rewardsText;
+      arenaState.tieBreakerText = tieBreakerText;
+      arenaState.rulesText = rulesText;
+
+      const res = await postAdminAction("updateConfig", {
+        format,
+        thRange,
+        streamTime,
+        matchTime,
+        attendanceLabel,
+        matchMode,
+        rewardsText,
+        tieBreakerText,
+        rulesText
+      });
+
+      if (res.ok) {
+        await loadStateFromScript();
+        note.textContent = "Saved & Synced!";
+      } else {
+        note.textContent = "Saved (Deploy updated Code.gs to sync with Sheet)";
+      }
+
       renderAdminAll();
+      setTimeout(() => { note.textContent = ""; }, 2600);
+    });
+
+    // Manually re-fetch latest rows from Google Sheets
+    document.getElementById("refresh-sheet-btn").addEventListener("click", async () => {
+      if (!isAdminAuthenticated) return;
+      const note = document.getElementById("settings-saved-msg");
+      note.textContent = "Syncing...";
+      try {
+        await loadStateFromScript();
+        renderAdminAll();
+        note.textContent = "Synced!";
+      } catch (err) {
+        note.textContent = err.message;
+      }
       setTimeout(() => { note.textContent = ""; }, 2200);
     });
 
-    // [DELETE-ALL] Clear all players and matches
-    document.getElementById("clear-all-players-btn").addEventListener("click", () => {
+    // Generate bracket matches in Google Sheet Matches tab
+    document.getElementById("generate-bracket-btn").addEventListener("click", async () => {
       if (!isAdminAuthenticated) return;
-      if (!confirm("Delete all registered players and match results?")) return;
-      const state = loadState();
-      state.players = [];
-      state.winners = {};
-      state.matchStars = {};
-      state.manualChampionId = "";
-      saveState(state);
+      const res = await postAdminAction("generateBracket");
+      if (!res.ok) {
+        alert(res.error || "Could not generate bracket.");
+        return;
+      }
+      await loadStateFromScript();
       renderAdminAll();
     });
 
-    // [UPDATE-KPIS] Refresh live top summary metrics
+    // Clear all players and matches from Google Sheet
+    document.getElementById("clear-all-players-btn").addEventListener("click", async () => {
+      if (!isAdminAuthenticated) return;
+      if (!confirm("Delete all registered players and match results from Google Sheet?")) return;
+      const res = await postAdminAction("clearAll");
+      if (res.ok) {
+        await loadStateFromScript();
+      } else {
+        arenaState.players = [];
+        arenaState.matches = [];
+      }
+      renderAdminAll();
+    });
+
+    // Save stars for all players in the table
+    document.getElementById("save-all-stars-btn").addEventListener("click", async () => {
+      if (!isAdminAuthenticated) return;
+      const inputs = Array.from(document.querySelectorAll(".star-input"));
+      for (const inp of inputs) {
+        const tag = inp.dataset.tag;
+        const starsVal = Math.max(0, Number(inp.value || 0));
+        const player = arenaState.players.find((pl) => pl.tag === tag);
+        if (player) {
+          player.stars = starsVal;
+          const baseStatus = player.isEliminated ? "Eliminated" : (player.isQualified ? "Qualified" : "Registered");
+          await postAdminAction("updatePlayerStatus", {
+            playerTag: tag,
+            status: starsVal > 0 ? `${baseStatus} | ${starsVal} ★` : baseStatus,
+            stars: starsVal
+          });
+        }
+      }
+      await loadStateFromScript();
+      renderAdminAll();
+    });
+
+    // Handle photo file upload into base64 data URL
+    document.getElementById("winner-photo-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedWinnerPhotoData = String(reader.result || "");
+        document.getElementById("winner-photo-url").value = uploadedWinnerPhotoData;
+        renderWinnerPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("winner-custom-title").addEventListener("input", renderWinnerPreview);
+    document.getElementById("winner-photo-url").addEventListener("input", renderWinnerPreview);
+    document.getElementById("winner-name-input").addEventListener("input", renderWinnerPreview);
+
+    document.getElementById("winner-select-player").addEventListener("change", (e) => {
+      if (e.target.value) {
+        document.getElementById("winner-name-input").value = e.target.value;
+        renderWinnerPreview();
+      }
+    });
+
+    function renderWinnerPreview() {
+      const titleVal = document.getElementById("winner-custom-title").value.trim() || "Season Champion";
+      const nameVal = document.getElementById("winner-name-input").value.trim();
+      const photoVal = document.getElementById("winner-photo-url").value.trim();
+      const imgEl = document.getElementById("winner-preview-img");
+      const titleEl = document.getElementById("winner-preview-title");
+      const nameEl = document.getElementById("winner-preview-name");
+
+      titleEl.textContent = titleVal;
+      nameEl.textContent = nameVal || (photoVal ? titleVal : "Not Posted Yet");
+      if (photoVal) {
+        imgEl.src = photoVal;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+      }
+    }
+
+    // Post Season Winner custom title, name, or photo to Home page
+    document.getElementById("post-winner-home-btn").addEventListener("click", () => {
+      if (!isAdminAuthenticated) return;
+      const titleVal = document.getElementById("winner-custom-title").value.trim() || "Season Champion";
+      const nameVal = document.getElementById("winner-name-input").value.trim();
+      const photoVal = document.getElementById("winner-photo-url").value.trim();
+      const msgEl = document.getElementById("winner-post-msg");
+
+      if (!nameVal && !photoVal) {
+        msgEl.style.color = "#fca5a5";
+        msgEl.textContent = "Enter winner name or photo first!";
+        return;
+      }
+
+      saveHomeWinner({ title: titleVal, name: nameVal, photo: photoVal });
+      renderWinnerPreview();
+      updateKpis(arenaState);
+      msgEl.style.color = "#86efac";
+      msgEl.textContent = "Posted to Home Page!";
+      setTimeout(() => { msgEl.textContent = ""; }, 2500);
+    });
+
+    // Clear Season Winner from Home page
+    document.getElementById("clear-winner-home-btn").addEventListener("click", () => {
+      if (!isAdminAuthenticated) return;
+      saveHomeWinner({ title: "Season Champion", name: "", photo: "" });
+      document.getElementById("winner-custom-title").value = "";
+      document.getElementById("winner-name-input").value = "";
+      document.getElementById("winner-photo-url").value = "";
+      document.getElementById("winner-photo-file").value = "";
+      uploadedWinnerPhotoData = "";
+      renderWinnerPreview();
+      updateKpis(arenaState);
+      const msgEl = document.getElementById("winner-post-msg");
+      msgEl.style.color = "#ffd84d";
+      msgEl.textContent = "Cleared from Home Page.";
+      setTimeout(() => { msgEl.textContent = ""; }, 2200);
+    });
+
+    // Refresh top KPI counters
     function updateKpis(state) {
       if (!isAdminAuthenticated) return;
-      const total = state.players.length;
-      const qualifiedCount = state.players.filter((p) => Boolean(p.qualified)).length;
-      const eliminatedCount = total - qualifiedCount;
-      const champPlayer = state.players.find((p) => p.id === state.manualChampionId);
+      const savedWinner = loadHomeWinner();
 
-      document.getElementById("kpi-total").textContent = String(total);
-      document.getElementById("kpi-qualified").textContent = String(qualifiedCount);
-      document.getElementById("kpi-eliminated").textContent = String(eliminatedCount);
-      document.getElementById("kpi-champion").textContent = champPlayer ? `${champPlayer.ign}` : "Pending";
+      document.getElementById("kpi-total").textContent = String(state.players.length);
+      document.getElementById("kpi-th").textContent = state.activeTh || "TH19 - TH15";
+      document.getElementById("kpi-format").textContent = state.tournamentFormat || "1v1 Knockout";
+      document.getElementById("kpi-champion").textContent = savedWinner.name ? savedWinner.name : (savedWinner.photo ? (savedWinner.title || "Winner Posted") : "Pending");
     }
 
-    // [RENDER-ADMIN] Render all admin sections only when authenticated
+    // Render all sections in admin workspace
     function renderAdminAll() {
       if (!isAdminAuthenticated) return;
-      const state = loadState();
-      updateKpis(state);
+      updateKpis(arenaState);
 
-      document.getElementById("cfg-title").value = state.tournamentTitle;
-      document.getElementById("cfg-season").value = state.tournamentSeason;
-      document.getElementById("cfg-rules").value = state.rulesText;
+      document.getElementById("cfg-format").value = arenaState.tournamentFormat;
+      document.getElementById("cfg-th").value = arenaState.activeTh;
+      document.getElementById("cfg-stream-time").value = arenaState.streamTime;
+      document.getElementById("cfg-match-time").value = arenaState.matchTime;
+      document.getElementById("cfg-attendance-label").value = arenaState.attendanceLabel;
+      document.getElementById("cfg-match-mode").value = arenaState.matchMode;
+      document.getElementById("cfg-rewards-text").value = arenaState.rewardsText;
+      document.getElementById("cfg-tiebreaker-text").value = arenaState.tieBreakerText;
+      document.getElementById("cfg-rules").value = arenaState.rulesText;
 
-      const champSelect = document.getElementById("cfg-champion-select");
-      champSelect.innerHTML = `<option value="">Auto (From Final Match)</option>`;
-      state.players.forEach((p) => {
+      const winnerSelect = document.getElementById("winner-select-player");
+      winnerSelect.innerHTML = `<option value="">-- Pick Registered Player --</option>`;
+      arenaState.players.forEach((p) => {
+        const label = `${p.ign} (${p.tag})`;
         const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = `${p.ign} (${p.tag})`;
-        if (state.manualChampionId === p.id) opt.selected = true;
-        champSelect.appendChild(opt);
+        opt.value = label;
+        opt.textContent = label;
+        winnerSelect.appendChild(opt);
       });
 
-      renderMatches(state);
-      renderPlayersTable(state);
+      const savedWinner = loadHomeWinner();
+      if (savedWinner.title && !document.getElementById("winner-custom-title").value) {
+        document.getElementById("winner-custom-title").value = savedWinner.title;
+      }
+      if (savedWinner.name && !document.getElementById("winner-name-input").value) {
+        document.getElementById("winner-name-input").value = savedWinner.name;
+      }
+      if (savedWinner.photo && !document.getElementById("winner-photo-url").value) {
+        document.getElementById("winner-photo-url").value = savedWinner.photo;
+      }
+      renderWinnerPreview();
+
+      renderMatches(arenaState);
+      renderPlayersTable(arenaState);
     }
 
-    // [RENDER-MATCHES] Render match cards with stars and qualify buttons
+    // Helper to check if a slot matches the recorded winner
+    function isSlotWinner(slotLabel, winnerLabel) {
+      const s = String(slotLabel || "").trim().toLowerCase();
+      const w = String(winnerLabel || "").trim().toLowerCase();
+      if (!s || !w || s === "tbd" || s === "bye") return false;
+      return s === w || s.includes(w) || w.includes(s);
+    }
+
+    // Render match rows with clear green winner and red loser status
     function renderMatches(state) {
       if (!isAdminAuthenticated) return;
       const container = document.getElementById("admin-matches-container");
       const summaryNote = document.getElementById("match-summary-note");
       container.innerHTML = "";
 
-      const active = state.players
-        .filter((p) => Boolean(p.qualified))
-        .sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
+      summaryNote.textContent = `Registered: ${state.players.length} | Matches: ${state.matches.length}`;
 
-      summaryNote.textContent = `Qualified / Active Players: ${active.length}`;
-
-      if (active.length < 2) {
-        container.innerHTML = `<p style="color:#cfc5b4;margin:0;font-size:13.5px;">Add or qualify at least 2 players to manage matches.</p>`;
+      if (state.matches.length === 0) {
+        container.innerHTML = `<p style="color:#cfc5b4;margin:0;font-size:13.5px;">Click "Generate Bracket" to create matches in the Google Sheet Matches tab.</p>`;
         return;
       }
 
-      const size = nextPowerOfTwo(active.length);
-      const totalRounds = Math.log2(size);
-      let slots = Array.from({ length: size }, (_, idx) => active[idx] || null);
+      state.matches.forEach((m, idx) => {
+        const matchId = String(m["Match ID"] || `R1-M${idx + 1}`);
+        const stage = String(m.Stage || "Match");
+        const p1Label = String(m["Player 1"] || "TBD");
+        const p2Label = String(m["Player 2"] || "TBD");
+        const currentWinner = String(m.Winner || "").trim();
+        const hasWinner = currentWinner.length > 0;
 
-      for (let r = 0; r < totalRounds; r++) {
-        const nextSlots = [];
-        for (let m = 0; m < slots.length; m += 2) {
-          const p1 = slots[m];
-          const p2 = slots[m + 1];
-          const matchKey = `r${r}_m${m / 2}`;
-          const starsObj = state.matchStars[matchKey] || { p1: 0, p2: 0 };
+        const p1Win = hasWinner && isSlotWinner(p1Label, currentWinner);
+        const p2Win = hasWinner && isSlotWinner(p2Label, currentWinner);
+        const p1Lose = hasWinner && !p1Win && p1Label !== "TBD" && p1Label !== "BYE";
+        const p2Lose = hasWinner && !p2Win && p2Label !== "TBD" && p2Label !== "BYE";
 
-          let winner = null;
-          if (p1 && !p2) winner = p1;
-          else if (p2 && !p1) winner = p2;
-          else if (p1 && p2) {
-            if (state.winners[matchKey] === p1.id) winner = p1;
-            else if (state.winners[matchKey] === p2.id) winner = p2;
-          }
+        const starsObj = state.matchStars[matchId] || { p1: 0, p2: 0 };
+        const resultSummaryHtml = hasWinner
+          ? `<span style="color:#86efac;">Winner: ${currentWinner}</span>`
+          : `<span style="color:#ffd84d;">Winner: Pending</span>`;
 
-          if (p1 && p2) {
-            const box = document.createElement("div");
-            box.className = "match-box";
-
-            const p1Label = `${p1.ign} (${p1.tag})`;
-            const p2Label = `${p2.ign} (${p2.tag})`;
-            const winText = winner ? `Winner: ${winner.ign}` : "Pending";
-
-            box.innerHTML = `
-              <div class="match-players">
-                Round ${r + 1} • Match ${m / 2 + 1}:
-                <span style="color:#ffd84d;">${p1Label}</span> vs <span style="color:#ffd84d;">${p2Label}</span>
-                <span style="margin-left:8px;font-size:12px;color:#86efac;">[${winText}]</span>
-              </div>
-              <div class="match-actions">
-                <select aria-label="P1 Stars" data-mkey="${matchKey}" data-side="p1" class="star-sel">
-                  ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(starsObj.p1) === s ? "selected" : ""}>P1: ${s} ★</option>`).join("")}
-                </select>
-                <select aria-label="P2 Stars" data-mkey="${matchKey}" data-side="p2" class="star-sel">
-                  ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(starsObj.p2) === s ? "selected" : ""}>P2: ${s} ★</option>`).join("")}
-                </select>
-                <button type="button" class="green-btn" data-qual-mkey="${matchKey}" data-pid="${p1.id}">Qualify P1</button>
-                <button type="button" class="green-btn" data-qual-mkey="${matchKey}" data-pid="${p2.id}">Qualify P2</button>
-                <button type="button" class="red-btn" data-reset-mkey="${matchKey}">Reset</button>
-              </div>
-            `;
-            container.appendChild(box);
-          }
-          nextSlots.push(winner);
-        }
-        slots = nextSlots;
-      }
+        const box = document.createElement("div");
+        box.className = "match-box";
+        box.innerHTML = `
+          <div class="match-top-line">
+            <span>${stage} &bull; ${matchId}</span>
+            <span>${resultSummaryHtml}</span>
+          </div>
+          <div class="match-slots-row">
+            <div class="admin-slot-card ${p1Win ? "is-winner" : p1Lose ? "is-loser" : ""}">
+              <span>P1: ${p1Label}</span>
+              ${p1Win ? `<span class="tag-win">WINNER</span>` : p1Lose ? `<span class="tag-lose">LOST</span>` : ""}
+            </div>
+            <div class="admin-slot-card ${p2Win ? "is-winner" : p2Lose ? "is-loser" : ""}">
+              <span>P2: ${p2Label}</span>
+              ${p2Win ? `<span class="tag-win">WINNER</span>` : p2Lose ? `<span class="tag-lose">LOST</span>` : ""}
+            </div>
+          </div>
+          <div class="match-actions">
+            <select aria-label="P1 Stars" data-mkey="${matchId}" data-side="p1" class="star-sel">
+              ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(starsObj.p1) === s ? "selected" : ""}>P1: ${s} ★</option>`).join("")}
+            </select>
+            <select aria-label="P2 Stars" data-mkey="${matchId}" data-side="p2" class="star-sel">
+              ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(starsObj.p2) === s ? "selected" : ""}>P2: ${s} ★</option>`).join("")}
+            </select>
+            <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p1Label}">Win P1</button>
+            <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p2Label}">Win P2</button>
+            <button type="button" class="red-btn" data-reset-mid="${matchId}">Reset</button>
+          </div>
+        `;
+        container.appendChild(box);
+      });
 
       container.querySelectorAll(".star-sel").forEach((sel) => {
         sel.addEventListener("change", () => {
-          const cur = loadState();
           const mk = sel.dataset.mkey;
           const side = sel.dataset.side;
-          cur.matchStars[mk] = cur.matchStars[mk] || { p1: 0, p2: 0 };
-          cur.matchStars[mk][side] = Number(sel.value);
-          saveState(cur);
+          arenaState.matchStars[mk] = arenaState.matchStars[mk] || { p1: 0, p2: 0 };
+          arenaState.matchStars[mk][side] = Number(sel.value);
         });
       });
 
-      container.querySelectorAll("[data-qual-mkey]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cur = loadState();
-          cur.winners[btn.dataset.qualMkey] = btn.dataset.pid;
-          saveState(cur);
-          renderAdminAll();
+      container.querySelectorAll("[data-win-mid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const matchId = btn.dataset.winMid;
+          const winner = btn.dataset.winner;
+          if (!winner || winner === "TBD" || winner === "BYE") return;
+          const stars = arenaState.matchStars[matchId] || { p1: 0, p2: 0 };
+          const notes = `Stars P1:${stars.p1} / P2:${stars.p2}`;
+          const res = await postAdminAction("updateMatch", { matchId, winner, notes });
+          if (res.ok) {
+            await loadStateFromScript();
+            renderAdminAll();
+          } else {
+            alert(res.error || "Failed to update match.");
+          }
         });
       });
 
-      container.querySelectorAll("[data-reset-mkey]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cur = loadState();
-          delete cur.winners[btn.dataset.resetMkey];
-          saveState(cur);
-          renderAdminAll();
+      container.querySelectorAll("[data-reset-mid]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const matchId = btn.dataset.resetMid;
+          const res = await postAdminAction("updateMatch", { matchId, winner: "", notes: "Reset" });
+          if (res.ok) {
+            await loadStateFromScript();
+            renderAdminAll();
+          }
         });
       });
     }
 
-    // [RENDER-PLAYERS] Render player table with winner, qualify/eliminate, and delete controls
+    // Render players table with Qualified, Eliminated, Stars input, and Delete
     function renderPlayersTable(state) {
       if (!isAdminAuthenticated) return;
       const tbody = document.getElementById("admin-players-tbody");
       tbody.innerHTML = "";
 
       if (state.players.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#cfc5b4;">No players registered yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#cfc5b4;">No players registered in Google Sheet yet.</td></tr>`;
         return;
       }
 
       state.players.forEach((p, idx) => {
-        const isWinner = state.manualChampionId === p.id;
-        const isQual = Boolean(p.qualified);
-        const pillClass = isWinner ? "pill-qual" : isQual ? "pill-active" : "pill-elim";
-        const statusText = isWinner ? "Champion / Winner" : isQual ? "Qualified" : "Eliminated";
+        const pillClass = p.isEliminated ? "pill-elim" : p.isQualified ? "pill-qual" : "pill-active";
+        const statusLabel = p.isEliminated ? "ELIMINATED" : p.isQualified ? "QUALIFIED" : (p.status || "REGISTERED");
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -860,52 +1296,86 @@
           <td><strong>${p.ign}</strong></td>
           <td>${p.tag}</td>
           <td>${p.th}</td>
-          <td>${Number(p.stars || 0)} ★</td>
-          <td><span class="status-pill ${pillClass}">${statusText}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" min="0" max="99" value="${Number(p.stars || 0)}" data-tag="${p.tag}" class="star-input" aria-label="Stars for ${p.ign}" />
+              <span style="color:#ffd84d;font-weight:800;">★</span>
+            </div>
+          </td>
+          <td><span class="status-pill ${pillClass}">${statusLabel}</span></td>
           <td style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="green-btn" data-set-champ="${p.id}">Set Winner</button>
-            <button type="button" class="glass-btn" style="padding:7px 12px;font-size:12px;" data-toggle-qual="${p.id}">
-              ${isQual ? "Eliminate" : "Qualify"}
-            </button>
-            <button type="button" class="red-btn" data-del-player="${p.id}">Delete</button>
+            <button type="button" class="green-btn" data-qual-tag="${p.tag}">Qualified</button>
+            <button type="button" class="red-btn" data-elim-tag="${p.tag}">Eliminated</button>
+            <button type="button" class="red-btn" data-del-player="${p.id}" data-tag="${p.tag}">Delete</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll("[data-set-champ]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cur = loadState();
-          cur.manualChampionId = btn.dataset.setChamp;
-          saveState(cur);
+      tbody.querySelectorAll("[data-qual-tag]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ptag = btn.dataset.qualTag;
+          const target = arenaState.players.find((pl) => pl.tag === ptag);
+          const starsVal = target ? Number(target.stars || 0) : 0;
+          const res = await postAdminAction("updatePlayerStatus", {
+            playerTag: ptag,
+            status: starsVal > 0 ? `Qualified | ${starsVal} ★` : "Qualified"
+          });
+          if (res.ok) {
+            await loadStateFromScript();
+          } else if (target) {
+            target.isQualified = true;
+            target.isEliminated = false;
+            target.status = "Qualified";
+          }
           renderAdminAll();
         });
       });
 
-      tbody.querySelectorAll("[data-toggle-qual]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cur = loadState();
-          const target = cur.players.find((pl) => pl.id === btn.dataset.toggleQual);
-          if (target) {
-            target.qualified = !Boolean(target.qualified);
-            saveState(cur);
-            renderAdminAll();
+      tbody.querySelectorAll("[data-elim-tag]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ptag = btn.dataset.elimTag;
+          const target = arenaState.players.find((pl) => pl.tag === ptag);
+          const starsVal = target ? Number(target.stars || 0) : 0;
+          const res = await postAdminAction("updatePlayerStatus", {
+            playerTag: ptag,
+            status: starsVal > 0 ? `Eliminated | ${starsVal} ★` : "Eliminated"
+          });
+          if (res.ok) {
+            await loadStateFromScript();
+          } else if (target) {
+            target.isEliminated = true;
+            target.isQualified = false;
+            target.status = "Eliminated";
           }
+          renderAdminAll();
+        });
+      });
+
+      tbody.querySelectorAll(".star-input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const ptag = inp.dataset.tag;
+          const target = arenaState.players.find((pl) => pl.tag === ptag);
+          if (target) target.stars = Math.max(0, Number(inp.value || 0));
         });
       });
 
       tbody.querySelectorAll("[data-del-player]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cur = loadState();
-          cur.players = cur.players.filter((pl) => pl.id !== btn.dataset.delPlayer);
-          if (cur.manualChampionId === btn.dataset.delPlayer) cur.manualChampionId = "";
-          saveState(cur);
+        btn.addEventListener("click", async () => {
+          const pid = btn.dataset.delPlayer;
+          const ptag = btn.dataset.tag;
+          const res = await postAdminAction("deletePlayer", { playerTag: ptag });
+          if (res.ok) {
+            await loadStateFromScript();
+          } else {
+            arenaState.players = arenaState.players.filter((pl) => pl.id !== pid);
+          }
           renderAdminAll();
         });
       });
     }
 
-    // [GOLDEN-AMBIENT] Subtle dynamic golden motes across desktop canvas
+    // Subtle dynamic golden motes across desktop canvas
     (() => {
       const canvas = document.getElementById("admin-fx-canvas");
       if (!canvas) return;
@@ -955,12 +1425,6 @@
       init();
       requestAnimationFrame(loop);
     })();
-
-    window.addEventListener("storage", () => {
-      if (isAdminAuthenticated && document.getElementById("admin-workspace").style.display === "block") {
-        renderAdminAll();
-      }
-    });
   </script>
 </body>
 </html>

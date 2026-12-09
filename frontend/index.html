@@ -5,129 +5,316 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MLYS Elite Series — Clash of Clans Tournament</title>
   <style>
-    /* [RESET] Ensure consistent sizing across all elements */
     * {
       box-sizing: border-box;
     }
 
-    /* [BASE-LAYOUT] Full-viewport dark base styling */
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
     html,
     body {
       margin: 0;
       padding: 0;
       width: 100%;
+      max-width: 100vw;
       min-height: 100dvh;
       font-family: 'Segoe UI', Arial, sans-serif;
       background: #060504;
       color: #f4f4f6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    /* [ANIM-FLOAT] Gentle vertical floating motion for logo */
+    @keyframes heroEntrance {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes topBarDrop {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -16px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .intro-anim {
+      opacity: 0;
+      animation: heroEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--intro-delay, 0ms);
+    }
+
     @keyframes logoFloat {
       0%, 100% {
-        transform: translateY(0px) rotateZ(0deg);
+        transform: translate3d(0, 0, 0);
       }
       50% {
-        transform: translateY(-8px) rotateZ(0.8deg);
+        transform: translate3d(0, -5px, 0);
       }
     }
 
-    /* [ANIM-HALO] Soft pulsing glow behind the logo */
-    @keyframes haloPulse {
+    @keyframes shieldRefreshPop {
+      0% {
+        transform: scale(0.8) rotate(-8deg);
+      }
+      60% {
+        transform: scale(1.06) rotate(2deg);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes btnShimmer {
+      0% {
+        transform: translate3d(-140%, 0, 0) skewX(-20deg);
+      }
+      45%, 100% {
+        transform: translate3d(260%, 0, 0) skewX(-20deg);
+      }
+    }
+
+    @keyframes livePulse {
       0%, 100% {
-        opacity: 0.5;
-        transform: scale(0.95);
+        opacity: 1;
+        transform: scale(1);
       }
       50% {
-        opacity: 0.9;
-        transform: scale(1.07);
+        opacity: 0.45;
+        transform: scale(1.3);
       }
     }
 
-    /* [HERO-STAGE] Full-screen responsive stage with arena background */
+    @keyframes electroRealisticFlight {
+      0% {
+        transform: translate3d(-40vw, 14vh, 0) scale(0.94) rotate(-4deg);
+      }
+      22% {
+        transform: translate3d(6vw, 7vh, 0) scale(1.01) rotate(3deg);
+      }
+      48% {
+        transform: translate3d(44vw, 18vh, 0) scale(1.06) rotate(-2.5deg);
+      }
+      74% {
+        transform: translate3d(78vw, 9vh, 0) scale(1.02) rotate(2.5deg);
+      }
+      100% {
+        transform: translate3d(116vw, 15vh, 0) scale(0.95) rotate(-2deg);
+      }
+    }
+
+    @keyframes fireRealisticFlight {
+      0% {
+        transform: translate3d(62vw, 54vh, 0) scale(1.0) rotate(3.5deg);
+      }
+      25% {
+        transform: translate3d(46vw, 35vh, 0) scale(1.06) rotate(-3deg);
+      }
+      52% {
+        transform: translate3d(18vw, 49vh, 0) scale(1.08) rotate(2.5deg);
+      }
+      78% {
+        transform: translate3d(38vw, 24vh, 0) scale(1.03) rotate(-2deg);
+      }
+      100% {
+        transform: translate3d(62vw, 54vh, 0) scale(1.0) rotate(3.5deg);
+      }
+    }
+
+    .arena-bg-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      contain: strict;
+    }
+
+    .arena-bg-img {
+      position: absolute;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      background: url("./arena-bg.png") center center / cover no-repeat;
+      transform: translateZ(0);
+    }
+
+    .arena-bg-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 175, 25, 0.14) 0%, rgba(12, 8, 5, 0.38) 58%, rgba(5, 5, 7, 0.74) 100%),
+        radial-gradient(circle at 20% 85%, rgba(255, 95, 15, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 82% 80%, rgba(255, 130, 20, 0.2) 0%, transparent 50%);
+    }
+
+    #ambient-fire-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
     .hero-stage {
       position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    .hero-screen {
+      position: relative;
+      z-index: 4;
       width: 100%;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(255, 175, 15, 0.16) 0%, rgba(12, 9, 5, 0.64) 56%, #050507 100%),
-        url("./arena-bg.png") center center / cover no-repeat;
     }
 
-    /* [3D-CANVAS] Background 3D scene mount layer */
-    #arena-3d-canvas {
-      position: absolute;
+    .dragon-flight-layer {
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 2;
       pointer-events: none;
-      z-index: 1;
+      overflow: hidden;
     }
 
-    /* [TOP-BAR] Clean responsive navigation header */
+    .dragon-flight-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(220px, 32vw, 460px);
+      aspect-ratio: 16 / 9;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .dragon-flight-item.left-dragon {
+      animation: electroRealisticFlight 24s ease-in-out infinite;
+    }
+
+    .dragon-flight-item.right-dragon {
+      animation: fireRealisticFlight 28s ease-in-out infinite;
+    }
+
+    .dragon-flight-item.touched.left-dragon {
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.98)) brightness(1.24);
+    }
+
+    .dragon-flight-item.touched.right-dragon {
+      filter: drop-shadow(0 0 26px rgba(251, 146, 60, 0.98)) brightness(1.26);
+    }
+
+    .dragon-flight-item canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: auto;
+    }
+
+    .dragon-flight-layer,
+    #ambient-fire-canvas {
+      transform: translateZ(0);
+    }
+
+    #fx-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hidden-source-videos {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .top-bar {
       position: relative;
-      z-index: 3;
+      z-index: 6;
       width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: clamp(14px, 2vw, 24px) clamp(16px, 3vw, 36px);
+      margin: 0;
+      padding: clamp(12px, 1.5vw, 18px) clamp(14px, 2.4vw, 34px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+      opacity: 0;
+      animation: topBarDrop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* [BRAND-LEFT] Left side brand badge */
     .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
       letter-spacing: 2.2px;
-      font-size: clamp(15px, 1.5vw, 19px);
-      color: #f5d36c;
+      font-size: clamp(14px, 1.4vw, 18px);
+      color: #ffffff;
       text-transform: uppercase;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #ffbf1a;
-      box-shadow: 0 0 12px rgba(255, 191, 26, 0.85);
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
       flex-shrink: 0;
     }
 
-    /* [TOP-NAV] Top navigation links */
     .top-nav {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2.2vw, 28px);
-      font-size: clamp(13px, 1.3vw, 15px);
+      gap: clamp(12px, 2.2vw, 28px);
+      font-size: clamp(13px, 1.25vw, 15px);
+      max-width: 100%;
     }
 
     .top-nav a:not(.top-register-btn) {
-      color: #e9e4da;
+      color: #efe9de;
       text-decoration: none;
       font-weight: 600;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     .top-nav a:not(.top-register-btn):hover {
       color: #ffd43b;
     }
 
-    /* [TOP-REG-BTN] Top header Register button pointing to register.html */
     .top-register-btn {
-      padding: clamp(8px, 0.85vw, 10px) clamp(14px, 1.4vw, 19px);
+      padding: clamp(7px, 0.75vw, 9px) clamp(14px, 1.3vw, 18px);
       border-radius: 6px;
       background: linear-gradient(180deg, #ffe259 0%, #d89500 100%);
       color: #090806;
@@ -136,56 +323,50 @@
       letter-spacing: 1px;
       text-decoration: none;
       text-transform: uppercase;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 196, 20, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
     }
 
-    /* [HERO-CENTER] 3D perspective stage for logo and title block */
     .hero-center {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       flex: 1;
       width: 100%;
-      max-width: 960px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px 20px 34px;
-      perspective: 1100px;
+      padding: 6px 16px 32px;
     }
 
     .presents-tag {
-      font-size: clamp(12px, 1.25vw, 15px);
-      font-weight: 700;
-      letter-spacing: 4px;
-      color: #efe6d6;
+      font-size: clamp(12px, 1.25vw, 14.5px);
+      font-weight: 800;
+      letter-spacing: 3.6px;
+      color: #f3ece0;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
-    /* [3D-LOGO] Balanced 3D crest container */
     .logo-3d-stage {
       position: relative;
-      width: clamp(185px, 21vw, 240px);
-      height: clamp(185px, 21vw, 240px);
+      width: clamp(170px, 19.5vw, 230px);
+      height: clamp(170px, 19.5vw, 230px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      perspective: 900px;
+      margin-bottom: 6px;
     }
 
     .logo-3d-halo {
       position: absolute;
-      width: 86%;
-      height: 86%;
+      width: 88%;
+      height: 88%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 205, 40, 0.42) 0%, rgba(255, 105, 0, 0.16) 52%, rgba(0, 0, 0, 0) 76%);
-      filter: blur(12px);
-      animation: haloPulse 3.6s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 205, 40, 0.42) 0%, rgba(0, 0, 0, 0) 72%);
       pointer-events: none;
     }
 
@@ -196,328 +377,1254 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d;
-      transition: transform 0.14s ease-out;
-      animation: logoFloat 4.2s ease-in-out infinite;
+      animation: logoFloat 5s ease-in-out infinite;
+      will-change: transform;
     }
 
     .logo-3d-card img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transform: translateZ(28px);
-      filter:
-        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.96))
-        drop-shadow(0 0 22px rgba(255, 195, 35, 0.42));
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.92));
       user-select: none;
     }
 
     .logo-3d-fallback {
       display: none;
-      padding: 18px 28px;
+      padding: 16px 26px;
       border-radius: 16px;
       border: 2px solid #ffcf33;
       background: radial-gradient(circle, #2a1d0b 0%, #0d0b08 100%);
       color: #ffd43b;
-      font-size: clamp(30px, 4.2vw, 44px);
+      font-size: clamp(28px, 4vw, 42px);
       font-weight: 900;
       letter-spacing: 3px;
-      transform: translateZ(24px);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 195, 35, 0.35);
     }
 
-    /* [3D-TITLE-WRAP] Tilts slightly in 3D with pointer */
     .title-3d-group {
-      transform-style: preserve-3d;
-      transition: transform 0.16s ease-out;
+      width: 100%;
     }
 
-    /* [3D-TEXT] Extruded multi-layer gold 3D typography */
     .series-title {
       margin: 0;
       font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
-      font-size: clamp(40px, 5.6vw, 68px);
+      font-size: clamp(46px, 7.4vw, 98px);
       font-weight: 900;
-      letter-spacing: 2.2px;
-      line-height: 1.05;
+      letter-spacing: 2.5px;
+      line-height: 1.0;
       color: #ffe23a;
       text-transform: uppercase;
-      transform: translateZ(22px);
       text-shadow:
-        0 1px 0 #d99600,
         0 2px 0 #b87800,
-        0 3px 0 #945b00,
-        0 4px 0 #6e3f00,
-        0 5px 0 #4a2800,
-        0 10px 18px rgba(0, 0, 0, 0.95),
-        0 0 30px rgba(255, 190, 0, 0.48);
+        0 5px 0 #6e3f00,
+        0 14px 26px rgba(0, 0, 0, 0.95),
+        0 0 32px rgba(255, 190, 0, 0.4);
     }
 
     .tournament-sub {
-      margin: 10px 0 14px;
+      margin: 8px 0 10px;
       font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
-      font-size: clamp(19px, 2.5vw, 30px);
+      font-size: clamp(20px, 3vw, 38px);
       font-weight: 800;
       letter-spacing: 2px;
       color: #ffffff;
       text-transform: uppercase;
-      transform: translateZ(14px);
-      text-shadow:
-        0 1px 0 #8a7b62,
-        0 2px 0 #42392b,
-        0 6px 14px rgba(0, 0, 0, 0.98),
-        0 0 16px rgba(255, 210, 90, 0.22);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.98);
     }
 
     .season-pill {
       display: inline-block;
-      padding: clamp(7px, 0.85vw, 10px) clamp(20px, 2.3vw, 28px);
+      padding: clamp(6px, 0.75vw, 9px) clamp(20px, 2.2vw, 28px);
       border-radius: 6px;
       border-top: 1px solid #fff099;
       background: linear-gradient(180deg, #ffe55c 0%, #dc9600 100%);
       color: #090806;
-      font-size: clamp(14px, 1.45vw, 17px);
+      font-size: clamp(13px, 1.35vw, 17px);
       font-weight: 900;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.3px;
       text-transform: uppercase;
-      transform: translateZ(18px);
-      box-shadow:
-        0 4px 0 #7a4b00,
-        0 10px 22px rgba(0, 0, 0, 0.85),
-        0 0 18px rgba(255, 195, 20, 0.35);
+      box-shadow: 0 4px 0 #7a4b00, 0 8px 18px rgba(0, 0, 0, 0.85);
     }
 
     .powered-by {
-      margin-top: 14px;
-      font-size: clamp(13px, 1.3vw, 15px);
-      color: #e6dfd2;
-      letter-spacing: 0.6px;
+      margin-top: 10px;
+      font-size: clamp(12.5px, 1.3vw, 15.5px);
+      font-weight: 600;
+      color: #ece5d8;
+      letter-spacing: 0.7px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
-    /* [COUNTDOWN] Tournament countdown timer cards */
     .countdown-grid {
       display: flex;
-      gap: clamp(10px, 1.5vw, 15px);
-      margin-top: 20px;
+      gap: clamp(8px, 1.3vw, 16px);
+      margin-top: 16px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .cd-card {
-      min-width: clamp(68px, 8.5vw, 88px);
-      padding: clamp(10px, 1.1vw, 13px) clamp(12px, 1.3vw, 15px);
+      min-width: clamp(64px, 7.8vw, 88px);
+      padding: clamp(8px, 0.9vw, 11px) clamp(10px, 1.2vw, 15px);
       border-radius: 8px;
-      background: linear-gradient(180deg, rgba(24, 19, 13, 0.92) 0%, rgba(10, 8, 6, 0.94) 100%);
-      border: 1px solid rgba(255, 204, 51, 0.38);
-      box-shadow:
-        0 4px 0 rgba(45, 28, 0, 0.85),
-        0 10px 22px rgba(0, 0, 0, 0.8);
+      background: linear-gradient(180deg, rgba(24, 19, 13, 0.84) 0%, rgba(10, 8, 6, 0.9) 100%);
+      border: 1px solid rgba(255, 204, 51, 0.42);
+      box-shadow: 0 4px 0 rgba(45, 28, 0, 0.85), 0 8px 18px rgba(0, 0, 0, 0.8);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+    }
+
+    .cd-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(255, 224, 90, 0.85);
     }
 
     .cd-card strong {
       display: block;
-      font-size: clamp(22px, 2.6vw, 30px);
+      font-size: clamp(21px, 2.4vw, 29px);
       font-weight: 800;
       color: #ffd43b;
       line-height: 1.15;
-      text-shadow: 0 2px 8px rgba(255, 180, 0, 0.3);
+      font-variant-numeric: tabular-nums;
     }
 
     .cd-card span {
       display: block;
-      margin-top: 3px;
-      font-size: clamp(10px, 0.95vw, 11px);
+      margin-top: 2px;
+      font-size: clamp(10px, 0.9vw, 11px);
       color: #c2bcb0;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
     }
 
-    /* [CTA-ROW] Primary call-to-action buttons row */
+    .smooth-reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition:
+        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .smooth-reveal.revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .below-countdown-wrap {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 16px;
+      text-align: center;
+    }
+
+    .home-winner-showcase {
+      display: none;
+      margin: 0 auto 18px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(35, 23, 9, 0.84) 0%, rgba(12, 10, 8, 0.9) 100%);
+      border: 1.5px solid #ffd84d;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .home-winner-showcase.visible {
+      display: inline-flex;
+    }
+
+    .home-winner-photo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffd84d;
+      display: none;
+    }
+
+    .home-winner-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #ffd84d;
+      font-weight: 800;
+    }
+
+    .home-winner-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #86efac;
+      margin-top: 1px;
+    }
+
     .cta-row {
       display: flex;
-      gap: 14px;
-      margin-top: 22px;
+      gap: 12px;
+      margin-top: 8px;
       justify-content: center;
       flex-wrap: wrap;
       width: 100%;
     }
 
     .btn-gold,
-    .btn-dark {
-      padding: clamp(12px, 1.25vw, 14px) clamp(22px, 2.4vw, 28px);
+    .btn-dark,
+    .btn-live {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: clamp(12px, 1.2vw, 14px) clamp(20px, 2.4vw, 30px);
       border-radius: 7px;
-      font-size: clamp(13px, 1.25vw, 14px);
+      font-size: clamp(12.5px, 1.25vw, 14.5px);
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       text-decoration: none;
       text-transform: uppercase;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
     }
 
     .btn-gold {
       border-top: 1px solid #fff099;
       background: linear-gradient(180deg, #ffe259 0%, #d89500 100%);
       color: #090806;
-      box-shadow:
-        0 4px 0 #7a4b00,
-        0 8px 22px rgba(255, 196, 20, 0.35);
+      box-shadow: 0 4px 0 #7a4b00, 0 8px 20px rgba(255, 196, 20, 0.35);
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: btnShimmer 4.5s ease-in-out infinite;
+      will-change: transform;
     }
 
     .btn-dark {
-      background: linear-gradient(180deg, rgba(24, 20, 16, 0.94) 0%, rgba(11, 10, 8, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0.88) 0%, rgba(11, 10, 8, 0.92) 100%);
       color: #f3efe6;
-      border: 1px solid rgba(255, 212, 59, 0.4);
-      box-shadow:
-        0 4px 0 rgba(12, 10, 8, 0.95),
-        0 8px 20px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      box-shadow: 0 4px 0 rgba(12, 10, 8, 0.95);
+    }
+
+    .btn-live {
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.92) 0%, rgba(127, 29, 29, 0.96) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(252, 165, 165, 0.55);
+      box-shadow: 0 4px 0 rgba(69, 10, 10, 0.95);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fecaca;
+      box-shadow: 0 0 8px #ffffff;
+      animation: livePulse 1.6s ease-in-out infinite;
     }
 
     .btn-gold:hover,
-    .btn-dark:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
+    .btn-dark:hover,
+    .btn-live:hover {
+      transform: translate3d(0, -3px, 0);
+      filter: brightness(1.08);
     }
 
-    /* [MOBILE-SCALE] Responsive sizing for mobile screens */
+    .live-meta-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .live-meta-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 12, 8, 0.8);
+      border: 1px solid rgba(255, 195, 50, 0.38);
+      font-size: 12px;
+      color: #e6dfd2;
+      max-width: 100%;
+    }
+
+    .live-meta-chip strong {
+      color: #ffd84d;
+    }
+
+    .lower-reveal-section {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1060px;
+      margin: 30px auto 16px;
+      padding: 20px 16px 8px;
+      text-align: center;
+    }
+
+    .prize-section-heading {
+      margin: 0 0 20px;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(30px, 4.1vw, 48px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffe23a;
+      text-transform: uppercase;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .mlys-prize-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+      padding: 28px 34px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(46, 33, 9, 0.92) 0%, rgba(12, 10, 8, 0.95) 36%, rgba(12, 10, 8, 0.95) 100%);
+      border: 1px solid rgba(255, 204, 51, 0.38);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+
+    .mlys-prize-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(255, 224, 90, 0.72);
+    }
+
+    .mlys-prize-left-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #ffe55c 0%, #d89500 100%);
+    }
+
+    .mlys-prize-icon-left {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: shieldRefreshPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .mlys-prize-icon-left svg {
+      width: 96px;
+      height: 90px;
+    }
+
+    .mlys-prize-icon-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mlys-prize-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mlys-prize-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      color: #ffd84d;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .mlys-prize-headline {
+      margin: 0 0 8px;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .mlys-prize-gold-word {
+      color: #ffe23a;
+    }
+
+    .mlys-prize-desc {
+      margin: 0;
+      font-size: clamp(14px, 1.55vw, 16px);
+      color: #ded7ca;
+      line-height: 1.5;
+    }
+
+    .follow-section {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1060px;
+      margin: 26px auto 12px;
+      padding: 16px 16px 8px;
+      text-align: center;
+    }
+
+    .follow-heading {
+      margin: 0 0 16px;
+      font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: #ffe23a;
+      text-transform: uppercase;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .follow-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .follow-btn {
+      padding: 11px 20px;
+      border-radius: 6px;
+      background: rgba(14, 12, 9, 0.88);
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      color: #ffd84d;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .follow-btn:hover {
+      transform: translate3d(0, -3px, 0);
+      background: rgba(38, 28, 10, 0.95);
+      border-color: rgba(255, 224, 90, 0.85);
+    }
+
+    .follow-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: #b8b0a2;
+    }
+
+    .disclaimer-block {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1060px;
+      margin: 20px auto 8px;
+      padding: 16px 16px 6px;
+      border-top: 1px solid rgba(255, 204, 51, 0.24);
+      text-align: center;
+      font-size: 12px;
+      color: #b8b0a2;
+      line-height: 1.6;
+    }
+
+    .bottom-bar {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      margin: 0;
+      padding: 10px clamp(14px, 2.4vw, 34px) 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #d0cabf;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    .bottom-bar a {
+      color: #ffd84d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .bottom-bar a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 640px) {
+      .dragon-flight-item {
+        width: 190px;
+      }
+
       .top-bar {
-        padding: 14px 16px;
+        padding: 12px 14px;
         justify-content: center;
         gap: 10px;
       }
 
       .top-nav {
-        gap: 12px;
-        font-size: 13px;
+        gap: 10px;
+        font-size: 12.5px;
         flex-wrap: wrap;
         justify-content: center;
       }
 
       .logo-3d-stage {
-        width: 200px;
-        height: 200px;
-        margin-bottom: 14px;
-      }
-
-      .presents-tag {
-        font-size: 12px;
-        letter-spacing: 3px;
+        width: 165px;
+        height: 165px;
+        margin-bottom: 6px;
       }
 
       .series-title {
-        font-size: 44px;
-        line-height: 1.05;
+        font-size: 46px;
       }
 
       .tournament-sub {
-        font-size: 21px;
-        letter-spacing: 1.5px;
-      }
-
-      .season-pill {
-        font-size: 15px;
-        padding: 8px 22px;
-      }
-
-      .powered-by {
-        font-size: 13px;
-        padding: 0 8px;
-      }
-
-      .cd-card {
-        min-width: 70px;
-        padding: 10px 10px;
-      }
-
-      .cd-card strong {
-        font-size: 23px;
-      }
-
-      .cd-card span {
-        font-size: 10px;
-      }
-
-      .cta-row {
-        gap: 12px;
-        margin-top: 24px;
+        font-size: 20px;
       }
 
       .btn-gold,
-      .btn-dark {
-        flex: 1 1 145px;
-        padding: 14px 18px;
-        font-size: 13px;
+      .btn-dark,
+      .btn-live {
+        flex: 1 1 130px;
+        padding: 11px 12px;
+        font-size: 12px;
         text-align: center;
+      }
+
+      .mlys-prize-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+        gap: 16px;
+      }
+
+      .mlys-prize-icon-left svg {
+        width: 82px;
+        height: 76px;
+      }
+
+      .mlys-prize-content {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dragon-flight-item,
+      .logo-3d-card,
+      .btn-gold::after {
+        animation: none !important;
+      }
+      .smooth-reveal,
+      .intro-anim {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <div class="arena-bg-wrap" aria-hidden="true">
+    <div class="arena-bg-img" id="arena-bg-img"></div>
+    <div class="arena-bg-glow"></div>
+  </div>
+
+  <canvas id="ambient-fire-canvas" aria-hidden="true"></canvas>
+
+  <div class="hidden-source-videos" aria-hidden="true">
+    <video id="dragon-video-blue" autoplay loop muted playsinline preload="metadata" crossorigin="anonymous"></video>
+    <video id="dragon-video-fire" autoplay loop muted playsinline preload="metadata" crossorigin="anonymous"></video>
+  </div>
+
+  <canvas id="fx-overlay" aria-hidden="true"></canvas>
+
   <div class="hero-stage">
-    <div id="arena-3d-canvas"></div>
-
-    <!-- [TOP-HEADER] Brand and navigation links -->
-    <header class="top-bar">
-      <div class="brand-left">
-        <span class="brand-dot"></span>
-        <span>MALAYALEES</span>
+    <div class="dragon-flight-layer">
+      <div class="dragon-flight-item left-dragon" id="left-dragon-box" aria-hidden="true">
+        <canvas id="dragon-canvas-blue" width="320" height="180"></canvas>
       </div>
+      <div class="dragon-flight-item right-dragon" id="right-dragon-box" aria-hidden="true">
+        <canvas id="dragon-canvas-fire" width="320" height="180"></canvas>
+      </div>
+    </div>
 
-      <nav class="top-nav">
-        <a href="./rules.html#entry-process">How to Join</a>
-        <a href="./bracket.html">Bracket</a>
-        <a href="./rules.html">Rules</a>
-        <!-- [NAV-REGISTER-LINK] Goes directly to separate register.html page -->
-        <a href="./register.html" class="top-register-btn">Register</a>
-      </nav>
-    </header>
+    <div class="hero-screen">
+      <header class="top-bar">
+        <div class="brand-left">
+          <span class="brand-dot"></span>
+          <span id="brand-name">MALAYALEES</span>
+        </div>
 
-    <!-- [HERO-MAIN] Center 3D logo, title, countdown, and action buttons -->
-    <main class="hero-center">
-      <div class="presents-tag">MALAYALEES PRESENTS</div>
+        <nav class="top-nav">
+          <a href="./rules.html#entry-process">How to Join</a>
+          <a href="./bracket.html">Bracket</a>
+          <a href="./rules.html">Rules</a>
+          <a href="./register.html" class="top-register-btn">Register</a>
+        </nav>
+      </header>
 
-      <div class="logo-3d-stage" id="logo-3d-stage">
-        <div class="logo-3d-halo"></div>
-        <div class="logo-3d-card" id="logo-3d-card">
-          <img
-            id="mlys-logo-img"
-            src="./mlys-logo.png"
-            alt="MLYS Logo"
-            onerror="handleLogoFallback(this)"
-          />
-          <div class="logo-3d-fallback" id="logo-3d-fallback">MLYS</div>
+      <main class="hero-center">
+        <div class="presents-tag intro-anim" style="--intro-delay: 80ms;" id="presents-tag">MALAYALEES PRESENTS</div>
+
+        <div class="logo-3d-stage intro-anim" style="--intro-delay: 160ms;" id="logo-3d-stage">
+          <div class="logo-3d-halo"></div>
+          <div class="logo-3d-card" id="logo-3d-card">
+            <img
+              id="mlys-logo-img"
+              src="./mlys-logo.png"
+              alt="MLYS Logo"
+              onerror="handleLogoFallback(this)"
+            />
+            <div class="logo-3d-fallback" id="logo-3d-fallback">MLYS</div>
+          </div>
+        </div>
+
+        <div class="title-3d-group" id="title-3d-group">
+          <h1 class="series-title intro-anim" style="--intro-delay: 260ms;" id="series-title">MLYS ELITE SERIES</h1>
+          <div class="tournament-sub intro-anim" style="--intro-delay: 360ms;" id="tournament-sub">CLASH OF CLANS TOURNAMENT</div>
+          <div class="season-pill intro-anim" style="--intro-delay: 440ms;" id="season-pill">SEASON 1</div>
+        </div>
+
+        <div class="powered-by intro-anim" style="--intro-delay: 520ms;" id="powered-by">1v1 Knockout &bull; TH19 - TH15 &bull; #GROWWITHMLYS</div>
+
+        <div class="countdown-grid intro-anim" style="--intro-delay: 600ms;" id="countdown-grid">
+          <div class="cd-card"><strong id="cd-days">00</strong><span>Days</span></div>
+          <div class="cd-card"><strong id="cd-hours">00</strong><span>Hours</span></div>
+          <div class="cd-card"><strong id="cd-mins">00</strong><span>Mins</span></div>
+          <div class="cd-card"><strong id="cd-secs">00</strong><span>Secs</span></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="below-countdown-wrap">
+      <div class="home-winner-showcase smooth-reveal" style="--reveal-delay: 0ms;" id="home-winner-showcase">
+        <img id="home-winner-photo" class="home-winner-photo" alt="Season Winner" />
+        <div style="text-align:left;">
+          <div class="home-winner-label" id="home-winner-label">Season Champion</div>
+          <div class="home-winner-name" id="home-winner-name"></div>
         </div>
       </div>
 
-      <div class="title-3d-group" id="title-3d-group">
-        <h1 class="series-title" id="series-title">MLYS ELITE SERIES</h1>
-        <div class="tournament-sub" id="tournament-sub">CLASH OF CLANS TOURNAMENT</div>
-        <div class="season-pill" id="season-pill">SEASON 1</div>
+      <div class="cta-row" id="hero-cta-row">
+        <a href="./register.html" class="btn-gold smooth-reveal" style="--reveal-delay: 40ms;">Register Now</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-live smooth-reveal" style="--reveal-delay: 90ms;" id="watch-live-btn">
+          <span class="live-dot" aria-hidden="true"></span>Watch Live
+        </a>
+        <a href="./rules.html" class="btn-dark smooth-reveal" style="--reveal-delay: 140ms;">Official Rules</a>
       </div>
 
-      <div class="powered-by" id="powered-by">Powered by Aanapara Brothers Gaming Community</div>
-
-      <div class="countdown-grid" id="countdown-grid">
-        <div class="cd-card"><strong id="cd-days">05</strong><span>Days</span></div>
-        <div class="cd-card"><strong id="cd-hours">21</strong><span>Hours</span></div>
-        <div class="cd-card"><strong id="cd-mins">32</strong><span>Mins</span></div>
-        <div class="cd-card"><strong id="cd-secs">21</strong><span>Secs</span></div>
+      <div class="live-meta-bar" id="hero-meta-bar">
+        <div class="live-meta-chip smooth-reveal" style="--reveal-delay: 70ms;">Registered: <strong id="home-player-count">0</strong></div>
+        <div class="live-meta-chip smooth-reveal" style="--reveal-delay: 120ms;">Format: <strong id="home-format-label">1v1 Knockout</strong></div>
+        <div class="live-meta-chip smooth-reveal" style="--reveal-delay: 170ms;">Schedule: <strong id="home-time-label">7:30 PM / 8:00 PM IST</strong></div>
       </div>
+    </div>
 
-      <div class="cta-row">
-        <!-- [HERO-REGISTER-BTN] Opens separate register.html registration page -->
-        <a href="./register.html" class="btn-gold">Register Now</a>
-        <a href="./rules.html" class="btn-dark">Official Rules</a>
+    <section class="lower-reveal-section" id="champion-rewards-section" aria-label="Champion Rewards">
+      <h2 class="prize-section-heading smooth-reveal" style="--reveal-delay: 30ms;">CHAMPION REWARDS</h2>
+      <div class="mlys-prize-card smooth-reveal" style="--reveal-delay: 90ms;">
+        <div class="mlys-prize-left-bar"></div>
+
+        <div class="mlys-prize-icon-left" id="gold-pass-shield-logo" aria-hidden="true">
+          <svg viewBox="0 0 110 104" width="96" height="90">
+            <defs>
+              <linearGradient id="gpShieldLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff480" />
+                <stop offset="50%" stop-color="#ffd11a" />
+                <stop offset="100%" stop-color="#d89200" />
+              </linearGradient>
+              <linearGradient id="gpShieldRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd829" />
+                <stop offset="55%" stop-color="#eba105" />
+                <stop offset="100%" stop-color="#b87300" />
+              </linearGradient>
+              <linearGradient id="gpPlusFace" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff89c" />
+                <stop offset="60%" stop-color="#ffd41f" />
+                <stop offset="100%" stop-color="#e39c00" />
+              </linearGradient>
+              <linearGradient id="gpPlusDepth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c47e00" />
+                <stop offset="100%" stop-color="#7a4500" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="55" cy="96" rx="22" ry="5" fill="rgba(0,0,0,0.55)" />
+            <path d="M55 18 L89 31 V57 C89 77 72 89 55 95 C38 89 21 77 21 57 V31 Z"
+                  fill="#171108" stroke="#171108" stroke-width="6" stroke-linejoin="round" />
+            <path d="M55 20 L23 32 V56 C23 74 39 86 55 92 Z" fill="url(#gpShieldLeft)" />
+            <path d="M55 20 L87 32 V56 C87 74 71 86 55 92 Z" fill="url(#gpShieldRight)" />
+            <path d="M55 25 L82 35 V56 C82 72 68 83 55 88 C42 83 28 72 28 56 V35 Z"
+                  fill="none" stroke="#fff385" stroke-width="2" opacity="0.65" />
+
+            <path d="M48 36 H62 V49 H75 V63 H62 V76 H48 V63 H35 V49 H48 Z"
+                  transform="translate(0,4)" fill="url(#gpPlusDepth)" stroke="#241706" stroke-width="4" stroke-linejoin="round" />
+            <path d="M48 36 H62 V49 H75 V63 H62 V76 H48 V63 H35 V49 H48 Z"
+                  fill="url(#gpPlusFace)" stroke="#3b2406" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M50 38 H60 V51 H73 V54 H58 V41 H50 Z" fill="#ffffff" opacity="0.55" />
+
+            <g transform="translate(26, 22) rotate(-22)">
+              <path d="M-5 -14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14 V-5 H-5 Z"
+                    transform="translate(0,3)" fill="#7a4500" stroke="#171108" stroke-width="5" stroke-linejoin="round" />
+              <path d="M-5 -14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14 V-5 H-5 Z"
+                    fill="url(#gpPlusFace)" stroke="#241706" stroke-width="2.5" stroke-linejoin="round" />
+            </g>
+
+            <g transform="translate(77, 21) rotate(18)">
+              <path d="M-3.8 -10 H3.8 V-3.8 H10 V3.8 H3.8 V10 H-3.8 V3.8 H-10 V-3.8 H-3.8 Z"
+                    transform="translate(0,2.5)" fill="#7a4500" stroke="#171108" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M-3.8 -10 H3.8 V-3.8 H10 V3.8 H3.8 V10 H-3.8 V3.8 H-10 V-3.8 H-3.8 Z"
+                    fill="url(#gpPlusFace)" stroke="#241706" stroke-width="2.2" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="mlys-prize-content">
+          <div class="mlys-prize-kicker">CHAMPION PRIZE</div>
+          <div class="mlys-prize-headline">
+            GOLD <span class="mlys-prize-gold-word">PASS</span> &amp; CERTIFICATE
+          </div>
+          <p class="mlys-prize-desc">
+            Every Town Hall champion wins a Gold Pass and<br>
+            MLYS Elite Series Champion Certificate.
+          </p>
+        </div>
+
+        <div class="mlys-prize-icon-right" aria-hidden="true">
+          <svg viewBox="0 0 84 76" width="74" height="66">
+            <defs>
+              <linearGradient id="mlysCertGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe96b" />
+                <stop offset="60%" stop-color="#f2b705" />
+                <stop offset="100%" stop-color="#9e6200" />
+              </linearGradient>
+            </defs>
+            <rect x="10" y="8" width="64" height="46" rx="7" fill="#231c0e" stroke="url(#mlysCertGrad)" stroke-width="3" />
+            <rect x="17" y="16" width="24" height="4" rx="2" fill="#ffd23f" />
+            <rect x="17" y="25" width="32" height="3.5" rx="1.75" fill="rgba(255,240,180,0.65)" />
+            <rect x="17" y="32" width="26" height="3.5" rx="1.75" fill="rgba(255,240,180,0.45)" />
+            <circle cx="56" cy="48" r="13" fill="url(#mlysCertGrad)" stroke="#fff08a" stroke-width="2" />
+            <polygon points="49,58 46,72 56,67 66,72 63,58" fill="#ffc414" stroke="#8a4b00" stroke-width="1.5" />
+            <path d="M50 49 L52 42 L56 46 L60 42 L62 49 Z" fill="#fff8b0" />
+          </svg>
+        </div>
       </div>
-    </main>
+    </section>
+
+    <section class="follow-section" id="follow-us-section" aria-label="Follow Us">
+      <h2 class="follow-heading smooth-reveal" style="--reveal-delay: 30ms;">FOLLOW US</h2>
+      <div class="follow-buttons">
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="follow-btn smooth-reveal" style="--reveal-delay: 70ms;" id="social-yt">YOUTUBE</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="follow-btn smooth-reveal" style="--reveal-delay: 120ms;" id="social-ig">INSTAGRAM</a>
+        <a href="./register.html" class="follow-btn smooth-reveal" style="--reveal-delay: 170ms;" id="social-wa">WHATSAPP GROUP</a>
+      </div>
+      <p class="follow-note smooth-reveal" style="--reveal-delay: 200ms;">The tournament WhatsApp group link appears after you register.</p>
+    </section>
+
+    <div class="disclaimer-block smooth-reveal" style="--reveal-delay: 50ms;" id="disclaimer-block">
+      <div>Organized by Malayalees Clash of Clans Team &middot; Powered by Aanapara Brothers Gaming Community</div>
+      <div>Not affiliated with, endorsed, sponsored or approved by Supercell.</div>
+    </div>
+
+    <footer class="bottom-bar smooth-reveal" style="--reveal-delay: 80ms;" id="bottom-bar">
+      <span>MLYS Elite Series &bull; Malayalees Esports</span>
+      <a href="./admin.html">Admin Panel</a>
+    </footer>
   </div>
 
   <script>
-    // [TARGET-TIME] Tournament kickoff timestamp
-    const targetTime = new Date("2026-12-15T19:00:00+05:30").getTime();
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
+    const targetTime = new Date("2026-12-15T20:00:00+05:30").getTime();
 
-    // [LOGO-FALLBACK] Fallback image and text if primary logo fails
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 700;
+
+    // Ember particles
+    (function initEmbers() {
+      const canvas = document.getElementById("ambient-fire-canvas");
+      if (!canvas || reduceMotion) return;
+      const ctx = canvas.getContext("2d");
+      const SCALE = 0.5;
+      const EMBER_COUNT = lowEnd ? 18 : 34;
+      const FRAME_MS = 33;
+      const embers = [];
+      let W = 0, H = 0;
+
+      function makeSprite(core, mid) {
+        const s = document.createElement("canvas");
+        s.width = s.height = 64;
+        const c = s.getContext("2d");
+        const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, core);
+        g.addColorStop(0.35, mid);
+        g.addColorStop(1, "rgba(220, 38, 38, 0)");
+        c.fillStyle = g;
+        c.fillRect(0, 0, 64, 64);
+        return s;
+      }
+      const spriteBright = makeSprite("#fffbeb", "#fb923c");
+      const spriteWarm = makeSprite("#fde047", "#f97316");
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * SCALE);
+        canvas.height = Math.round(H * SCALE);
+        ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+      }
+
+      function createEmber(randomY) {
+        return {
+          x: Math.random() * W,
+          y: randomY ? Math.random() * H : H + 15 + Math.random() * 40,
+          vx: (Math.random() - 0.35) * 1.2,
+          vy: -(0.85 + Math.random() * 2.4),
+          radius: 1.2 + Math.random() * 2.9,
+          alpha: 0.45 + Math.random() * 0.55,
+          flickerSpeed: 0.04 + Math.random() * 0.08,
+          phase: Math.random() * Math.PI * 2,
+          swayAmp: 0.4 + Math.random() * 1.1,
+          sprite: Math.random() > 0.35 ? spriteBright : spriteWarm
+        };
+      }
+
+      resize();
+      for (let i = 0; i < EMBER_COUNT; i++) embers.push(createEmber(true));
+
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      }, { passive: true });
+
+      let last = 0;
+      function render(now) {
+        requestAnimationFrame(render);
+        if (document.hidden) return;
+        const elapsed = now - last;
+        if (elapsed < FRAME_MS) return;
+        last = now;
+        const step = Math.min(elapsed / 16.67, 3);
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "lighter";
+
+        for (let i = 0; i < embers.length; i++) {
+          const e = embers[i];
+          e.phase += e.flickerSpeed * step;
+          e.x += (e.vx + Math.sin(e.phase) * e.swayAmp) * step;
+          e.y += e.vy * step;
+          e.alpha -= 0.0016 * step;
+
+          if (e.y < -20 || e.x < -20 || e.x > W + 20 || e.alpha <= 0.03) {
+            embers[i] = createEmber(false);
+            continue;
+          }
+
+          const flicker = 0.72 + Math.sin(e.phase * 2.3) * 0.28;
+          const a = Math.max(0, Math.min(1, e.alpha * flicker));
+          const gr = e.radius * 3.4;
+          ctx.globalAlpha = a;
+          ctx.drawImage(e.sprite, e.x - gr, e.y - gr, gr * 2, gr * 2);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(render);
+    })();
+
+    // Replay shield emblem pop animation on load
+    (function refreshShieldEmblem() {
+      const shield = document.getElementById("gold-pass-shield-logo");
+      if (!shield) return;
+      shield.style.animation = "none";
+      void shield.offsetWidth;
+      shield.style.animation = "shieldRefreshPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both";
+    })();
+
+    // Reliable mobile & desktop scroll reveal so no section stays hidden
+    (function initScrollReveal() {
+      const items = Array.from(document.querySelectorAll(".smooth-reveal"));
+      if (!items.length) return;
+
+      const revealVisible = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        for (let i = 0; i < items.length; i++) {
+          const el = items[i];
+          if (el.classList.contains("revealed")) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 80) {
+            el.classList.add("revealed");
+          }
+        }
+      };
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+
+      window.addEventListener("scroll", revealVisible, { passive: true });
+      window.addEventListener("resize", revealVisible, { passive: true });
+      setTimeout(revealVisible, 120);
+      setTimeout(revealVisible, 600);
+    })();
+
+    // Dragon keying
+    const dragonRenderers = [];
+
+    function registerKeyedRenderer(videoEl, canvasEl) {
+      if (!videoEl || !canvasEl) return;
+      const ctx = canvasEl.getContext("2d", { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      dragonRenderers.push({ videoEl, canvasEl, ctx, w: canvasEl.width, h: canvasEl.height });
+    }
+
+    let dragonLast = 0;
+    function dragonLoop(now) {
+      requestAnimationFrame(dragonLoop);
+      if (document.hidden || now - dragonLast < 66) return;
+      dragonLast = now;
+
+      for (let k = 0; k < dragonRenderers.length; k++) {
+        const r = dragonRenderers[k];
+        if (r.videoEl.readyState < 2 || r.videoEl.paused) continue;
+        r.ctx.clearRect(0, 0, r.w, r.h);
+        r.ctx.drawImage(r.videoEl, 0, 0, r.w, r.h);
+        try {
+          const frame = r.ctx.getImageData(0, 0, r.w, r.h);
+          const data = frame.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const rr = data[i], g = data[i + 1], b = data[i + 2];
+            const m = rr > g ? (rr > b ? rr : b) : (g > b ? g : b);
+            if (m < 32) {
+              data[i + 3] = 0;
+            } else if (m < 68) {
+              data[i + 3] = ((m - 32) * 255) / 36;
+            }
+          }
+          r.ctx.putImageData(frame, 0, 0);
+        } catch (_e) {}
+      }
+    }
+
+    function initDragonVideos() {
+      if (reduceMotion) return;
+      const blueVid = document.getElementById("dragon-video-blue");
+      const fireVid = document.getElementById("dragon-video-fire");
+      const blueCanvas = document.getElementById("dragon-canvas-blue");
+      const fireCanvas = document.getElementById("dragon-canvas-fire");
+
+      if (blueVid) {
+        blueVid.src = encodeURI("./BLUE DRGANvideo_1.mp4 (2)");
+        blueVid.muted = true;
+        blueVid.play().catch(() => {});
+        registerKeyedRenderer(blueVid, blueCanvas);
+      }
+      if (fireVid) {
+        fireVid.src = encodeURI("./FIREvideo_2.mp4");
+        fireVid.muted = true;
+        fireVid.play().catch(() => {});
+        registerKeyedRenderer(fireVid, fireCanvas);
+      }
+      requestAnimationFrame(dragonLoop);
+
+      document.addEventListener("visibilitychange", () => {
+        [blueVid, fireVid].forEach((v) => {
+          if (!v) return;
+          if (document.hidden) v.pause();
+          else v.play().catch(() => {});
+        });
+      });
+    }
+
+    initDragonVideos();
+
+    // Click FX overlay
+    const fxCanvas = document.getElementById("fx-overlay");
+    const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+    const fxBolts = [];
+    const fxRings = [];
+    const fxParticles = [];
+    let fxFlashAlpha = 0;
+    let fxFlashColor = "125, 211, 252";
+    let fxLoopRunning = false;
+
+    function resizeFxCanvas() {
+      if (!fxCanvas) return;
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    let fxResizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(fxResizeTimer);
+      fxResizeTimer = setTimeout(resizeFxCanvas, 150);
+    }, { passive: true });
+    resizeFxCanvas();
+
+    function ensureFxLoop() {
+      if (!fxLoopRunning) {
+        fxLoopRunning = true;
+        requestAnimationFrame(animateFxOverlay);
+      }
+    }
+
+    function createLightningPoints(x1, y1, x2, y2, displace) {
+      let points = [
+        { x: x1, y: y1 },
+        { x: x2, y: y2 },
+      ];
+      let disp = displace;
+      for (let step = 0; step < 4; step++) {
+        const next = [];
+        for (let i = 0; i < points.length - 1; i++) {
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          next.push(p1, {
+            x: (p1.x + p2.x) * 0.5 + (Math.random() - 0.5) * disp,
+            y: (p1.y + p2.y) * 0.5 + (Math.random() - 0.5) * disp,
+          });
+        }
+        next.push(points[points.length - 1]);
+        points = next;
+        disp *= 0.54;
+      }
+      return points;
+    }
+
+    function spawnElectricFx(x, y) {
+      fxFlashColor = "125, 211, 252";
+      fxFlashAlpha = 0.2;
+
+      for (let r = 0; r < 2; r++) {
+        fxRings.push({
+          x,
+          y,
+          radius: 14 + r * 18,
+          maxRadius: Math.max(window.innerWidth, window.innerHeight) * (0.34 + r * 0.13),
+          speed: 15 + r * 3,
+          alpha: 0.9,
+          color: r === 0 ? "#ffffff" : "#38bdf8",
+          lineWidth: r === 0 ? 4 : 2.5,
+        });
+      }
+
+      for (let b = 0; b < 8; b++) {
+        const angle = (Math.PI * 2 * b) / 8 + (Math.random() - 0.5) * 0.35;
+        const len = 150 + Math.random() * 250;
+        fxBolts.push({
+          points: createLightningPoints(x, y, x + Math.cos(angle) * len, y + Math.sin(angle) * len, 58),
+          alpha: 1,
+          width: 2.2 + Math.random() * 1.2,
+        });
+      }
+
+      for (let p = 0; p < 24; p++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 9;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: 2 + Math.random() * 3,
+          alpha: 1,
+          decay: 0.03,
+          color: p % 3 === 0 ? "#ffffff" : "#38bdf8",
+          gravity: 0.05,
+        });
+      }
+
+      ensureFxLoop();
+    }
+
+    function spawnFireFx(x, y) {
+      fxFlashColor = "251, 146, 60";
+      fxFlashAlpha = 0.22;
+
+      fxRings.push({
+        x,
+        y,
+        radius: 18,
+        maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.36,
+        speed: 14,
+        alpha: 0.78,
+        color: "#fb923c",
+        lineWidth: 3,
+      });
+
+      const flamePalette = ["#fffbeb", "#fde047", "#fb923c", "#ef4444"];
+      for (let f = 0; f < 44; f++) {
+        const ang = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+        const spd = 2.5 + Math.random() * 8.5;
+        const isEmber = f % 4 === 0;
+        fxParticles.push({
+          x: x + (Math.random() - 0.5) * 32,
+          y: y + (Math.random() - 0.5) * 22,
+          vx: Math.cos(ang) * spd + (Math.random() - 0.5) * 3,
+          vy: Math.sin(ang) * spd - (2 + Math.random() * 3.2),
+          size: isEmber ? 2.5 + Math.random() * 2.4 : 8 + Math.random() * 13,
+          alpha: 0.95,
+          decay: isEmber ? 0.018 : 0.025,
+          color: flamePalette[f % flamePalette.length],
+          gravity: isEmber ? -0.14 : -0.07,
+        });
+      }
+
+      ensureFxLoop();
+    }
+
+    function animateFxOverlay() {
+      if (!fxCtx || !fxCanvas) {
+        fxLoopRunning = false;
+        return;
+      }
+
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      if (fxFlashAlpha > 0.005) {
+        fxCtx.fillStyle = `rgba(${fxFlashColor}, ${fxFlashAlpha.toFixed(3)})`;
+        fxCtx.fillRect(0, 0, fxCanvas.width, fxCanvas.height);
+        fxFlashAlpha *= 0.85;
+      }
+
+      fxCtx.save();
+      fxCtx.globalCompositeOperation = "lighter";
+
+      for (let i = fxRings.length - 1; i >= 0; i--) {
+        const ring = fxRings[i];
+        ring.radius += ring.speed;
+        ring.alpha *= 0.93;
+        if (ring.radius >= ring.maxRadius || ring.alpha <= 0.02) {
+          fxRings.splice(i, 1);
+          continue;
+        }
+        fxCtx.beginPath();
+        fxCtx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+        fxCtx.strokeStyle = ring.color;
+        fxCtx.globalAlpha = ring.alpha;
+        fxCtx.lineWidth = ring.lineWidth || 3;
+        fxCtx.stroke();
+      }
+
+      for (let i = fxBolts.length - 1; i >= 0; i--) {
+        const bolt = fxBolts[i];
+        bolt.alpha -= 0.07;
+        if (bolt.alpha <= 0) {
+          fxBolts.splice(i, 1);
+          continue;
+        }
+        fxCtx.beginPath();
+        bolt.points.forEach((pt, idx) => {
+          if (idx === 0) fxCtx.moveTo(pt.x, pt.y);
+          else fxCtx.lineTo(pt.x, pt.y);
+        });
+        fxCtx.strokeStyle = "#e0f2fe";
+        fxCtx.globalAlpha = bolt.alpha;
+        fxCtx.lineWidth = bolt.width;
+        fxCtx.stroke();
+      }
+
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const pt = fxParticles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += pt.gravity;
+        pt.vx *= 0.96;
+        pt.alpha -= pt.decay;
+        if (pt.alpha <= 0.02) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+        fxCtx.beginPath();
+        fxCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        fxCtx.fillStyle = pt.color;
+        fxCtx.globalAlpha = pt.alpha;
+        fxCtx.fill();
+      }
+
+      fxCtx.restore();
+
+      if (fxFlashAlpha > 0.005 || fxRings.length > 0 || fxBolts.length > 0 || fxParticles.length > 0) {
+        requestAnimationFrame(animateFxOverlay);
+      } else {
+        fxLoopRunning = false;
+      }
+    }
+
+    (function initDragonHitDetection() {
+      const leftBox = document.getElementById("left-dragon-box");
+      const rightBox = document.getElementById("right-dragon-box");
+      let lastTrigger = 0;
+
+      function hitTestDragon(x, y) {
+        if (leftBox) {
+          const r = leftBox.getBoundingClientRect();
+          if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) {
+            return { el: leftBox, kind: "electric" };
+          }
+        }
+        if (rightBox) {
+          const r = rightBox.getBoundingClientRect();
+          if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) {
+            return { el: rightBox, kind: "fire" };
+          }
+        }
+        return null;
+      }
+
+      function onPress(ev) {
+        const now = Date.now();
+        if (now - lastTrigger < 220) return;
+        const x = ev.clientX;
+        const y = ev.clientY;
+        if (typeof x !== "number" || typeof y !== "number") return;
+
+        const match = hitTestDragon(x, y);
+        if (!match) return;
+
+        lastTrigger = now;
+        match.el.classList.add("touched");
+        if (match.kind === "electric") {
+          spawnElectricFx(x, y);
+        } else {
+          spawnFireFx(x, y);
+        }
+
+        clearTimeout(match.el._touchTimer);
+        match.el._touchTimer = setTimeout(() => match.el.classList.remove("touched"), 450);
+      }
+
+      document.addEventListener("pointerdown", onPress, { passive: true });
+    })();
+
     function handleLogoFallback(img) {
       if (!img.dataset.triedAlt) {
         img.dataset.triedAlt = "1";
@@ -529,48 +1636,96 @@
       if (fallback) fallback.style.display = "block";
     }
 
-    // [3D-PARALLAX] Tilt both logo and title stack smoothly with pointer
-    const logoCard = document.getElementById("logo-3d-card");
-    const titleGroup = document.getElementById("title-3d-group");
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
-        const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
-
-        if (logoCard) {
-          logoCard.style.transform = `rotateX(${(-ny * 15).toFixed(2)}deg) rotateY(${(nx * 19).toFixed(2)}deg)`;
-        }
-        if (titleGroup) {
-          titleGroup.style.transform = `rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
-        }
-      },
-      { passive: true }
-    );
-
-    // [COUNTDOWN-TIMER] Update days, hours, minutes, and seconds every second
+    const cdEls = {
+      d: document.getElementById("cd-days"),
+      h: document.getElementById("cd-hours"),
+      m: document.getElementById("cd-mins"),
+      s: document.getElementById("cd-secs"),
+    };
     function updateCountdown() {
       const diff = Math.max(0, targetTime - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
+      const mins = Math.floor((diff / 60000) % 60);
       const secs = Math.floor((diff / 1000) % 60);
 
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      cdEls.d.textContent = String(days).padStart(2, "0");
+      cdEls.h.textContent = String(hours).padStart(2, "0");
+      cdEls.m.textContent = String(mins).padStart(2, "0");
+      cdEls.s.textContent = String(secs).padStart(2, "0");
     }
 
+    function renderSeasonWinnerOnHome() {
+      let data = { title: "Season Champion", name: "", photo: "" };
+      try {
+        const raw = localStorage.getItem(HOME_WINNER_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch (_e) {}
+
+      const box = document.getElementById("home-winner-showcase");
+      const imgEl = document.getElementById("home-winner-photo");
+      const labelEl = document.getElementById("home-winner-label");
+      const nameEl = document.getElementById("home-winner-name");
+
+      if (!data.name && !data.photo) {
+        box.classList.remove("visible");
+        return;
+      }
+
+      box.classList.add("visible");
+      labelEl.textContent = data.title || "Season Champion";
+      nameEl.textContent = data.name || (data.title || "Season Winner");
+      if (data.photo) {
+        imgEl.src = data.photo;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+      }
+    }
+
+    async function syncLiveConfig() {
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "GET" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.players)) {
+          document.getElementById("home-player-count").textContent = String(data.players.length);
+        }
+
+        const cfg = data.config || {};
+        if (cfg.format) {
+          document.getElementById("home-format-label").textContent = cfg.format;
+        }
+        if (cfg.streamTime || cfg.matchTime) {
+          document.getElementById("home-time-label").textContent =
+            `${cfg.streamTime || "7:30 PM IST"} / ${cfg.matchTime || "8:00 PM IST"}`;
+        }
+        if (cfg.format || cfg.thRange || cfg.hashtag) {
+          document.getElementById("powered-by").textContent =
+            `${cfg.format || "1v1 Knockout"} • ${cfg.thRange || "TH19 - TH15"} • #${cfg.hashtag || "GROWWITHMLYS"}`;
+        }
+        if (cfg.liveLink) {
+          const liveBtn = document.getElementById("watch-live-btn");
+          if (liveBtn) liveBtn.href = cfg.liveLink;
+        }
+        if (cfg.youtube) {
+          const ytBtn = document.getElementById("social-yt");
+          if (ytBtn) ytBtn.href = cfg.youtube;
+        }
+        if (cfg.instagram) {
+          const igBtn = document.getElementById("social-ig");
+          if (igBtn) igBtn.href = cfg.instagram;
+        }
+      } catch (_err) {}
+    }
+
+    window.addEventListener("storage", renderSeasonWinnerOnHome);
     updateCountdown();
     setInterval(updateCountdown, 1000);
-  </script>
-
-  <script type="module">
-    // [ARENA-3D-INIT] Mount 3D arena background scene
-    import { ArenaScene } from "./arena3d.js";
-    new ArenaScene("arena-3d-canvas").mount();
+    renderSeasonWinnerOnHome();
+    syncLiveConfig();
   </script>
 </body>
 </html>

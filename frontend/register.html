@@ -5,36 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Player Registration — MLYS Elite Series</title>
   <style>
-    /* [RESET] Normalize box model across all elements */
+    /* Normalize box model across all elements */
     * {
       box-sizing: border-box;
     }
 
-    /* [ANIM-PAGE] Flicker-free fade-in on arrival */
+    /* Flicker-free fade-in on arrival */
     @keyframes pageFade {
       from { opacity: 0.25; }
       to { opacity: 1; }
     }
 
-    /* [ANIM-TITLE] Subtle golden glow pulse on main title */
+    /* Subtle golden glow pulse on main title */
     @keyframes titleGlow {
       0%, 100% { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96), 0 0 18px rgba(255, 140, 20, 0.45); }
       50% { text-shadow: 0 4px 24px rgba(0, 0, 0, 1), 0 0 34px rgba(255, 210, 55, 0.72); }
     }
 
-    /* [ANIM-SHIMMER] Periodic golden light sweep across card */
+    /* Periodic golden light sweep across card */
     @keyframes cardShimmer {
       0%, 68% { left: -120%; }
       100% { left: 160%; }
     }
 
-    /* [ANIM-POP] Pop-in effect when confirmation appears */
+    /* Pop-in effect when confirmation appears */
     @keyframes boxPop {
       from { opacity: 0; transform: translateY(8px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* [ANIM-CLICK-RIPPLE] Expanding golden ring when clicking anywhere */
+    /* Expanding golden ring when clicking anywhere */
     @keyframes clickRippleAnim {
       0% {
         width: 10px;
@@ -50,7 +50,7 @@
       }
     }
 
-    /* [BODY-BASE] Full-viewport dark base with flicker-free fade */
+    /* Full-viewport dark base with flicker-free fade */
     body {
       margin: 0;
       min-height: 100dvh;
@@ -64,7 +64,7 @@
       animation: pageFade 0.35s ease-out forwards;
     }
 
-    /* [BG-VIDEO-WRAP] Full-screen looping video background layer */
+    /* Full-screen looping video background layer */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -75,7 +75,7 @@
       pointer-events: none;
     }
 
-    /* [BG-VIDEO-MEDIA] Cover screen cleanly so wizard & fire effects shine through */
+    /* Cover screen cleanly so wizard and fire effects shine through */
     .bg-video-wrap video {
       width: 100%;
       height: 100%;
@@ -84,7 +84,7 @@
       filter: brightness(0.76) contrast(1.08);
     }
 
-    /* [BG-VIDEO-OVERLAY] Light gradient veil with extra dark corner near bottom-right badge */
+    /* Light gradient veil with extra dark corner near bottom-right badge */
     .bg-video-overlay {
       position: fixed;
       inset: 0;
@@ -99,7 +99,7 @@
         );
     }
 
-    /* [BOTTOM-RIGHT-DARK-ACCENT] Clean dark corner plate around bottom-right area */
+    /* Clean dark corner plate around bottom-right area */
     .corner-dark-plate {
       position: fixed;
       right: 12px;
@@ -115,7 +115,7 @@
       pointer-events: none;
     }
 
-    /* [FX-CANVAS] Floating golden dust particles above video */
+    /* Floating golden dust particles above video */
     #reg-dust-canvas {
       position: fixed;
       inset: 0;
@@ -125,7 +125,7 @@
       z-index: 2;
     }
 
-    /* [CLICK-RIPPLE-RING] Visual ring spawned at pointer click coordinates */
+    /* Visual ring spawned at pointer click coordinates */
     .click-ripple-ring {
       position: fixed;
       border-radius: 50%;
@@ -137,7 +137,7 @@
       animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* [MODERN-NAVBAR] Translucent glass navigation header */
+    /* Translucent glass navigation header */
     .top-navbar {
       position: sticky;
       top: 12px;
@@ -159,7 +159,7 @@
       flex-wrap: wrap;
     }
 
-    /* [NAV-BRAND] Left side tournament brand badge */
+    /* Left side tournament brand badge */
     .nav-brand {
       display: inline-flex;
       align-items: center;
@@ -179,7 +179,7 @@
       flex-shrink: 0;
     }
 
-    /* [NAV-LINKS] Right side modern button group */
+    /* Right side modern button group */
     .nav-links {
       display: flex;
       align-items: center;
@@ -187,7 +187,7 @@
       flex-wrap: wrap;
     }
 
-    /* [MODERN-NAV-BTN] Glass pill button with icon and hover glow */
+    /* Glass pill button with icon and hover glow */
     .nav-btn {
       display: inline-flex;
       align-items: center;
@@ -226,7 +226,7 @@
       color: #ffe47a;
     }
 
-    /* [MAIN-WRAP] Centered container above background video and particles */
+    /* Centered container above background video and particles */
     .wrap {
       position: relative;
       z-index: 3;
@@ -235,7 +235,7 @@
       margin: auto;
     }
 
-    /* [HERO-HEAD] Tournament title and subtitle */
+    /* Tournament title and subtitle */
     .arena-head {
       text-align: center;
       margin-bottom: 24px;
@@ -276,7 +276,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
     }
 
-    /* [ENTRY-CARD] Glass-type card letting background video shine through */
+    /* Glass-type card letting background video shine through */
     .glass-card {
       position: relative;
       overflow: hidden;
@@ -336,7 +336,7 @@
       font-weight: 700;
     }
 
-    /* [FORM-GRID] Responsive 3-column input grid */
+    /* Responsive input grid */
     .reg-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
@@ -354,7 +354,7 @@
       margin-bottom: 8px;
     }
 
-    /* [GLASS-INPUTS] Semi-transparent frosted glass columns */
+    /* Semi-transparent frosted glass inputs */
     input, select {
       width: 100%;
       min-height: 48px;
@@ -385,7 +385,7 @@
       color: #ffffff;
     }
 
-    /* [SUBMIT-ROW] Action button and feedback row */
+    /* Action button and feedback row */
     .submit-row {
       display: flex;
       align-items: center;
@@ -393,7 +393,7 @@
       flex-wrap: wrap;
     }
 
-    /* [MODERN-CTA-BTN] Glossy gold submit button with icon */
+    /* Glossy gold submit button with icon */
     .cta-gold-btn {
       position: relative;
       overflow: hidden;
@@ -417,19 +417,24 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
+    .cta-gold-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .cta-gold-btn svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
     }
 
-    .cta-gold-btn:hover {
+    .cta-gold-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       filter: brightness(1.05);
       box-shadow: 0 12px 30px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
-    .cta-gold-btn:active {
+    .cta-gold-btn:active:not(:disabled) {
       transform: translateY(0);
     }
 
@@ -438,7 +443,7 @@
       font-weight: 800;
     }
 
-    /* [WA-BOX] Glass confirmation panel shown immediately after submission */
+    /* Glass confirmation panel shown immediately after submission */
     .wa-invite-box {
       display: none;
       margin-top: 22px;
@@ -470,7 +475,7 @@
       line-height: 1.5;
     }
 
-    /* [WA-BUTTON] Modern WhatsApp button with SVG icon */
+    /* WhatsApp button with SVG icon */
     .wa-join-btn {
       display: inline-flex;
       align-items: center;
@@ -500,7 +505,7 @@
       box-shadow: 0 8px 26px rgba(34, 197, 94, 0.58);
     }
 
-    /* [INFO-STRIP] Glass tournament feature cards */
+    /* Glass tournament feature cards */
     .entry-perks {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
@@ -529,7 +534,7 @@
       font-size: 13.5px;
     }
 
-    /* [MOBILE-RESPONSIVE] Full-width touch buttons on phone screens */
+    /* Full-width touch buttons on phone screens */
     @media (max-width: 640px) {
       .top-navbar {
         padding: 10px 12px;
@@ -553,26 +558,26 @@
   </style>
 </head>
 <body>
-  <!-- [REG-BG-VIDEO] Background video using exact filename video_1.mp4 -->
+  <!-- Background video using video_1.mp4 -->
   <div class="bg-video-wrap" aria-hidden="true">
     <video id="bg-hero-video" autoplay loop muted playsinline preload="metadata">
       <source src="./video_1.mp4" type="video/mp4" />
     </video>
   </div>
 
-  <!-- [BG-VIDEO-OVERLAY] Darkened bottom-right corner so badge/mark reads cleanly -->
+  <!-- Darkened bottom-right corner overlay -->
   <div class="bg-video-overlay" aria-hidden="true"></div>
 
-  <!-- [CORNER-DARK-PLATE] Subtle dark frame near bottom-right corner -->
+  <!-- Subtle dark frame near bottom-right corner -->
   <div class="corner-dark-plate" aria-hidden="true">
     <span style="width:7px;height:7px;border-radius:50%;background:#ffd43b;"></span>
     <span style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#ffd84d;text-transform:uppercase;">MLYS Arena</span>
   </div>
 
-  <!-- [DUST-OVERLAY] Canvas for floating golden dust -->
+  <!-- Canvas for floating golden dust -->
   <canvas id="reg-dust-canvas"></canvas>
 
-  <!-- [MODERN-NAVBAR] Glass top bar with brand and icon buttons -->
+  <!-- Glass top bar with brand and icon buttons -->
   <nav class="top-navbar" aria-label="Main Navigation">
     <a href="./index.html" class="nav-brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -604,25 +609,25 @@
   </nav>
 
   <div class="wrap">
-    <!-- [ARENA-HEAD] Tournament title and subtitle -->
+    <!-- Tournament title and subtitle -->
     <header class="arena-head">
-      <div class="war-badge">Malayalees Presents &bull; Season 1</div>
+      <div class="war-badge">Malayalees Esports &bull; GROWWITHMLYS</div>
       <h1>MLYS Elite Series Entry</h1>
-      <p>Register your Clash of Clans profile to join the 1v1 Knockout Tournament</p>
+      <p>1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH15 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
     </header>
 
-    <!-- [ENTRY-PANEL] Translucent glass registration card -->
+    <!-- Translucent glass registration card -->
     <div class="glass-card">
       <div class="card-top-row">
         <h2>Tournament Player Entry</h2>
-        <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span></span>
+        <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span> / 16</span>
       </div>
 
-      <!-- [REG-FORM] Player entry form with IGN, Tag, and TH 1-19 -->
+      <!-- Player entry form with Name, Tag, and TH 19 - TH 15 -->
       <form id="reg-form">
         <div class="reg-grid">
           <div>
-            <label for="reg-ign">In-Game Name (IGN) *</label>
+            <label for="reg-ign">Player Name *</label>
             <input id="reg-ign" type="text" required placeholder="e.g. Yodha" />
           </div>
           <div>
@@ -630,14 +635,13 @@
             <input id="reg-tag" type="text" required placeholder="e.g. #2P9Q8L" />
           </div>
           <div>
-            <label for="reg-th">Town Hall Level (TH 1 – TH 19) *</label>
-            <!-- [TH-SELECT] Dynamically filled with TH 1 to TH 19 options -->
+            <label for="reg-th">Town Hall Level (TH 19 - TH 15) *</label>
             <select id="reg-th" required></select>
           </div>
         </div>
 
         <div class="submit-row">
-          <button type="submit" class="cta-gold-btn">
+          <button type="submit" class="cta-gold-btn" id="reg-submit-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
             </svg>
@@ -647,13 +651,13 @@
         </div>
       </form>
 
-      <!-- [WA-CONFIRMATION] Appears right after submit with status and WhatsApp join button -->
+      <!-- Appears right after submit with status and WhatsApp join button -->
       <div id="wa-invite-box" class="wa-invite-box" aria-live="polite">
         <h3 class="wa-title" id="wa-title">Registration Submitted</h3>
         <p class="wa-text">
-          Your registration is complete. Tap the button below to join the WhatsApp group for match updates:
+          Your registration is saved to the live tournament sheet. Tap the button below to join the WhatsApp group for match updates:
         </p>
-        <a id="wa-join-btn" href="#" target="_blank" rel="noopener noreferrer" class="wa-join-btn">
+        <a id="wa-join-btn" href="https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq" target="_blank" rel="noopener noreferrer" class="wa-join-btn">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
           </svg>
@@ -661,30 +665,39 @@
         </a>
       </div>
 
-      <!-- [PERKS] Quick tournament entry highlights -->
+      <!-- Quick tournament entry highlights -->
       <div class="entry-perks">
         <div class="perk-box">
-          <strong>Instant Bracket Slot</strong>
-          Your tag appears live in the knockout bracket immediately after entry.
+          <strong>16-Player Knockout</strong>
+          Limited to 16 players across 4 knockout stages (TH19 - TH15).
         </div>
         <div class="perk-box">
-          <strong>Fair 1v1 Tie-Breaker</strong>
-          Decided by Total Stars, Destruction %, and faster Attack Timing.
+          <strong>Schedule &amp; Tie-Breaker</strong>
+          7:30 PM stream, 8:00 PM kickoff, 5-min attendance; higher destruction % or faster time / rematch.
         </div>
         <div class="perk-box">
-          <strong>Live Status Tracking</strong>
-          Track Qualified (Green) &amp; Eliminated (Red) progress on the Live Bracket page.
+          <strong>Rewards &amp; Fair Play</strong>
+          Gold Pass &amp; Official Certificate; no modding or account sharing, eSports mode required.
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // [CONFIG] Shared storage key and WhatsApp group invite link
-    const STATE_KEY = "mlys_unlimited_dynamic_bracket_v2";
-    const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE";
+    // Deployed Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
+    const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
 
-    // [CLICK-FX] Spawn a golden ripple animation where the user clicks
+    // Extract clean https://chat.whatsapp.com/... URL even if surrounding text is present
+    function getValidWhatsAppUrl() {
+      const raw = String(WHATSAPP_GROUP_LINK || "").trim();
+      const matched = raw.match(/https?:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/i);
+      if (matched && matched[0]) return matched[0];
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
+    }
+
+    // Spawn a golden ripple animation where the user clicks
     document.addEventListener("pointerdown", (e) => {
       const ring = document.createElement("span");
       ring.className = "click-ripple-ring";
@@ -694,104 +707,114 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
-    // [LOAD-STATE] Load saved players and optional admin Town Hall range
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const thCfg = parsed.thConfig && typeof parsed.thConfig === "object"
-            ? { minTh: Number(parsed.thConfig.minTh) || 1, maxTh: Number(parsed.thConfig.maxTh) || 19 }
-            : { minTh: 1, maxTh: 19 };
-          return {
-            players: Array.isArray(parsed.players) ? parsed.players : [],
-            winners: parsed.winners && typeof parsed.winners === "object" ? parsed.winners : {},
-            matchStars: parsed.matchStars && typeof parsed.matchStars === "object" ? parsed.matchStars : {},
-            thConfig: thCfg
-          };
-        }
-      } catch (_e) {}
-      return { players: [], winners: {}, matchStars: {}, thConfig: { minTh: 1, maxTh: 19 } };
-    }
-
-    // [POPULATE-TH] Add Town Hall 1 through 19 options to dropdown
+    // Populate Town Hall options (TH 19 down to TH 15)
     function populateTownHallLevels() {
-      const state = loadState();
-      const { minTh, maxTh } = state.thConfig;
       const selectEl = document.getElementById("reg-th");
       if (!selectEl) return;
 
+      const levels = [19, 18, 17, 16, 15];
       selectEl.innerHTML = "";
-      for (let lvl = 1; lvl <= 19; lvl++) {
-        if (lvl >= minTh && lvl <= maxTh) {
-          const opt = document.createElement("option");
-          opt.value = `TH ${lvl}`;
-          opt.textContent = `Town Hall ${lvl}`;
-          selectEl.appendChild(opt);
+      levels.forEach((lvl) => {
+        const opt = document.createElement("option");
+        opt.value = `TH${lvl}`;
+        opt.textContent = `Town Hall ${lvl}`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    // Refresh total registered player counter from Google Apps Script
+    async function syncPlayerCountFromScript() {
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "GET" });
+        const data = await res.json();
+        const badge = document.getElementById("reg-total-badge");
+        if (data && data.ok && Array.isArray(data.players) && badge) {
+          badge.textContent = String(data.players.length);
         }
-      }
+      } catch (_err) {}
     }
 
-    // [UPDATE-BADGE] Refresh total registered player counter
-    function updatePlayerBadge() {
-      const state = loadState();
-      const badge = document.getElementById("reg-total-badge");
-      if (badge) badge.textContent = String(state.players.length);
-    }
-
-    // [SHOW-WHATSAPP] Show "Registration Submitted" message and WhatsApp button
-    function showSubmittedAndWhatsApp(ign, tag) {
+    // Show confirmation message and bind WhatsApp link reliably
+    function showSubmittedAndWhatsApp(playerName, playerTag) {
       const box = document.getElementById("wa-invite-box");
       const titleEl = document.getElementById("wa-title");
       const btnEl = document.getElementById("wa-join-btn");
+      const validUrl = getValidWhatsAppUrl();
 
-      titleEl.textContent = `Registration Submitted — ${ign} (${tag})`;
-      btnEl.href = WHATSAPP_GROUP_LINK;
+      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag})`;
+      btnEl.href = validUrl;
+      btnEl.onclick = (ev) => {
+        ev.preventDefault();
+        const win = window.open(validUrl, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = validUrl;
+        }
+      };
+
       box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // [REGISTER-SUBMIT] Save player entry and trigger confirmation + WhatsApp button
-    document.getElementById("reg-form").addEventListener("submit", (e) => {
+    // Submit player registration to Google Apps Script
+    document.getElementById("reg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const state = loadState();
-      const ign = document.getElementById("reg-ign").value.trim();
-      let tag = document.getElementById("reg-tag").value.trim().toUpperCase();
-      if (!tag.startsWith("#")) tag = "#" + tag;
-      const th = document.getElementById("reg-th").value;
-      const msg = document.getElementById("reg-msg");
+      const playerName = document.getElementById("reg-ign").value.trim();
+      let playerTag = document.getElementById("reg-tag").value.trim().toUpperCase();
+      if (playerTag && !playerTag.startsWith("#")) playerTag = "#" + playerTag;
 
-      if (state.players.some((p) => (p.tag || "").toUpperCase() === tag)) {
+      const msg = document.getElementById("reg-msg");
+      const submitBtn = document.getElementById("reg-submit-btn");
+
+      if (!playerName || !playerTag) {
         msg.style.color = "#fca5a5";
-        msg.textContent = `${tag} is already registered!`;
+        msg.textContent = "Please enter both Player Name and Player Tag.";
         return;
       }
 
-      state.players.push({
-        id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        ign,
-        tag,
-        th,
-        slot: state.players.length + 1,
-        qualified: true
-      });
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      updatePlayerBadge();
+      submitBtn.disabled = true;
+      msg.style.color = "#ffd84d";
+      msg.textContent = "Submitting registration...";
 
-      e.target.reset();
-      populateTownHallLevels();
-      msg.style.color = "#86efac";
-      msg.textContent = "Registration Submitted";
-      showSubmittedAndWhatsApp(ign, tag);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "register",
+            playerName,
+            playerTag
+          })
+        });
+        const data = await res.json();
+
+        if (!data || !data.ok) {
+          msg.style.color = "#fca5a5";
+          msg.textContent = (data && data.error) || "Registration failed.";
+          submitBtn.disabled = false;
+          return;
+        }
+
+        e.target.reset();
+        populateTownHallLevels();
+        await syncPlayerCountFromScript();
+        msg.style.color = "#86efac";
+        msg.textContent = "Registration Submitted";
+        showSubmittedAndWhatsApp(playerName, playerTag);
+      } catch (err) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = `Network error: ${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
-    // [FORCE-VIDEO-PLAY] Ensure background video starts playing smoothly
+    // Ensure background video starts playing smoothly
     const bgVid = document.getElementById("bg-hero-video");
     if (bgVid) {
       bgVid.muted = true;
       bgVid.play().catch(() => {});
     }
 
-    // [GOLDEN-DUST] Floating golden dust motes animation
+    // Floating golden dust motes animation
     (() => {
       const canvas = document.getElementById("reg-dust-canvas");
       if (!canvas) return;
@@ -843,7 +866,7 @@
     })();
 
     populateTownHallLevels();
-    updatePlayerBadge();
+    syncPlayerCountFromScript();
   </script>
 </body>
 </html>
