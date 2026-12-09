@@ -1,6 +1,0 @@
-# requirements.txt - Python packages for MLYS Dragon Arena backend
-fastapi==0.115.6
-uvicorn==0.32.1
-psycopg2-binary==2.9.10
-PyJWT==2.10.1
-pydantic==2.10.3
