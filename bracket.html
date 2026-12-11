@@ -1019,12 +1019,15 @@
       };
     }
 
+    // Automatically scales round names up to 64+ players (Round of 64, Round of 32, Round of 16, QF, SF, Grand Final)
     function getRoundLabel(roundIndex, totalRounds) {
       const fromEnd = totalRounds - 1 - roundIndex;
       if (fromEnd === 0) return "Grand Final";
       if (fromEnd === 1) return "Semi-Finals";
       if (fromEnd === 2) return "Quarter-Finals";
       if (fromEnd === 3) return "Round of 16";
+      if (fromEnd === 4) return "Round of 32";
+      if (fromEnd === 5) return "Round of 64";
       return `Round ${roundIndex + 1}`;
     }
 
@@ -1063,7 +1066,7 @@
       }));
 
       let r = 0;
-      while (currentSlots.length > 1 && r < 8) {
+      while (currentSlots.length > 1 && r < 10) {
         const matches = [];
         const nextSlots = [];
 
