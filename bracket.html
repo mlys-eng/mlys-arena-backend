@@ -277,8 +277,8 @@
 
     .round-col {
       position: relative;
-      min-width: 274px;
-      flex: 1 0 274px;
+      min-width: 288px;
+      flex: 1 0 288px;
       display: flex;
       flex-direction: column;
       padding: 0 22px;
@@ -403,6 +403,16 @@
       gap: 6px;
     }
 
+    .slot-sub-info {
+      font-size: 10px;
+      color: #e2d6c0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .slot-stats-row {
       display: flex;
       align-items: center;
@@ -448,6 +458,26 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    .th-pill {
+      font-size: 9.5px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .clan-pill {
+      font-size: 9.5px;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-weight: 700;
     }
 
     .star-pill {
@@ -510,6 +540,39 @@
       font-weight: 800;
       text-transform: uppercase;
     }
+
+    /* Group color-coding for 1v1 matchup pairs */
+    .group-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .grp-0 td:first-child { border-left: 4px solid #38bdf8; }
+    .grp-0 .group-badge { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid #38bdf8; }
+
+    .grp-1 td:first-child { border-left: 4px solid #4ade80; }
+    .grp-1 .group-badge { background: rgba(74, 222, 128, 0.22); color: #86efac; border: 1px solid #4ade80; }
+
+    .grp-2 td:first-child { border-left: 4px solid #fbbf24; }
+    .grp-2 .group-badge { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid #fbbf24; }
+
+    .grp-3 td:first-child { border-left: 4px solid #c084fc; }
+    .grp-3 .group-badge { background: rgba(192, 132, 252, 0.22); color: #e9d5ff; border: 1px solid #c084fc; }
+
+    .grp-4 td:first-child { border-left: 4px solid #fb7185; }
+    .grp-4 .group-badge { background: rgba(251, 113, 133, 0.22); color: #fecdd3; border: 1px solid #fb7185; }
+
+    .grp-5 td:first-child { border-left: 4px solid #2dd4bf; }
+    .grp-5 .group-badge { background: rgba(45, 212, 191, 0.22); color: #99f6e4; border: 1px solid #2dd4bf; }
+
+    .grp-6 td:first-child { border-left: 4px solid #a3e635; }
+    .grp-6 .group-badge { background: rgba(163, 230, 53, 0.22); color: #d9f99d; border: 1px solid #a3e635; }
+
+    .grp-7 td:first-child { border-left: 4px solid #818cf8; }
+    .grp-7 .group-badge { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; border: 1px solid #818cf8; }
 
     input {
       padding: 9px 12px;
@@ -657,7 +720,7 @@
       <div class="glass-card">
         <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">How a Match Is Decided</h3>
         <ol class="decide-list" id="dynamic-rules-list">
-          <li><strong>Format &amp; TH:</strong> 1v1 Knockout, Town Hall TH19 - TH15.</li>
+          <li><strong>Format &amp; TH:</strong> 1v1 Knockout, Town Hall TH19 - TH1.</li>
           <li><strong>Schedule &amp; Attendance:</strong> Live stream at 7:30 PM IST, kickoff at 8:00 PM IST with 5-minute attendance rule.</li>
           <li><strong>Tie-Breaker &amp; Fair Play:</strong> Higher destruction % or faster time / friendly rematch; eSports mode required.</li>
         </ol>
@@ -676,8 +739,10 @@
           <thead>
             <tr>
               <th>#</th>
+              <th>Group</th>
               <th>Player Name</th>
               <th>Player Tag</th>
+              <th>Clan Name</th>
               <th>Town Hall</th>
               <th>Stars</th>
               <th>Damage (%)</th>
@@ -692,7 +757,8 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
+    // Updated Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOJZ2h3VfZyMuIAxecOWCRGJbShozFZbiazaSX7mdBm8PpJ9OH5hCwRzJXroq-5QNPHw/exec";
     const LOCAL_STATS_KEY = "mlys_players_stats_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
     const LOCAL_BRACKET_HISTORY_KEY = "mlys_bracket_history_v1";
@@ -769,6 +835,13 @@
       const minOnly = s.match(/(\d+)\s*m/);
       if (minOnly) return Number(minOnly[1]) * 60;
       return Infinity;
+    }
+
+    function formatTownHallLabel(rawTh) {
+      const clean = String(rawTh || "").trim();
+      if (!clean) return "Th19";
+      if (/^\d+$/.test(clean)) return "Th" + clean;
+      return clean;
     }
 
     function loadLocalStatsMap() {
@@ -874,6 +947,7 @@
         const ign = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
         let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
         if (tag && !tag.startsWith("#")) tag = "#" + tag;
+        const clan = String(row["Clan Name"] || row.clanName || row.clan || "-").trim();
         const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
         const rawStatus = String(row.Status || row.status || "Registered").trim();
         const statusLower = rawStatus.toLowerCase();
@@ -899,11 +973,18 @@
         const sheetTime = String(row["Finish Time"] || row.finishTime || parseTimeFromStatus(rawStatus) || "").trim();
         const finishTime = sheetTime || String(localEntry.finishTime || "").trim();
 
+        const sheetTh = String(row["Town Hall"] || row.townHall || row.TH || row.th || "").trim();
+        const groupNum = Math.floor(idx / 2) + 1;
+        const groupLabel = String(row["Group"] || row.group || `Group ${groupNum}`).trim();
+
         return {
           id,
           ign,
           tag: tag || "#TAG",
-          th: String(row.TH || row.th || cfg.thRange || "TH19 - TH15").trim(),
+          clan: clan || "-",
+          group: groupLabel,
+          groupIdx: (groupNum - 1) % 8,
+          th: formatTownHallLabel(sheetTh),
           stars: Number.isFinite(stars) ? stars : 0,
           damage: Number.isFinite(damage) ? damage : 0,
           finishTime,
@@ -947,7 +1028,6 @@
       return `Round ${roundIndex + 1}`;
     }
 
-    // Dynamic multi-round bracket tree with round-wise winner preservation
     function computeBracket() {
       const allRegistered = [...appState.players].sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
       const activePlayers = allRegistered.filter((p) => !p.isEliminated);
@@ -1042,7 +1122,6 @@
               slot2Outcome = "QUALIFIED";
               if (p1Player) slot1Outcome = "ELIMINATED";
             } else if (p1Elim && p2Elim) {
-              // Both players are now eliminated: preserve the Round 1 winner so they stay in Round 2 as ELIMINATED
               const preservedWinner =
                 getSavedWinner(bracketHistory, matchKey, p1, p2) ||
                 comparePlayersByStats(p1, p2);
@@ -1073,7 +1152,6 @@
               }
             }
           } else {
-            // Later rounds (Quarter-Finals, Semi-Finals, Grand Final)
             if (p1Elim && p2Player && !p2Elim) {
               winner = p2;
               slot1Outcome = "ELIMINATED";
@@ -1130,7 +1208,6 @@
             winner
           });
 
-          // Keep the round winner in the next round even if they are later marked ELIMINATED
           if (winner && winner.playerObj) {
             nextSlots.push({
               id: winner.id,
@@ -1196,6 +1273,10 @@
 
         box.className = cls;
 
+        const pl = slot ? slot.playerObj : null;
+        const thHtml = isRealPlayer && pl.th ? `<span class="th-pill">${pl.th}</span>` : "";
+        const clanHtml = isRealPlayer && pl.clan && pl.clan !== "-" ? `<span class="clan-pill">${pl.clan}</span>` : "";
+
         const starHtml = isRealPlayer ? `<span class="star-pill">&#9733; ${Number(stars || 0)}</span>` : "";
         const dmgHtml = isRealPlayer ? `<span class="dmg-pill">${Number(dmg || 0)}%</span>` : "";
         const timeHtml = isRealPlayer ? `<span class="time-pill">&#9201; ${timeStr || "—"}</span>` : "";
@@ -1211,6 +1292,7 @@
             <span>${slot ? slot.label : "TBD"}</span>
             <span class="slot-meta">${badgeHtml}</span>
           </div>
+          ${isRealPlayer ? `<div class="slot-sub-info">${thHtml}${clanHtml}</div>` : ""}
           ${isRealPlayer ? `<div class="slot-stats-row">${starHtml}${dmgHtml}${timeHtml}</div>` : ""}
         `;
         return box;
@@ -1307,7 +1389,7 @@
       if (appState.players.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" style="text-align:center;color:#cfc5b4;padding:16px;">
+            <td colspan="10" style="text-align:center;color:#cfc5b4;padding:16px;">
               No players registered yet. Click "Register Player" above to join.
             </td>
           </tr>
@@ -1323,23 +1405,27 @@
           status: p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")
         };
         const tr = document.createElement("tr");
+        let rowClasses = [`grp-${p.groupIdx}`];
 
         let badgeHtml = `<span class="badge-active">In Bracket</span>`;
         if (info.status === "QUALIFIED") {
-          tr.className = "row-qualified";
+          rowClasses.push("row-qualified");
           badgeHtml = `<span class="badge-qualified">Qualified</span>`;
         } else if (info.status === "ELIMINATED") {
-          tr.className = "row-eliminated";
+          rowClasses.push("row-eliminated");
           badgeHtml = `<span class="badge-eliminated">Eliminated</span>`;
         }
+        tr.className = rowClasses.join(" ");
 
         const timeDisplay = info.finishTime ? `<span class="time-pill">&#9201; ${info.finishTime}</span>` : `<span style="color:#a89f91;">—</span>`;
 
         tr.innerHTML = `
           <td>${idx + 1}</td>
+          <td><span class="group-badge">${p.group}</span></td>
           <td><strong>${p.ign}</strong></td>
           <td>${p.tag}</td>
-          <td>${p.th}</td>
+          <td>${p.clan}</td>
+          <td><span class="th-pill">${p.th}</span></td>
           <td><span class="star-pill">&#9733; ${Number(info.stars || 0)}</span></td>
           <td><span class="dmg-pill">${Number(info.damage || 0)}%</span></td>
           <td>${timeDisplay}</td>
@@ -1379,7 +1465,9 @@
 
       box.innerHTML = `
         <span>
-          <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull; ${found.th} &bull;
+          <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull;
+          <span class="clan-pill">${found.clan}</span>
+          <span class="th-pill">${found.th}</span>
           <span class="star-pill">&#9733; ${info.stars}</span>
           <span class="dmg-pill">${info.damage}%</span>
           ${info.finishTime ? `<span class="time-pill">&#9201; ${info.finishTime}</span>` : ""}

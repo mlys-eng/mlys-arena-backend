@@ -336,10 +336,10 @@
       font-weight: 700;
     }
 
-    /* Responsive input grid */
+    /* Responsive 2x2 input grid for Name, Tag, Clan Name, and TH */
     .reg-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 18px;
       margin-bottom: 26px;
     }
@@ -623,7 +623,7 @@
         <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span> / 16</span>
       </div>
 
-      <!-- Player entry form with Name, Tag, and TH 19 - TH 1 -->
+      <!-- Player entry form with Name, Tag, Clan Name, and TH 19 - TH 1 -->
       <form id="reg-form">
         <div class="reg-grid">
           <div>
@@ -633,6 +633,10 @@
           <div>
             <label for="reg-tag">Player Tag *</label>
             <input id="reg-tag" type="text" required placeholder="e.g. #2P9Q8L" />
+          </div>
+          <div>
+            <label for="reg-clan">Clan Name *</label>
+            <input id="reg-clan" type="text" required placeholder="e.g. Malayalees" />
           </div>
           <div>
             <label for="reg-th">Town Hall Level (TH 19 - TH 1) *</label>
@@ -685,7 +689,7 @@
 
   <script>
     // Updated Deployed Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRu-C0CrGZnLNT28Z782HxWm-H3WWlmNVik26G33QTfmq4h180j_N2C-aH6J6eolYxbg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOJZ2h3VfZyMuIAxecOWCRGJbShozFZbiazaSX7mdBm8PpJ9OH5hCwRzJXroq-5QNPHw/exec";
     const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
 
     // Cache of currently registered players to block duplicate IDs immediately
@@ -754,13 +758,13 @@
     }
 
     // Show confirmation message and bind WhatsApp link reliably
-    function showSubmittedAndWhatsApp(playerName, playerTag, townHall) {
+    function showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall) {
       const box = document.getElementById("wa-invite-box");
       const titleEl = document.getElementById("wa-title");
       const btnEl = document.getElementById("wa-join-btn");
       const validUrl = getValidWhatsAppUrl();
 
-      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag} • ${townHall})`;
+      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag} • ${clanName} • ${townHall})`;
       btnEl.href = validUrl;
       btnEl.onclick = (ev) => {
         ev.preventDefault();
@@ -774,11 +778,12 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // Submit player registration to Google Apps Script
+    // Submit player registration including Clan Name & Town Hall to Google Apps Script
     document.getElementById("reg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const playerName = document.getElementById("reg-ign").value.trim();
       const playerTag = normalizeTag(document.getElementById("reg-tag").value);
+      const clanName = document.getElementById("reg-clan").value.trim();
       const townHall = document.getElementById("reg-th").value.trim();
 
       const msg = document.getElementById("reg-msg");
@@ -787,6 +792,12 @@
       if (!playerName || !playerTag) {
         msg.style.color = "#fca5a5";
         msg.textContent = "Please enter both Player Name and Player Tag.";
+        return;
+      }
+
+      if (!clanName) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Please enter your Clan Name.";
         return;
       }
 
@@ -826,6 +837,7 @@
             action: "register",
             playerName,
             playerTag,
+            clanName,
             townHall
           })
         });
@@ -843,7 +855,7 @@
         await syncPlayerCountFromScript();
         msg.style.color = "#86efac";
         msg.textContent = "Registration Submitted";
-        showSubmittedAndWhatsApp(playerName, playerTag, townHall);
+        showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall);
       } catch (err) {
         msg.style.color = "#fca5a5";
         msg.textContent = `Network error: ${err.message}`;
