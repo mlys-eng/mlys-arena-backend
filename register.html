@@ -613,7 +613,7 @@
     <header class="arena-head">
       <div class="war-badge">Malayalees Esports &bull; GROWWITHMLYS</div>
       <h1>MLYS Elite Series Entry</h1>
-      <p>1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH15 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
+      <p>1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH1 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
     </header>
 
     <!-- Translucent glass registration card -->
@@ -623,7 +623,7 @@
         <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span> / 16</span>
       </div>
 
-      <!-- Player entry form with Name, Tag, and TH 19 - TH 15 -->
+      <!-- Player entry form with Name, Tag, and TH 19 - TH 1 -->
       <form id="reg-form">
         <div class="reg-grid">
           <div>
@@ -635,7 +635,7 @@
             <input id="reg-tag" type="text" required placeholder="e.g. #2P9Q8L" />
           </div>
           <div>
-            <label for="reg-th">Town Hall Level (TH 19 - TH 15) *</label>
+            <label for="reg-th">Town Hall Level (TH 19 - TH 1) *</label>
             <select id="reg-th" required></select>
           </div>
         </div>
@@ -669,7 +669,7 @@
       <div class="entry-perks">
         <div class="perk-box">
           <strong>16-Player Knockout</strong>
-          Limited to 16 players across 4 knockout stages (TH19 - TH15).
+          Limited to 16 players across 4 knockout stages (TH19 - TH1).
         </div>
         <div class="perk-box">
           <strong>Schedule &amp; Tie-Breaker</strong>
@@ -688,6 +688,9 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxieZoM5rJDki5yCt7ZHzbPZ9RSlc9loAIrOWqigQKzfk2jbE8ssMg-oQgcChsBP797Hw/exec";
     const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
 
+    // Cache of currently registered players to block duplicate IDs immediately
+    let cachedPlayers = [];
+
     // Extract clean https://chat.whatsapp.com/... URL even if surrounding text is present
     function getValidWhatsAppUrl() {
       const raw = String(WHATSAPP_GROUP_LINK || "").trim();
@@ -695,6 +698,13 @@
       if (matched && matched[0]) return matched[0];
       if (/^https?:\/\//i.test(raw)) return raw;
       return "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
+    }
+
+    // Normalize Player Tag consistently (#ABC123)
+    function normalizeTag(tag) {
+      const clean = String(tag || "").replace(/\s+/g, "").trim().toUpperCase();
+      if (!clean) return "";
+      return clean.startsWith("#") ? clean : "#" + clean;
     }
 
     // Spawn a golden ripple animation where the user clicks
@@ -707,41 +717,50 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
-    // Populate Town Hall options (TH 19 down to TH 15)
+    // Populate Town Hall options (TH 19 down to TH 1)
     function populateTownHallLevels() {
       const selectEl = document.getElementById("reg-th");
       if (!selectEl) return;
 
-      const levels = [19, 18, 17, 16, 15];
       selectEl.innerHTML = "";
-      levels.forEach((lvl) => {
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Select Town Hall (TH 19 - TH 1)";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      selectEl.appendChild(placeholder);
+
+      for (let lvl = 19; lvl >= 1; lvl--) {
         const opt = document.createElement("option");
-        opt.value = `TH${lvl}`;
-        opt.textContent = `Town Hall ${lvl}`;
+        opt.value = `Th${lvl}`;
+        opt.textContent = `Town Hall ${lvl} (TH${lvl})`;
         selectEl.appendChild(opt);
-      });
+      }
     }
 
-    // Refresh total registered player counter from Google Apps Script
+    // Refresh total registered player counter and cache list from Google Apps Script
     async function syncPlayerCountFromScript() {
       try {
         const res = await fetch(SCRIPT_URL, { method: "GET" });
         const data = await res.json();
         const badge = document.getElementById("reg-total-badge");
-        if (data && data.ok && Array.isArray(data.players) && badge) {
-          badge.textContent = String(data.players.length);
+        if (data && data.ok && Array.isArray(data.players)) {
+          cachedPlayers = data.players;
+          if (badge) {
+            badge.textContent = String(data.players.length);
+          }
         }
       } catch (_err) {}
     }
 
     // Show confirmation message and bind WhatsApp link reliably
-    function showSubmittedAndWhatsApp(playerName, playerTag) {
+    function showSubmittedAndWhatsApp(playerName, playerTag, townHall) {
       const box = document.getElementById("wa-invite-box");
       const titleEl = document.getElementById("wa-title");
       const btnEl = document.getElementById("wa-join-btn");
       const validUrl = getValidWhatsAppUrl();
 
-      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag})`;
+      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag} • ${townHall})`;
       btnEl.href = validUrl;
       btnEl.onclick = (ev) => {
         ev.preventDefault();
@@ -759,8 +778,8 @@
     document.getElementById("reg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const playerName = document.getElementById("reg-ign").value.trim();
-      let playerTag = document.getElementById("reg-tag").value.trim().toUpperCase();
-      if (playerTag && !playerTag.startsWith("#")) playerTag = "#" + playerTag;
+      const playerTag = normalizeTag(document.getElementById("reg-tag").value);
+      const townHall = document.getElementById("reg-th").value.trim();
 
       const msg = document.getElementById("reg-msg");
       const submitBtn = document.getElementById("reg-submit-btn");
@@ -768,6 +787,31 @@
       if (!playerName || !playerTag) {
         msg.style.color = "#fca5a5";
         msg.textContent = "Please enter both Player Name and Player Tag.";
+        return;
+      }
+
+      if (!townHall) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Please select your Town Hall level (TH 1 - TH 19).";
+        return;
+      }
+
+      // Frontend duplicate check (1 player per ID/Tag)
+      const isDuplicateTag = cachedPlayers.some(
+        (p) => normalizeTag(p["Player Tag"]) === playerTag
+      );
+      if (isDuplicateTag) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = `This Player ID/Tag (${playerTag}) is already registered. Only one player is allowed per ID.`;
+        return;
+      }
+
+      const isDuplicateName = cachedPlayers.some(
+        (p) => String(p["Player Name"] || "").trim().toLowerCase() === playerName.toLowerCase()
+      );
+      if (isDuplicateName) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = `Player Name "${playerName}" is already registered. Duplication is not allowed.`;
         return;
       }
 
@@ -781,7 +825,8 @@
           body: JSON.stringify({
             action: "register",
             playerName,
-            playerTag
+            playerTag,
+            townHall
           })
         });
         const data = await res.json();
@@ -798,7 +843,7 @@
         await syncPlayerCountFromScript();
         msg.style.color = "#86efac";
         msg.textContent = "Registration Submitted";
-        showSubmittedAndWhatsApp(playerName, playerTag);
+        showSubmittedAndWhatsApp(playerName, playerTag, townHall);
       } catch (err) {
         msg.style.color = "#fca5a5";
         msg.textContent = `Network error: ${err.message}`;
