@@ -968,7 +968,8 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
+    // Updated Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRu-C0CrGZnLNT28Z782HxWm-H3WWlmNVik26G33QTfmq4h180j_N2C-aH6J6eolYxbg/exec";
     const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
     const LOCAL_STATS_KEY = "mlys_players_stats_v1";
@@ -1187,6 +1188,7 @@
       };
     }
 
+    // Read "Town Hall" column from Google Sheet properly instead of defaulting to Th19
     function normalizePlayers(rawPlayers, activeTh) {
       if (!Array.isArray(rawPlayers)) return [];
       const cachedStats = loadLocalStatsMap();
@@ -1220,11 +1222,13 @@
         const sheetTime = String(row["Finish Time"] || row.finishTime || parseTimeFromStatus(rawStatus) || "").trim();
         const finishTime = sheetTime || String(localEntry.finishTime || "").trim();
 
+        const sheetTh = String(row["Town Hall"] || row.townHall || row.TH || row.th || "").trim();
+
         return {
           id,
           ign: name,
           tag: tag || "#TAG",
-          th: String(row.TH || row.th || activeTh || "TH19 - TH15").trim(),
+          th: sheetTh || "Th19",
           stars: Number.isFinite(stars) ? stars : 0,
           damage: Number.isFinite(damage) ? damage : 0,
           finishTime,
@@ -1299,7 +1303,6 @@
       const tieBreakerText = pickCfg("tieBreakerText", "tieBreakerText", arenaState.tieBreakerText).trim();
       const rulesText = pickCfg("rulesText", "rulesText", arenaState.rulesText || DEFAULT_RULES);
 
-      // Sync champion showcase from Sheet if Sheet has newer winner info
       const localWin = loadHomeWinner();
       const localWinUpdated = Number(localWin._updatedAt || 0);
       if (
@@ -1793,7 +1796,6 @@
       }
     });
 
-    // Compress uploaded image so it fits cleanly in both localStorage and Google Sheets
     function compressImageFile(file, maxSize = 360, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
