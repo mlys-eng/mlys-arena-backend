@@ -529,7 +529,6 @@
       text-align: center;
     }
 
-    /* Normal photo + gold pill title + glowing green winner name */
     .home-winner-showcase {
       display: none;
       margin: 0 auto 24px;
@@ -1199,7 +1198,8 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
     const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
-    const targetTime = new Date("2026-12-15T20:00:00+05:30").getTime();
+    const FALLBACK_TARGET_TIME = new Date("2026-12-15T20:00:00+05:30").getTime();
+    let activeTargetTime = FALLBACK_TARGET_TIME;
 
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 700;
@@ -1690,14 +1690,41 @@
       if (fallback) fallback.style.display = "block";
     }
 
+    function readLocalConfigSafe() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    // Resolve countdown target from Admin config / Google Sheet first, then fallback
+    function getActiveCountdownTargetMs(cfg = null) {
+      const localCfg = readLocalConfigSafe() || {};
+      const candidate =
+        (cfg && (cfg.countdownIso || cfg.countdownTarget)) ||
+        localCfg.countdownIso ||
+        localCfg.countdownTarget ||
+        "";
+
+      if (String(candidate).trim() !== "") {
+        const parsed = new Date(candidate).getTime();
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+
+      return FALLBACK_TARGET_TIME;
+    }
+
     const cdEls = {
       d: document.getElementById("cd-days"),
       h: document.getElementById("cd-hours"),
       m: document.getElementById("cd-mins"),
       s: document.getElementById("cd-secs"),
     };
+
     function updateCountdown() {
-      const diff = Math.max(0, targetTime - Date.now());
+      const diff = Math.max(0, activeTargetTime - Date.now());
       const days = Math.floor(diff / 86400000);
       const hours = Math.floor((diff / 3600000) % 24);
       const mins = Math.floor((diff / 60000) % 60);
@@ -1709,16 +1736,11 @@
       cdEls.s.textContent = String(secs).padStart(2, "0");
     }
 
-    function readLocalConfigSafe() {
-      try {
-        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_e) {
-        return null;
-      }
+    function refreshCountdownTarget(cfg = null) {
+      activeTargetTime = getActiveCountdownTargetMs(cfg);
+      updateCountdown();
     }
 
-    // Render normal image without background cutout or blend distortion
     function renderSeasonWinnerOnHome(overrideData = null) {
       let data = { title: "SEASON CHAMPION 1", name: "", photo: "" };
       try {
@@ -1769,6 +1791,8 @@
 
     function applyAdminConfigToHome(cfg) {
       if (!cfg) return;
+
+      refreshCountdownTarget(cfg);
 
       const setOrHide = (el, val) => {
         if (!el) return;
@@ -1872,6 +1896,7 @@
     function loadCachedHomeConfig() {
       const localCfg = readLocalConfigSafe();
       if (localCfg) applyAdminConfigToHome(localCfg);
+      else refreshCountdownTarget(null);
     }
 
     async function syncLiveConfig() {
@@ -1896,6 +1921,10 @@
             applyAdminConfigToHome(localCfg);
           } else {
             const merged = Object.assign({}, data.config);
+            if ((localCfg.countdownIso || localCfg.countdownTarget) && !data.config.countdownIso && !data.config.countdownTarget) {
+              merged.countdownTarget = localCfg.countdownTarget;
+              merged.countdownIso = localCfg.countdownIso;
+            }
             if (localCfg.sublineText !== undefined && data.config.sublineText === undefined) {
               merged.sublineText = localCfg.sublineText;
             }
@@ -1930,7 +1959,7 @@
       loadCachedHomeConfig();
     });
 
-    updateCountdown();
+    refreshCountdownTarget(null);
     setInterval(updateCountdown, 1000);
     renderSeasonWinnerOnHome();
     syncLiveConfig();

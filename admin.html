@@ -402,6 +402,10 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
+    input[type="datetime-local"] {
+      color-scheme: dark;
+    }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #ffd43b;
@@ -436,6 +440,33 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       margin-bottom: 6px;
+    }
+
+    .countdown-admin-box {
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: rgba(255, 195, 50, 0.08);
+      border: 1px solid rgba(255, 195, 50, 0.42);
+    }
+
+    .countdown-admin-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .countdown-admin-row input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .countdown-preview-pill {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd84d;
     }
 
     .match-box {
@@ -614,7 +645,6 @@
       background: rgba(127, 29, 29, 0.12);
     }
 
-    /* Group color-coding for 1v1 matchup pairs */
     .group-badge {
       display: inline-block;
       padding: 3px 8px;
@@ -835,6 +865,16 @@
             </div>
 
             <div class="sub-tab-panel is-active" id="tab-home">
+              <!-- NEW: Tournament Countdown Target Date & Time Control -->
+              <div class="countdown-admin-box">
+                <label for="cfg-countdown-target">Tournament Countdown Target Date &amp; Time (Home Timer)</label>
+                <div class="countdown-admin-row">
+                  <input id="cfg-countdown-target" type="datetime-local" />
+                  <button type="button" class="red-btn" id="clear-countdown-btn">Clear Timer</button>
+                </div>
+                <div class="countdown-preview-pill" id="countdown-admin-preview">Timer not set (using default or hidden)</div>
+              </div>
+
               <div class="edit-grid">
                 <div>
                   <label for="cfg-home-badge">Home Top Badge / Tagline</label>
@@ -967,7 +1007,6 @@
           </div>
         </div>
         <div class="collapsible-body">
-          <!-- Round & Status Filter Bar (keeps all sheet rows safe without deleting) -->
           <div class="round-control-bar">
             <div class="round-filter-group">
               <span style="font-size:11.5px;font-weight:800;color:#ffd84d;text-transform:uppercase;">View Filter:</span>
@@ -1060,7 +1099,6 @@
   </div>
 
   <script>
-    // Updated Deployed Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOJZ2h3VfZyMuIAxecOWCRGJbShozFZbiazaSX7mdBm8PpJ9OH5hCwRzJXroq-5QNPHw/exec";
     const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
@@ -1091,6 +1129,57 @@
     const DEFAULT_FOOTER_ORG = "Organized by Malayalees Clash of Clans Team · Powered by Aanapara Brothers Gaming Community";
     const DEFAULT_FOOTER_DISC = "Not affiliated with, endorsed, sponsored or approved by Supercell.";
 
+    function toDatetimeLocalValue(rawVal) {
+      const str = String(rawVal || "").trim();
+      if (!str) return "";
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str) && !str.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(str)) {
+        return str.slice(0, 16);
+      }
+      const dt = new Date(str);
+      if (Number.isNaN(dt.getTime())) return "";
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    }
+
+    function toIsoTimestamp(localVal) {
+      const str = String(localVal || "").trim();
+      if (!str) return "";
+      const dt = new Date(str);
+      return Number.isNaN(dt.getTime()) ? str : dt.toISOString();
+    }
+
+    function updateCountdownAdminPreview(localVal) {
+      const el = document.getElementById("countdown-admin-preview");
+      if (!el) return;
+      const clean = String(localVal || "").trim();
+      if (!clean) {
+        el.style.color = "#cfc5b4";
+        el.textContent = "Timer not set — set a date & time and click 'Save & Sync All'.";
+        return;
+      }
+      const targetMs = new Date(clean).getTime();
+      if (Number.isNaN(targetMs)) {
+        el.style.color = "#fca5a5";
+        el.textContent = "Invalid date/time selected.";
+        return;
+      }
+      const diff = targetMs - Date.now();
+      const formatted = new Date(targetMs).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+      if (diff <= 0) {
+        el.style.color = "#fbbf24";
+        el.textContent = `Target: ${formatted} (Time reached — timer shows 00:00:00:00)`;
+      } else {
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        el.style.color = "#86efac";
+        el.textContent = `Target: ${formatted} (${d}d ${h}h ${m}m remaining)`;
+      }
+    }
+
     function saveLocalTournamentConfig(cfgObj) {
       try {
         localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(cfgObj));
@@ -1113,6 +1202,7 @@
       matches: [],
       winners: {},
       matchStats: {},
+      countdownTarget: INITIAL_LOCAL_CFG.countdownTarget || INITIAL_LOCAL_CFG.countdownIso || "",
       tournamentTitle: INITIAL_LOCAL_CFG.homeTitleText || INITIAL_LOCAL_CFG.series || "MLYS Elite Series - Season 1",
       tournamentFormat: INITIAL_LOCAL_CFG.format || "1v1 Knockout",
       activeTh: INITIAL_LOCAL_CFG.thRange || "TH19 - TH15",
@@ -1393,6 +1483,7 @@
         return fallback;
       };
 
+      const countdownTarget = pickCfg("countdownTarget", "countdownTarget", arenaState.countdownTarget || "", true);
       const activeTh = pickCfg("thRange", "thRange", arenaState.activeTh || "TH19 - TH15").trim();
       const formatVal = pickCfg("format", "format", arenaState.tournamentFormat || "1v1 Knockout").trim();
       const streamTime = pickCfg("streamTime", "streamTime", arenaState.streamTime || "7:30 PM IST").trim();
@@ -1448,6 +1539,7 @@
         matches,
         winners: arenaState.winners || {},
         matchStats: hydratedMatchStats,
+        countdownTarget,
         tournamentTitle: homeTitleText || arenaState.tournamentTitle,
         tournamentFormat: formatVal,
         activeTh,
@@ -1474,6 +1566,8 @@
       const curWin = loadHomeWinner();
       saveLocalTournamentConfig({
         series: arenaState.tournamentTitle,
+        countdownTarget: arenaState.countdownTarget,
+        countdownIso: toIsoTimestamp(arenaState.countdownTarget),
         format: arenaState.tournamentFormat,
         thRange: arenaState.activeTh,
         streamTime: arenaState.streamTime,
@@ -1530,6 +1624,7 @@
     }
 
     [
+      "cfg-countdown-target",
       "cfg-home-badge",
       "cfg-home-title",
       "cfg-home-btn-primary",
@@ -1553,6 +1648,9 @@
       if (!el) return;
       el.addEventListener("input", () => {
         hasDirtyRulesEdit = true;
+        if (id === "cfg-countdown-target") {
+          updateCountdownAdminPreview(el.value);
+        }
         if (id === "cfg-footer-org" || id === "cfg-footer-disc") {
           renderFooterDisplay(
             document.getElementById("cfg-footer-org").value,
@@ -1560,6 +1658,15 @@
           );
         }
       });
+    });
+
+    document.getElementById("clear-countdown-btn")?.addEventListener("click", () => {
+      const inp = document.getElementById("cfg-countdown-target");
+      if (inp) {
+        inp.value = "";
+        hasDirtyRulesEdit = true;
+        updateCountdownAdminPreview("");
+      }
     });
 
     function startAutoSheetSync() {
@@ -1629,8 +1736,10 @@
       const note = document.getElementById("settings-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
-      setStatusNote(note, "Saving Home & Rules...", false, 0);
+      setStatusNote(note, "Saving Home, Timer & Rules...", false, 0);
 
+      const countdownRaw = document.getElementById("cfg-countdown-target").value.trim();
+      const countdownIso = toIsoTimestamp(countdownRaw);
       const homeBadgeText = document.getElementById("cfg-home-badge").value;
       const homeTitleText = document.getElementById("cfg-home-title").value.trim() || DEFAULT_HOME_TITLE;
       const homePrimaryBtnText = document.getElementById("cfg-home-btn-primary").value.trim() || DEFAULT_HOME_BTN_PRIMARY;
@@ -1653,6 +1762,8 @@
 
       const updatedPayload = {
         series: homeTitleText,
+        countdownTarget: countdownRaw,
+        countdownIso,
         homeBadgeText,
         homeTitleText,
         homePrimaryBtnText,
@@ -1678,6 +1789,7 @@
       };
 
       arenaState = Object.assign({}, arenaState, {
+        countdownTarget: countdownRaw,
         tournamentTitle: homeTitleText,
         homeBadgeText,
         homeTitleText,
@@ -1700,6 +1812,7 @@
       });
 
       saveLocalTournamentConfig(updatedPayload);
+      updateCountdownAdminPreview(countdownRaw);
       renderFooterDisplay(footerOrgText, footerDiscText);
       updateKpis(arenaState);
       hasDirtyRulesEdit = false;
@@ -2154,6 +2267,10 @@
       renderFooterDisplay(arenaState.footerOrgText, arenaState.footerDiscText);
 
       if (!isBackgroundSync && !hasDirtyRulesEdit) {
+        const localDtVal = toDatetimeLocalValue(arenaState.countdownTarget);
+        document.getElementById("cfg-countdown-target").value = localDtVal;
+        updateCountdownAdminPreview(localDtVal);
+
         document.getElementById("cfg-home-badge").value = arenaState.homeBadgeText ?? "";
         document.getElementById("cfg-home-title").value = arenaState.homeTitleText || DEFAULT_HOME_TITLE;
         document.getElementById("cfg-home-btn-primary").value = arenaState.homePrimaryBtnText || DEFAULT_HOME_BTN_PRIMARY;
