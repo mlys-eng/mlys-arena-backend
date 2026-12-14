@@ -336,6 +336,12 @@
       font-weight: 700;
     }
 
+    .live-count-pill.is-waiting-mode {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.68);
+      color: #bfdbfe;
+    }
+
     /* Responsive 2x2 input grid for Name, Tag, Clan Name, and TH */
     .reg-grid {
       display: grid;
@@ -415,6 +421,13 @@
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .cta-gold-btn.waiting-btn {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 60%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: #bfdbfe;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
     }
 
     .cta-gold-btn:disabled {
@@ -613,14 +626,14 @@
     <header class="arena-head">
       <div class="war-badge">Malayalees Esports &bull; GROWWITHMLYS</div>
       <h1>MLYS Elite Series Entry</h1>
-      <p>1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH1 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
+      <p id="reg-sub-line">1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH1 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
     </header>
 
     <!-- Translucent glass registration card -->
     <div class="glass-card">
       <div class="card-top-row">
-        <h2>Tournament Player Entry</h2>
-        <span class="live-count-pill">Registered Players: <span id="reg-total-badge">0</span> / 16</span>
+        <h2 id="form-card-heading">Tournament Player Entry</h2>
+        <span class="live-count-pill" id="reg-status-pill">Registered Players: <span id="reg-total-badge">0</span> / <span id="reg-slot-limit">16</span></span>
       </div>
 
       <!-- Player entry form with Name, Tag, Clan Name, and TH 19 - TH 1 -->
@@ -649,7 +662,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
             </svg>
-            <span>Submit Registration</span>
+            <span id="reg-submit-label">Submit Registration</span>
           </button>
           <span id="reg-msg" class="reg-msg"></span>
         </div>
@@ -658,7 +671,7 @@
       <!-- Appears right after submit with status and WhatsApp join button -->
       <div id="wa-invite-box" class="wa-invite-box" aria-live="polite">
         <h3 class="wa-title" id="wa-title">Registration Submitted</h3>
-        <p class="wa-text">
+        <p class="wa-text" id="wa-text">
           Your registration is saved to the live tournament sheet. Tap the button below to join the WhatsApp group for match updates:
         </p>
         <a id="wa-join-btn" href="https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq" target="_blank" rel="noopener noreferrer" class="wa-join-btn">
@@ -672,8 +685,8 @@
       <!-- Quick tournament entry highlights -->
       <div class="entry-perks">
         <div class="perk-box">
-          <strong>16-Player Knockout</strong>
-          Limited to 16 players across 4 knockout stages (TH19 - TH1).
+          <strong>Knockout + Waiting List</strong>
+          Main bracket slots are filled first; additional entries join the Waiting List automatically.
         </div>
         <div class="perk-box">
           <strong>Schedule &amp; Tie-Breaker</strong>
@@ -689,13 +702,13 @@
 
   <script>
     // Updated Deployed Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOJZ2h3VfZyMuIAxecOWCRGJbShozFZbiazaSX7mdBm8PpJ9OH5hCwRzJXroq-5QNPHw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjE2R43m7OzmsJoYaNTKP7HaHd0q-1LO8k8FA6m7JutEyViSfnVHvBKXrUkTiADa48PQ/exec";
     const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
+    const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
 
-    // Cache of currently registered players to block duplicate IDs immediately
     let cachedPlayers = [];
+    let currentSlotLimit = 16;
 
-    // Extract clean https://chat.whatsapp.com/... URL even if surrounding text is present
     function getValidWhatsAppUrl() {
       const raw = String(WHATSAPP_GROUP_LINK || "").trim();
       const matched = raw.match(/https?:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/i);
@@ -704,14 +717,20 @@
       return "https://chat.whatsapp.com/Lu3Y0mf62G09u4uvzFOdDq";
     }
 
-    // Normalize Player Tag consistently (#ABC123)
     function normalizeTag(tag) {
       const clean = String(tag || "").replace(/\s+/g, "").trim().toUpperCase();
       if (!clean) return "";
       return clean.startsWith("#") ? clean : "#" + clean;
     }
 
-    // Spawn a golden ripple animation where the user clicks
+    function loadLocalConfig() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return null;
+    }
+
     document.addEventListener("pointerdown", (e) => {
       const ring = document.createElement("span");
       ring.className = "click-ripple-ring";
@@ -721,7 +740,6 @@
       setTimeout(() => ring.remove(), 550);
     }, { passive: true });
 
-    // Populate Town Hall options (TH 19 down to TH 1)
     function populateTownHallLevels() {
       const selectEl = document.getElementById("reg-th");
       if (!selectEl) return;
@@ -742,29 +760,92 @@
       }
     }
 
-    // Refresh total registered player counter and cache list from Google Apps Script
-    async function syncPlayerCountFromScript() {
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "GET" });
-        const data = await res.json();
-        const badge = document.getElementById("reg-total-badge");
-        if (data && data.ok && Array.isArray(data.players)) {
-          cachedPlayers = data.players;
-          if (badge) {
-            badge.textContent = String(data.players.length);
-          }
+    // Update UI badges & submit button text dynamically for Main Bracket vs Waiting List
+    function updateSlotStatusUI(totalCount, slotLimit) {
+      const pill = document.getElementById("reg-status-pill");
+      const heading = document.getElementById("form-card-heading");
+      const submitBtn = document.getElementById("reg-submit-btn");
+      const submitLabel = document.getElementById("reg-submit-label");
+
+      const activeCount = Math.min(totalCount, slotLimit);
+      const waitingCount = Math.max(0, totalCount - slotLimit);
+      const isFull = totalCount >= slotLimit;
+
+      if (pill) {
+        if (isFull) {
+          pill.classList.add("is-waiting-mode");
+          pill.innerHTML = `Main Slots Full (${activeCount}/${slotLimit}) &bull; Waiting List: <strong>${waitingCount}</strong>`;
+        } else {
+          pill.classList.remove("is-waiting-mode");
+          pill.innerHTML = `Registered Players: <span id="reg-total-badge">${activeCount}</span> / <span id="reg-slot-limit">${slotLimit}</span>`;
         }
-      } catch (_err) {}
+      }
+
+      if (heading) {
+        heading.textContent = isFull ? "Join Tournament Waiting List" : "Tournament Player Entry";
+      }
+
+      if (submitBtn && submitLabel) {
+        if (isFull) {
+          submitBtn.classList.add("waiting-btn");
+          submitLabel.textContent = "Join Waiting List";
+        } else {
+          submitBtn.classList.remove("waiting-btn");
+          submitLabel.textContent = "Submit Registration";
+        }
+      }
     }
 
-    // Show confirmation message and bind WhatsApp link reliably
-    function showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall) {
+    // Refresh total registered player counter and slot limit from Google Apps Script
+    async function syncPlayerCountFromScript() {
+      const localCfg = loadLocalConfig() || {};
+      if (localCfg.bracketSlots) {
+        currentSlotLimit = Math.max(2, Number(localCfg.bracketSlots) || 16);
+      }
+
+      try {
+        const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+        const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const cfg = Object.assign({}, localCfg, data.config || {});
+          const rawSlots = Number(cfg.bracketSlots || localCfg.bracketSlots || 16);
+          currentSlotLimit = Number.isFinite(rawSlots) && rawSlots >= 2 ? rawSlots : 16;
+
+          const subLineEl = document.getElementById("reg-sub-line");
+          if (subLineEl) {
+            subLineEl.textContent = `1v1 Knockout (${currentSlotLimit} Players) • Town Hall ${cfg.thRange || "TH19 - TH1"} • Stream ${cfg.streamTime || "7:30 PM IST"} / Match ${cfg.matchTime || "8:00 PM IST"}`;
+          }
+
+          if (Array.isArray(data.players)) {
+            cachedPlayers = data.players;
+            updateSlotStatusUI(data.players.length, currentSlotLimit);
+          }
+        }
+      } catch (_err) {
+        updateSlotStatusUI(cachedPlayers.length, currentSlotLimit);
+      }
+    }
+
+    function showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall, isWaiting, customMsg) {
       const box = document.getElementById("wa-invite-box");
       const titleEl = document.getElementById("wa-title");
+      const textEl = document.getElementById("wa-text");
       const btnEl = document.getElementById("wa-join-btn");
       const validUrl = getValidWhatsAppUrl();
 
-      titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag} • ${clanName} • ${townHall})`;
+      if (isWaiting) {
+        titleEl.textContent = `Added to Waiting List — ${playerName} (${playerTag} • ${clanName} • ${townHall})`;
+        if (textEl) {
+          textEl.textContent = customMsg || "Main bracket slots are currently full. You have been added to the Waiting List and will be promoted if a slot opens. Join the WhatsApp group for live updates:";
+        }
+      } else {
+        titleEl.textContent = `Registration Submitted — ${playerName} (${playerTag} • ${clanName} • ${townHall})`;
+        if (textEl) {
+          textEl.textContent = "Your registration is saved to the live tournament sheet. Tap the button below to join the WhatsApp group for match updates:";
+        }
+      }
+
       btnEl.href = validUrl;
       btnEl.onclick = (ev) => {
         ev.preventDefault();
@@ -778,7 +859,6 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // Submit player registration including Clan Name & Town Hall to Google Apps Script
     document.getElementById("reg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const playerName = document.getElementById("reg-ign").value.trim();
@@ -807,7 +887,6 @@
         return;
       }
 
-      // Frontend duplicate check (1 player per ID/Tag)
       const isDuplicateTag = cachedPlayers.some(
         (p) => normalizeTag(p["Player Tag"]) === playerTag
       );
@@ -850,12 +929,14 @@
           return;
         }
 
+        const wasWaiting = Boolean(data.isWaitingList || cachedPlayers.length >= currentSlotLimit);
+
         e.target.reset();
         populateTownHallLevels();
         await syncPlayerCountFromScript();
         msg.style.color = "#86efac";
-        msg.textContent = "Registration Submitted";
-        showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall);
+        msg.textContent = data.message || (wasWaiting ? "Added to Waiting List!" : "Registration Submitted!");
+        showSubmittedAndWhatsApp(playerName, playerTag, clanName, townHall, wasWaiting, data.message);
       } catch (err) {
         msg.style.color = "#fca5a5";
         msg.textContent = `Network error: ${err.message}`;
@@ -864,14 +945,12 @@
       }
     });
 
-    // Ensure background video starts playing smoothly
     const bgVid = document.getElementById("bg-hero-video");
     if (bgVid) {
       bgVid.muted = true;
       bgVid.play().catch(() => {});
     }
 
-    // Floating golden dust motes animation
     (() => {
       const canvas = document.getElementById("reg-dust-canvas");
       if (!canvas) return;
@@ -905,8 +984,8 @@
           m.x += m.vx + Math.sin(t * 0.0008 + m.phase) * 0.14;
           m.y += m.vy;
           if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
-          if (m.x < -10) m.x = w + 10;
-          if (m.x > w + 10) m.x = -10;
+          if (m.x < -10) { m.x = w + 10; m.x = Math.random() * w; }
+          if (m.x > w + 10) { m.x = -10; }
           const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + m.phase));
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);

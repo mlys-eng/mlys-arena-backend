@@ -114,10 +114,11 @@
     .glass-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       padding: 8px 14px;
       border-radius: 8px;
-      background: rgba(18, 13, 9, 0.38);
+      background: rgba(18, 13, 9, 0.45);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.65);
@@ -192,7 +193,7 @@
     .head h1 {
       margin: 0;
       font-family: 'Impact', 'Arial Black', sans-serif;
-      font-size: clamp(28px, 4.4vw, 48px);
+      font-size: clamp(26px, 4.4vw, 48px);
       color: #ffe23a;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -210,7 +211,7 @@
     .stat-pill {
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(18, 13, 9, 0.42);
+      background: rgba(18, 13, 9, 0.46);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.58);
@@ -228,7 +229,7 @@
       margin: 0 auto 18px;
       padding: 12px 18px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(38, 24, 11, 0.45) 0%, rgba(12, 9, 7, 0.55) 100%);
+      background: linear-gradient(180deg, rgba(38, 24, 11, 0.5) 0%, rgba(12, 9, 7, 0.6) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1.5px solid rgba(255, 205, 55, 0.74);
@@ -244,7 +245,7 @@
     }
 
     .champ-line {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 900;
       color: #86efac;
       letter-spacing: 0.5px;
@@ -252,7 +253,7 @@
     }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 14, 9, 0.38) 0%, rgba(10, 8, 7, 0.48) 100%);
+      background: linear-gradient(180deg, rgba(22, 14, 9, 0.44) 0%, rgba(10, 8, 7, 0.54) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.58);
@@ -261,14 +262,21 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
     }
 
+    .waiting-card {
+      border: 1.5px solid rgba(148, 163, 184, 0.68);
+      background: linear-gradient(180deg, rgba(28, 34, 42, 0.58) 0%, rgba(14, 17, 22, 0.72) 100%);
+    }
+
     .bracket-board {
       display: flex;
       align-items: stretch;
       gap: 0;
       overflow-x: auto;
-      padding: 16px 12px 20px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      padding: 16px 10px 20px;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(16, 11, 7, 0.34) 0%, rgba(9, 7, 6, 0.44) 100%);
+      background: linear-gradient(180deg, rgba(16, 11, 7, 0.38) 0%, rgba(9, 7, 6, 0.48) 100%);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       border: 1.5px solid rgba(255, 195, 50, 0.65);
@@ -282,6 +290,7 @@
       display: flex;
       flex-direction: column;
       padding: 0 22px;
+      scroll-snap-align: start;
     }
 
     .round-header-pill {
@@ -354,7 +363,7 @@
 
     .match-pair-box {
       position: relative;
-      background: rgba(15, 11, 8, 0.48);
+      background: rgba(15, 11, 8, 0.54);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       border: 1px solid rgba(255, 195, 50, 0.58);
@@ -388,7 +397,7 @@
       gap: 4px;
       padding: 7px 8px;
       border-radius: 6px;
-      background: rgba(24, 17, 12, 0.54);
+      background: rgba(24, 17, 12, 0.58);
       border: 1px solid rgba(255, 190, 50, 0.36);
       color: #f7f2e8;
       font-size: 11.5px;
@@ -433,7 +442,7 @@
     }
 
     .slot-box.in-match {
-      background: linear-gradient(90deg, rgba(255, 195, 50, 0.16) 0%, rgba(36, 25, 12, 0.52) 100%);
+      background: linear-gradient(90deg, rgba(255, 195, 50, 0.16) 0%, rgba(36, 25, 12, 0.54) 100%);
       border-color: rgba(255, 212, 75, 0.65);
     }
 
@@ -541,6 +550,17 @@
       text-transform: uppercase;
     }
 
+    .badge-waiting {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid #94a3b8;
+      color: #f1f5f9;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
     /* Group color-coding for 1v1 matchup pairs */
     .group-badge {
       display: inline-block;
@@ -574,10 +594,13 @@
     .grp-7 td:first-child { border-left: 4px solid #818cf8; }
     .grp-7 .group-badge { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; border: 1px solid #818cf8; }
 
+    .grp-wait td:first-child { border-left: 4px solid #94a3b8; }
+    .grp-wait .group-badge { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; border: 1px solid #94a3b8; }
+
     input {
       padding: 9px 12px;
       border-radius: 8px;
-      background: rgba(14, 11, 8, 0.38);
+      background: rgba(14, 11, 8, 0.42);
       border: 1px solid rgba(255, 190, 50, 0.52);
       color: #f4f4f6;
       font-size: 13px;
@@ -585,7 +608,7 @@
 
     input:focus {
       outline: none;
-      background: rgba(20, 15, 11, 0.58);
+      background: rgba(20, 15, 11, 0.62);
       border-color: #ffd43b;
     }
 
@@ -600,7 +623,7 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(14, 11, 8, 0.34);
+      background: rgba(14, 11, 8, 0.38);
       border: 1px solid rgba(255, 190, 50, 0.42);
       font-size: 12.5px;
       color: #f0e9dc;
@@ -630,6 +653,7 @@
     .table-scroll {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin-top: 10px;
     }
 
@@ -651,9 +675,15 @@
       white-space: nowrap;
     }
 
+    .waiting-card .roster-table th {
+      background: rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
     .roster-table td {
       padding: 8px 11px;
-      background: rgba(14, 10, 7, 0.28);
+      background: rgba(14, 10, 7, 0.34);
       border-bottom: 1px solid rgba(255, 195, 50, 0.18);
       color: #f4f0e6;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
@@ -665,6 +695,40 @@
 
     .roster-table tr.row-eliminated td {
       background: rgba(220, 38, 38, 0.28);
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px 10px 48px;
+      }
+      .glass-btn {
+        padding: 7px 11px;
+        font-size: 11.5px;
+      }
+      .round-col {
+        min-width: 245px;
+        flex: 0 0 245px;
+        padding: 0 16px;
+      }
+      .round-col:not(:last-child) .bracket-pair-group.has-sibling::after {
+        right: -9px;
+        width: 9px;
+      }
+      .round-col:not(:last-child) .bracket-pair-group.has-sibling::before {
+        right: -16px;
+        width: 7px;
+      }
+      .round-col:not(:last-child) .bracket-pair-group:not(.has-sibling) .match-pair-box::after {
+        right: -16px;
+        width: 16px;
+      }
+      .champ-line {
+        font-size: 15px;
+      }
+      .glass-card {
+        padding: 12px;
+      }
     }
   </style>
 </head>
@@ -681,7 +745,7 @@
     <div class="top-bar">
       <a href="./index.html" class="glass-btn">&larr; Home</a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="./register.html" class="glass-btn gold-btn">Register Player</a>
+        <a href="./register.html" class="glass-btn gold-btn" id="top-register-btn">Register Player</a>
         <a href="./rules.html" class="glass-btn">Rules</a>
         <a href="./admin.html" class="glass-btn">Admin Login</a>
       </div>
@@ -714,7 +778,7 @@
           <input id="status-tag-input" type="text" placeholder="Enter Player Tag (e.g. #2P9Q8L)" style="flex:1;min-width:170px;" />
           <button type="button" class="glass-btn gold-btn" id="check-status-btn">Check Status</button>
         </div>
-        <div class="status-result-box" id="status-result-box">Enter your Player Tag to check bracket placement.</div>
+        <div class="status-result-box" id="status-result-box">Enter your Player Tag to check bracket or waiting list placement.</div>
       </div>
 
       <div class="glass-card">
@@ -730,7 +794,7 @@
     <section class="glass-card roster-section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <h3 style="margin:0;color:#ffd43b;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
-          Registered Players List (<span id="roster-count">0</span>)
+          Main Bracket Players (<span id="roster-count">0</span> / <span id="roster-slot-cap">16</span>)
         </h3>
         <span style="font-size:12px;color:#dfd6c7;">Green = Qualified / Winner &bull; Red = Eliminated / Lost</span>
       </div>
@@ -754,11 +818,38 @@
         </table>
       </div>
     </section>
+
+    <!-- [EN: Separate Waiting List Table shown automatically when registrations exceed active bracket slots] -->
+    <!-- [ML: Bracket slots fill aayal Waiting List-il ullavare prathyekam kanikkunna table] -->
+    <section class="glass-card waiting-card roster-section" id="waiting-list-section" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:#e2e8f0;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
+          &#9203; Waiting List Players (<span id="waiting-count">0</span>)
+        </h3>
+        <span style="font-size:12px;color:#cbd5e1;">Main Slots Full &bull; Reserve players promoted in order if a slot opens</span>
+      </div>
+      <div class="table-scroll">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>Queue #</th>
+              <th>Queue Pos</th>
+              <th>Player Name</th>
+              <th>Player Tag</th>
+              <th>Clan Name</th>
+              <th>Town Hall</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="waiting-players-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script>
     // Updated Google Apps Script Web App URL
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOJZ2h3VfZyMuIAxecOWCRGJbShozFZbiazaSX7mdBm8PpJ9OH5hCwRzJXroq-5QNPHw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjE2R43m7OzmsJoYaNTKP7HaHd0q-1LO8k8FA6m7JutEyViSfnVHvBKXrUkTiADa48PQ/exec";
     const LOCAL_STATS_KEY = "mlys_players_stats_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
     const LOCAL_BRACKET_HISTORY_KEY = "mlys_bracket_history_v1";
@@ -768,10 +859,16 @@
       matches: [],
       winners: {},
       matchStats: {},
+      bracketSlots: 16,
       tournamentTitle: "MLYS Elite Series - Season 1",
       tournamentSeason: "1v1 Knockout",
       rulesText: ""
     };
+
+    function getSlotLimit() {
+      const n = Number(appState.bracketSlots || 16);
+      return Number.isFinite(n) && n >= 2 ? Math.min(128, Math.floor(n)) : 16;
+    }
 
     document.addEventListener("pointerdown", (e) => {
       const ring = document.createElement("span");
@@ -939,6 +1036,9 @@
 
       const localCfg = loadLocalConfig() || {};
       const cfg = Object.assign({}, localCfg, data.config || {});
+      const rawSlots = Number(cfg.bracketSlots || localCfg.bracketSlots || 16);
+      const slotLimit = Number.isFinite(rawSlots) && rawSlots >= 2 ? Math.min(128, Math.floor(rawSlots)) : 16;
+
       const rawPlayers = Array.isArray(data.players) ? data.players : [];
       const matches = Array.isArray(data.matches) ? data.matches : [];
       const cachedStats = loadLocalStatsMap();
@@ -951,6 +1051,7 @@
         const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
         const rawStatus = String(row.Status || row.status || "Registered").trim();
         const statusLower = rawStatus.toLowerCase();
+        const isWaiting = idx >= slotLimit || statusLower.includes("wait");
         const isEliminated = statusLower.includes("elim");
         const isQualified = statusLower.includes("qual");
 
@@ -975,7 +1076,10 @@
 
         const sheetTh = String(row["Town Hall"] || row.townHall || row.TH || row.th || "").trim();
         const groupNum = Math.floor(idx / 2) + 1;
-        const groupLabel = String(row["Group"] || row.group || `Group ${groupNum}`).trim();
+        const queueNum = idx - slotLimit + 1;
+        const groupLabel = isWaiting
+          ? `Waiting #${queueNum}`
+          : String(row["Group"] || row.group || `Group ${groupNum}`).trim();
 
         return {
           id,
@@ -983,15 +1087,17 @@
           tag: tag || "#TAG",
           clan: clan || "-",
           group: groupLabel,
-          groupIdx: (groupNum - 1) % 8,
+          groupIdx: isWaiting ? "wait" : (groupNum - 1) % 8,
           th: formatTownHallLabel(sheetTh),
           stars: Number.isFinite(stars) ? stars : 0,
           damage: Number.isFinite(damage) ? damage : 0,
           finishTime,
           status: rawStatus,
+          isWaiting,
+          queuePos: isWaiting ? queueNum : 0,
           isEliminated,
           isQualified,
-          qualified: !isEliminated,
+          qualified: !isEliminated && !isWaiting,
           slot: idx + 1
         };
       });
@@ -1013,13 +1119,13 @@
         matches,
         winners,
         matchStats,
+        bracketSlots: slotLimit,
         tournamentTitle: cfg.homeTitleText || cfg.series || "MLYS Elite Series - Season 1",
-        tournamentSeason: cfg.format || "1v1 Knockout",
+        tournamentSeason: cfg.format || `1v1 Knockout (${slotLimit} Players)`,
         rulesText: cfg.rulesText || ""
       };
     }
 
-    // Automatically scales round names up to 64+ players (Round of 64, Round of 32, Round of 16, QF, SF, Grand Final)
     function getRoundLabel(roundIndex, totalRounds) {
       const fromEnd = totalRounds - 1 - roundIndex;
       if (fromEnd === 0) return "Grand Final";
@@ -1032,8 +1138,11 @@
     }
 
     function computeBracket() {
-      const allRegistered = [...appState.players].sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
-      const activePlayers = allRegistered.filter((p) => !p.isEliminated);
+      const slotLimit = getSlotLimit();
+      const allSorted = [...appState.players].sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
+      const mainBracketPlayers = allSorted.filter((p) => !p.isWaiting).slice(0, slotLimit);
+      const waitingListPlayers = allSorted.filter((p) => p.isWaiting);
+      const activePlayers = mainBracketPlayers.filter((p) => !p.isEliminated);
       const bracketHistory = loadBracketHistory();
 
       const playerSummary = {};
@@ -1042,13 +1151,16 @@
           stars: Number(p.stars || 0),
           damage: Number(p.damage || 0),
           finishTime: String(p.finishTime || ""),
-          status: p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")
+          status: p.isWaiting ? "WAITING" : (p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")),
+          queuePos: p.queuePos || 0
         };
       });
 
-      const count = allRegistered.length;
+      const count = mainBracketPlayers.length;
       if (count < 2) {
         return {
+          mainBracketPlayers,
+          waitingListPlayers,
           activePlayers,
           bracketSize: count,
           rounds: [],
@@ -1059,7 +1171,7 @@
       }
 
       const rounds = [];
-      let currentSlots = allRegistered.map((p) => ({
+      let currentSlots = mainBracketPlayers.map((p) => ({
         id: p.id,
         label: `${p.ign} (${p.tag})`,
         playerObj: p
@@ -1075,10 +1187,10 @@
           const s2 = currentSlots[m + 1] || null;
 
           const p1Player = s1 && s1.playerObj
-            ? (appState.players.find((pl) => pl.id === s1.playerObj.id) || null)
+            ? (mainBracketPlayers.find((pl) => pl.id === s1.playerObj.id) || null)
             : null;
           const p2Player = s2 && s2.playerObj
-            ? (appState.players.find((pl) => pl.id === s2.playerObj.id) || null)
+            ? (mainBracketPlayers.find((pl) => pl.id === s2.playerObj.id) || null)
             : null;
 
           const p1 = p1Player
@@ -1250,7 +1362,16 @@
         ? finalMatch.winner.label
         : null;
 
-      return { activePlayers, bracketSize: count, rounds, finalists, champion, playerSummary };
+      return {
+        mainBracketPlayers,
+        waitingListPlayers,
+        activePlayers,
+        bracketSize: count,
+        rounds,
+        finalists,
+        champion,
+        playerSummary
+      };
     }
 
     function createMatchCardElement(m, mIdx) {
@@ -1313,9 +1434,13 @@
     }
 
     function renderBracket() {
+      const slotLimit = getSlotLimit();
       document.getElementById("header-tournament-title").textContent = appState.tournamentTitle;
       document.getElementById("header-season-badge").textContent = appState.tournamentSeason;
       document.title = `${appState.tournamentTitle} — MLYS`;
+
+      const slotCapEl = document.getElementById("roster-slot-cap");
+      if (slotCapEl) slotCapEl.textContent = String(slotLimit);
 
       if (appState.rulesText && appState.rulesText.trim()) {
         const lines = appState.rulesText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -1325,12 +1450,27 @@
         }
       }
 
-      const { activePlayers, bracketSize, rounds, finalists, champion, playerSummary } = computeBracket();
+      const {
+        mainBracketPlayers,
+        waitingListPlayers,
+        activePlayers,
+        rounds,
+        finalists,
+        champion,
+        playerSummary
+      } = computeBracket();
+
+      const regBtn = document.getElementById("top-register-btn");
+      if (regBtn) {
+        regBtn.textContent = mainBracketPlayers.length >= slotLimit
+          ? "Join Waiting List"
+          : "Register Player";
+      }
 
       document.getElementById("stats-strip").innerHTML = `
-        <div class="stat-pill">Registered: <strong>${appState.players.length}</strong></div>
-        <div class="stat-pill">Active: <strong>${activePlayers.length}</strong></div>
-        <div class="stat-pill">Players: <strong>${bracketSize || 0}</strong></div>
+        <div class="stat-pill">Bracket Slots: <strong>${mainBracketPlayers.length} / ${slotLimit}</strong></div>
+        <div class="stat-pill">Waiting List: <strong>${waitingListPlayers.length}</strong></div>
+        <div class="stat-pill">Active in Bracket: <strong>${activePlayers.length}</strong></div>
         <div class="stat-pill">Stages: <strong>${rounds.length || 0}</strong></div>
       `;
 
@@ -1345,7 +1485,7 @@
       if (rounds.length === 0) {
         board.innerHTML = `
           <div style="width:100%;text-align:center;padding:28px;">
-            <strong style="color:#ffd43b;font-size:15px;">Awaiting Players for Dynamic Bracket</strong>
+            <strong style="color:#ffd43b;font-size:15px;">Awaiting Players for ${slotLimit}-Player Bracket</strong>
             <p style="color:#e6dfd2;margin:6px 0 0;font-size:13px;">
               Register at least 2 players via "Register Player" — bracket updates automatically from Google Sheets.
             </p>
@@ -1378,18 +1518,19 @@
         });
       }
 
-      renderRegisteredPlayersTable(playerSummary);
+      renderRegisteredPlayersTable(mainBracketPlayers, playerSummary);
+      renderWaitingListTable(waitingListPlayers);
     }
 
-    function renderRegisteredPlayersTable(playerSummary) {
+    function renderRegisteredPlayersTable(mainPlayers, playerSummary) {
       const tbody = document.getElementById("registered-players-tbody");
       const countEl = document.getElementById("roster-count");
       if (!tbody || !countEl) return;
 
-      countEl.textContent = String(appState.players.length);
+      countEl.textContent = String(mainPlayers.length);
       tbody.innerHTML = "";
 
-      if (appState.players.length === 0) {
+      if (mainPlayers.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="10" style="text-align:center;color:#cfc5b4;padding:16px;">
@@ -1400,7 +1541,7 @@
         return;
       }
 
-      appState.players.forEach((p, idx) => {
+      mainPlayers.forEach((p, idx) => {
         const info = playerSummary[p.id] || {
           stars: p.stars || 0,
           damage: p.damage || 0,
@@ -1438,6 +1579,39 @@
       });
     }
 
+    function renderWaitingListTable(waitingPlayers) {
+      const section = document.getElementById("waiting-list-section");
+      const tbody = document.getElementById("waiting-players-tbody");
+      const countEl = document.getElementById("waiting-count");
+      if (!section || !tbody || !countEl) return;
+
+      countEl.textContent = String(waitingPlayers.length);
+
+      if (waitingPlayers.length === 0) {
+        section.style.display = "none";
+        tbody.innerHTML = "";
+        return;
+      }
+
+      section.style.display = "block";
+      tbody.innerHTML = "";
+
+      waitingPlayers.forEach((p, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "grp-wait";
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><span class="group-badge">Waiting #${idx + 1}</span></td>
+          <td><strong>${p.ign}</strong></td>
+          <td>${p.tag}</td>
+          <td>${p.clan}</td>
+          <td><span class="th-pill">${p.th}</span></td>
+          <td><span class="badge-waiting">Waiting List</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
     document.getElementById("check-status-btn").addEventListener("click", async () => {
       try {
         await fetchArenaState();
@@ -1458,13 +1632,26 @@
         return;
       }
 
-      const info = playerSummary[found.id] || { stars: 0, damage: 0, finishTime: "", status: "ACTIVE" };
+      const info = playerSummary[found.id] || { stars: 0, damage: 0, finishTime: "", status: "ACTIVE", queuePos: 0 };
+
+      if (found.isWaiting || info.status === "WAITING") {
+        box.innerHTML = `
+          <span>
+            <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull;
+            <span class="th-pill">${found.th}</span>
+            <span class="badge-waiting">Waiting List (#${found.queuePos || 1})</span>
+            <span style="font-size:11.5px;color:#cbd5e1;margin-left:4px;">— You will be promoted automatically if a slot opens!</span>
+          </span>
+        `;
+        return;
+      }
+
       const statusBadge =
         info.status === "QUALIFIED"
           ? `<span class="badge-qualified">Qualified</span>`
           : info.status === "ELIMINATED"
             ? `<span class="badge-eliminated">Eliminated</span>`
-            : `<span class="badge-active">In Bracket</span>`;
+            : `<span class="badge-active">In Bracket (${found.group})</span>`;
 
       box.innerHTML = `
         <span>
