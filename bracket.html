@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Tournament Bracket — MLYS Elite Series Season 1</title>
+  <title>Live Tournament Bracket — MLYS Elite Series</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    /* [EN: Reset box-sizing for all elements] / [ML: Ella elements-inum box-sizing set cheyyunnu] */
+    * { box-sizing: border-box; }
 
     @keyframes pageFade {
       from { opacity: 0.25; }
@@ -15,12 +14,8 @@
     }
 
     @keyframes titleGlow {
-      0%, 100% {
-        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 0 18px rgba(255, 130, 15, 0.45);
-      }
-      50% {
-        text-shadow: 0 4px 24px rgba(0, 0, 0, 1), 0 0 34px rgba(255, 205, 45, 0.75);
-      }
+      0%, 100% { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 0 18px rgba(255, 130, 15, 0.45); }
+      50% { text-shadow: 0 4px 24px rgba(0, 0, 0, 1), 0 0 34px rgba(255, 205, 45, 0.75); }
     }
 
     @keyframes livePulse {
@@ -28,20 +23,17 @@
       50% { transform: scale(1.25); opacity: 1; }
     }
 
-    @keyframes clickRippleAnim {
-      0% { width: 10px; height: 10px; opacity: 0.95; border-width: 3px; }
-      100% { width: 92px; height: 92px; opacity: 0; border-width: 1px; }
-    }
-
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: #070505;
+      background:
+        linear-gradient(180deg, rgba(10, 6, 4, 0.35) 0%, rgba(7, 5, 5, 0.72) 100%),
+        url("./bracket-bg.jpg") center center / cover no-repeat fixed;
       color: #f4f4f6;
-      padding: 18px 14px 56px;
+      padding: 14px 12px 52px;
       overflow-x: hidden;
-      animation: pageFade 0.35s ease-out forwards;
+      animation: pageFade 0.25s ease-out forwards;
     }
 
     .bg-video-wrap {
@@ -68,37 +60,14 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 97% 97%, rgba(4, 3, 3, 0.98) 0%, rgba(4, 3, 3, 0.88) 10%, rgba(4, 3, 3, 0.35) 24%, rgba(7, 5, 5, 0) 44%),
-        radial-gradient(circle at 50% 18%, rgba(255, 195, 40, 0.1) 0%, rgba(7, 5, 5, 0.28) 78%),
-        linear-gradient(180deg, rgba(10, 6, 4, 0.14) 0%, rgba(7, 5, 5, 0.34) 100%);
-    }
-
-    .corner-dark-mask {
-      position: fixed;
-      right: 0;
-      bottom: 0;
-      width: 155px;
-      height: 100px;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(circle at 100% 100%, rgba(5, 4, 4, 0.98) 0%, rgba(5, 4, 4, 0.84) 50%, rgba(5, 4, 4, 0) 100%);
-    }
-
-    .click-ripple-ring {
-      position: fixed;
-      border-radius: 50%;
-      border: 2px solid #ffd84d;
-      box-shadow: 0 0 16px rgba(255, 204, 51, 0.65);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 9999;
-      animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        radial-gradient(circle at 50% 18%, rgba(255, 195, 40, 0.1) 0%, rgba(7, 5, 5, 0.32) 78%),
+        linear-gradient(180deg, rgba(10, 6, 4, 0.18) 0%, rgba(7, 5, 5, 0.45) 100%);
     }
 
     .wrap {
       position: relative;
       z-index: 3;
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
     }
 
@@ -106,8 +75,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -115,19 +84,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 8px;
-      background: rgba(18, 13, 9, 0.45);
+      background: rgba(18, 13, 9, 0.68);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.65);
       color: #ffd84d;
       text-decoration: none;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .glass-btn:hover {
@@ -136,38 +104,31 @@
       border-color: #ffe566;
     }
 
-    .glass-btn:active {
-      transform: scale(0.96);
-    }
-
     .gold-btn {
       background: linear-gradient(180deg, #ffdf4d 0%, #d96b00 100%);
       color: #090806;
       border: none;
       font-weight: 900;
-      box-shadow: 0 4px 16px rgba(255, 125, 10, 0.35);
     }
 
     .head {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      margin-bottom: 6px;
-      padding: 4px 13px;
+      margin-bottom: 4px;
+      padding: 3px 12px;
       border-radius: 999px;
-      background: rgba(20, 12, 8, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(20, 12, 8, 0.65);
       border: 1px solid rgba(255, 195, 50, 0.78);
       color: #ffd84d;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
     }
 
@@ -181,21 +142,20 @@
     }
 
     .head .presents {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 3.2px;
+      letter-spacing: 2.6px;
       color: #f7f1e5;
       text-transform: uppercase;
-      margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+      margin-bottom: 3px;
     }
 
     .head h1 {
       margin: 0;
       font-family: 'Impact', 'Arial Black', sans-serif;
-      font-size: clamp(26px, 4.4vw, 48px);
+      font-size: clamp(22px, 4vw, 42px);
       color: #ffe23a;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       animation: titleGlow 3.2s ease-in-out infinite;
     }
@@ -203,68 +163,98 @@
     .stats-strip {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .stat-pill {
-      padding: 6px 14px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(18, 13, 9, 0.46);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 195, 50, 0.58);
-      font-size: 12px;
+      background: rgba(18, 13, 9, 0.68);
+      border: 1px solid rgba(255, 195, 50, 0.55);
+      font-size: 11.5px;
       color: #f2ece0;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
     }
 
-    .stat-pill strong {
-      color: #ffd43b;
-    }
+    .stat-pill strong { color: #ffd43b; }
 
     .champion-banner {
-      max-width: 760px;
-      margin: 0 auto 18px;
-      padding: 12px 18px;
+      max-width: 740px;
+      margin: 0 auto 12px;
+      padding: 9px 14px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(38, 24, 11, 0.5) 0%, rgba(12, 9, 7, 0.6) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(38, 24, 11, 0.68) 0%, rgba(12, 9, 7, 0.78) 100%);
       border: 1.5px solid rgba(255, 205, 55, 0.74);
       text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .finalists-line {
-      font-size: 12.5px;
-      color: #f2ece0;
-      margin-bottom: 4px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98);
+    .finalists-line { font-size: 11.5px; color: #f2ece0; margin-bottom: 2px; }
+    .champ-line { font-size: 16px; font-weight: 900; color: #86efac; letter-spacing: 0.4px; }
+
+    .bracket-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(16, 11, 8, 0.78);
+      border: 1px solid rgba(255, 195, 50, 0.45);
     }
 
-    .champ-line {
-      font-size: 17.5px;
-      font-weight: 900;
-      color: #86efac;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+    .round-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .round-tabs-bar::-webkit-scrollbar { display: none; }
+
+    .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-btn, .round-tab-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(24, 18, 12, 0.88);
+      border: 1px solid rgba(255, 195, 50, 0.45);
+      color: #f4eee2;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .zoom-btn.is-active, .round-tab-btn.is-active {
+      background: linear-gradient(180deg, #ffe259 0%, #d88900 100%);
+      color: #090806;
+      border-color: #fff099;
     }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 14, 9, 0.44) 0%, rgba(10, 8, 7, 0.54) 100%);
+      background: linear-gradient(180deg, rgba(22, 14, 9, 0.65) 0%, rgba(10, 8, 7, 0.76) 100%);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 195, 50, 0.58);
       border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      padding: 14px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
     }
 
     .waiting-card {
       border: 1.5px solid rgba(148, 163, 184, 0.68);
-      background: linear-gradient(180deg, rgba(28, 34, 42, 0.58) 0%, rgba(14, 17, 22, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(28, 34, 42, 0.68) 0%, rgba(14, 17, 22, 0.8) 100%);
     }
 
     .bracket-board {
@@ -274,37 +264,52 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity;
-      padding: 16px 10px 20px;
+      padding: 12px 6px 14px;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(16, 11, 7, 0.38) 0%, rgba(9, 7, 6, 0.48) 100%);
+      background: linear-gradient(180deg, rgba(16, 11, 7, 0.55) 0%, rgba(9, 7, 6, 0.68) 100%);
       backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
       border: 1.5px solid rgba(255, 195, 50, 0.65);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .round-col {
       position: relative;
-      min-width: 288px;
-      flex: 1 0 288px;
+      min-width: 215px;
+      flex: 1 0 215px;
       display: flex;
       flex-direction: column;
-      padding: 0 22px;
+      padding: 0 12px;
       scroll-snap-align: start;
     }
 
+    .bracket-board.single-round-mode .round-col {
+      min-width: 100%;
+      flex: 1 0 100%;
+      padding: 0 4px;
+    }
+
+    .bracket-board.single-round-mode .round-pairs-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      justify-content: initial;
+    }
+
+    .bracket-board.single-round-mode .bracket-pair-group { display: contents; }
+    .bracket-board.single-round-mode .bracket-pair-group::before,
+    .bracket-board.single-round-mode .bracket-pair-group::after,
+    .bracket-board.single-round-mode .match-pair-box::after { display: none !important; }
+
     .round-header-pill {
-      margin: 0 auto 14px;
-      padding: 5px 14px;
-      border-radius: 7px;
+      margin: 0 auto 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
       background: linear-gradient(180deg, #ffe259 0%, #d88900 100%);
       color: #090806;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       text-align: center;
-      box-shadow: 0 3px 12px rgba(255, 175, 20, 0.3);
     }
 
     .round-pairs-list {
@@ -312,14 +317,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-around;
-      gap: 14px;
+      gap: 6px;
     }
 
     .bracket-pair-group {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 5px;
     }
 
     .round-col:not(:last-child) .bracket-pair-group.has-sibling::after {
@@ -327,13 +332,13 @@
       position: absolute;
       top: 25%;
       bottom: 25%;
-      right: -12px;
-      width: 12px;
-      border-top: 2px solid rgba(255, 212, 75, 0.88);
-      border-right: 2px solid rgba(255, 212, 75, 0.88);
-      border-bottom: 2px solid rgba(255, 212, 75, 0.88);
-      border-top-right-radius: 6px;
-      border-bottom-right-radius: 6px;
+      right: -7px;
+      width: 7px;
+      border-top: 2px solid rgba(255, 212, 75, 0.85);
+      border-right: 2px solid rgba(255, 212, 75, 0.85);
+      border-bottom: 2px solid rgba(255, 212, 75, 0.85);
+      border-top-right-radius: 5px;
+      border-bottom-right-radius: 5px;
       pointer-events: none;
     }
 
@@ -341,10 +346,10 @@
       content: "";
       position: absolute;
       top: 50%;
-      right: -22px;
-      width: 10px;
+      right: -12px;
+      width: 5px;
       height: 2px;
-      background: rgba(255, 212, 75, 0.88);
+      background: rgba(255, 212, 75, 0.85);
       transform: translateY(-50%);
       pointer-events: none;
     }
@@ -353,97 +358,86 @@
       content: "";
       position: absolute;
       top: 50%;
-      right: -22px;
-      width: 22px;
+      right: -12px;
+      width: 12px;
       height: 2px;
-      background: rgba(255, 212, 75, 0.88);
+      background: rgba(255, 212, 75, 0.85);
       transform: translateY(-50%);
       pointer-events: none;
     }
 
     .match-pair-box {
       position: relative;
-      background: rgba(15, 11, 8, 0.54);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 195, 50, 0.58);
-      border-radius: 9px;
-      padding: 8px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .match-pair-box:hover {
-      border-color: rgba(255, 224, 90, 0.85);
+      background: rgba(15, 11, 8, 0.72);
+      border: 1px solid rgba(255, 195, 50, 0.55);
+      border-radius: 7px;
+      padding: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .match-meta-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
       color: #e6dccb;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
       padding: 0 2px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
     .slot-box {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 7px 8px;
-      border-radius: 6px;
-      background: rgba(24, 17, 12, 0.58);
-      border: 1px solid rgba(255, 190, 50, 0.36);
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: rgba(24, 17, 12, 0.72);
+      border: 1px solid rgba(255, 190, 50, 0.35);
       color: #f7f2e8;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
     }
 
     .slot-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .slot-sub-info {
-      font-size: 10px;
-      color: #e2d6c0;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    .slot-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 132px;
     }
+
+    .bracket-board.single-round-mode .slot-name-text { max-width: 195px; }
 
     .slot-stats-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
       flex-wrap: wrap;
     }
 
     .slot-box.qualified {
-      background: linear-gradient(90deg, rgba(22, 163, 74, 0.58) 0%, rgba(20, 83, 45, 0.46) 100%);
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.68) 0%, rgba(20, 83, 45, 0.58) 100%);
       border-color: #22c55e;
       color: #bbf7d0;
     }
 
     .slot-box.eliminated {
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.55) 0%, rgba(127, 29, 29, 0.44) 100%);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.65) 0%, rgba(127, 29, 29, 0.52) 100%);
       border-color: #ef4444;
       color: #fecaca;
     }
 
     .slot-box.in-match {
-      background: linear-gradient(90deg, rgba(255, 195, 50, 0.16) 0%, rgba(36, 25, 12, 0.54) 100%);
-      border-color: rgba(255, 212, 75, 0.65);
+      background: linear-gradient(90deg, rgba(255, 195, 50, 0.16) 0%, rgba(36, 25, 12, 0.65) 100%);
+      border-color: rgba(255, 212, 75, 0.62);
     }
 
     .slot-box.wait-box {
@@ -454,25 +448,17 @@
 
     .vs-tag {
       text-align: center;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       color: #ffd43b;
-      margin: 2px 0;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
-    }
-
-    .slot-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      margin: 1px 0;
     }
 
     .th-pill {
-      font-size: 9.5px;
-      padding: 1.5px 5px;
-      border-radius: 4px;
+      font-size: 8.5px;
+      padding: 1px 4px;
+      border-radius: 3px;
       background: rgba(245, 158, 11, 0.25);
       border: 1px solid rgba(251, 191, 36, 0.65);
       color: #fde68a;
@@ -480,9 +466,9 @@
     }
 
     .clan-pill {
-      font-size: 9.5px;
-      padding: 1.5px 6px;
-      border-radius: 4px;
+      font-size: 8.5px;
+      padding: 1px 4px;
+      border-radius: 3px;
       background: rgba(16, 185, 129, 0.22);
       border: 1px solid rgba(52, 211, 153, 0.55);
       color: #a7f3d0;
@@ -490,9 +476,9 @@
     }
 
     .star-pill {
-      font-size: 10px;
-      padding: 1.5px 5px;
-      border-radius: 4px;
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
       background: rgba(255, 212, 59, 0.22);
       border: 1px solid rgba(255, 212, 59, 0.6);
       color: #ffe066;
@@ -500,9 +486,9 @@
     }
 
     .dmg-pill {
-      font-size: 10px;
-      padding: 1.5px 5px;
-      border-radius: 4px;
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
       background: rgba(56, 189, 248, 0.2);
       border: 1px solid rgba(56, 189, 248, 0.55);
       color: #bae6fd;
@@ -510,9 +496,9 @@
     }
 
     .time-pill {
-      font-size: 10px;
-      padding: 1.5px 5px;
-      border-radius: 4px;
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
       background: rgba(168, 85, 247, 0.22);
       border: 1px solid rgba(192, 132, 252, 0.55);
       color: #e9d5ff;
@@ -520,48 +506,43 @@
     }
 
     .badge-qualified {
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 8px;
+      padding: 1.5px 5px;
+      border-radius: 3px;
       background: #16a34a;
       color: #ffffff;
       font-weight: 900;
-      text-transform: uppercase;
     }
 
     .badge-eliminated {
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 8px;
+      padding: 1.5px 5px;
+      border-radius: 3px;
       background: #dc2626;
       color: #ffffff;
       font-weight: 900;
-      text-transform: uppercase;
     }
 
     .badge-active {
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 8px;
+      padding: 1.5px 5px;
+      border-radius: 3px;
       background: rgba(255, 195, 50, 0.25);
       border: 1px solid rgba(255, 195, 50, 0.6);
       color: #ffd84d;
       font-weight: 800;
-      text-transform: uppercase;
     }
 
     .badge-waiting {
-      font-size: 9px;
-      padding: 2px 7px;
-      border-radius: 4px;
+      font-size: 8px;
+      padding: 1.5px 6px;
+      border-radius: 3px;
       background: rgba(148, 163, 184, 0.28);
       border: 1px solid #94a3b8;
       color: #f1f5f9;
       font-weight: 900;
-      text-transform: uppercase;
     }
 
-    /* Group color-coding for 1v1 matchup pairs */
     .group-badge {
       display: inline-block;
       padding: 2px 7px;
@@ -572,35 +553,27 @@
     }
     .grp-0 td:first-child { border-left: 4px solid #38bdf8; }
     .grp-0 .group-badge { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid #38bdf8; }
-
     .grp-1 td:first-child { border-left: 4px solid #4ade80; }
     .grp-1 .group-badge { background: rgba(74, 222, 128, 0.22); color: #86efac; border: 1px solid #4ade80; }
-
     .grp-2 td:first-child { border-left: 4px solid #fbbf24; }
     .grp-2 .group-badge { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid #fbbf24; }
-
     .grp-3 td:first-child { border-left: 4px solid #c084fc; }
     .grp-3 .group-badge { background: rgba(192, 132, 252, 0.22); color: #e9d5ff; border: 1px solid #c084fc; }
-
     .grp-4 td:first-child { border-left: 4px solid #fb7185; }
     .grp-4 .group-badge { background: rgba(251, 113, 133, 0.22); color: #fecdd3; border: 1px solid #fb7185; }
-
     .grp-5 td:first-child { border-left: 4px solid #2dd4bf; }
     .grp-5 .group-badge { background: rgba(45, 212, 191, 0.22); color: #99f6e4; border: 1px solid #2dd4bf; }
-
     .grp-6 td:first-child { border-left: 4px solid #a3e635; }
     .grp-6 .group-badge { background: rgba(163, 230, 53, 0.22); color: #d9f99d; border: 1px solid #a3e635; }
-
     .grp-7 td:first-child { border-left: 4px solid #818cf8; }
     .grp-7 .group-badge { background: rgba(129, 140, 248, 0.22); color: #c7d2fe; border: 1px solid #818cf8; }
-
     .grp-wait td:first-child { border-left: 4px solid #94a3b8; }
     .grp-wait .group-badge { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; border: 1px solid #94a3b8; }
 
     input {
       padding: 9px 12px;
       border-radius: 8px;
-      background: rgba(14, 11, 8, 0.42);
+      background: rgba(14, 11, 8, 0.65);
       border: 1px solid rgba(255, 190, 50, 0.52);
       color: #f4f4f6;
       font-size: 13px;
@@ -608,47 +581,39 @@
 
     input:focus {
       outline: none;
-      background: rgba(20, 15, 11, 0.62);
       border-color: #ffd43b;
     }
 
     .bottom-info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .status-result-box {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(14, 11, 8, 0.38);
+      background: rgba(14, 11, 8, 0.55);
       border: 1px solid rgba(255, 190, 50, 0.42);
       font-size: 12.5px;
       color: #f0e9dc;
       min-height: 40px;
       display: flex;
       align-items: center;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
     }
 
     .decide-list {
       margin: 8px 0 0;
       padding-left: 18px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #f4eee2;
-      line-height: 1.6;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+      line-height: 1.55;
     }
 
-    .decide-list strong {
-      color: #ffd84d;
-    }
-
-    .roster-section {
-      margin-top: 20px;
-    }
+    .decide-list strong { color: #ffd84d; }
+    .roster-section { margin-top: 16px; }
 
     .table-scroll {
       width: 100%;
@@ -660,17 +625,17 @@
     .roster-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
       text-align: left;
     }
 
     .roster-table th {
-      padding: 9px 11px;
-      background: rgba(255, 195, 50, 0.14);
+      padding: 8px 10px;
+      background: rgba(255, 195, 50, 0.16);
       color: #ffd84d;
       text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.7px;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
       border-bottom: 1px solid rgba(255, 195, 50, 0.45);
       white-space: nowrap;
     }
@@ -682,69 +647,38 @@
     }
 
     .roster-table td {
-      padding: 8px 11px;
-      background: rgba(14, 10, 7, 0.34);
+      padding: 7px 10px;
+      background: rgba(14, 10, 7, 0.5);
       border-bottom: 1px solid rgba(255, 195, 50, 0.18);
       color: #f4f0e6;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+      white-space: nowrap;
     }
 
-    .roster-table tr.row-qualified td {
-      background: rgba(22, 163, 74, 0.28);
-    }
+    .roster-table tr.row-qualified td { background: rgba(22, 163, 74, 0.34); }
+    .roster-table tr.row-eliminated td { background: rgba(220, 38, 38, 0.32); }
 
-    .roster-table tr.row-eliminated td {
-      background: rgba(220, 38, 38, 0.28);
-    }
-
-    /* Mobile Optimization */
     @media (max-width: 768px) {
-      body {
-        padding: 12px 10px 48px;
-      }
-      .glass-btn {
-        padding: 7px 11px;
-        font-size: 11.5px;
-      }
-      .round-col {
-        min-width: 245px;
-        flex: 0 0 245px;
-        padding: 0 16px;
-      }
-      .round-col:not(:last-child) .bracket-pair-group.has-sibling::after {
-        right: -9px;
-        width: 9px;
-      }
-      .round-col:not(:last-child) .bracket-pair-group.has-sibling::before {
-        right: -16px;
-        width: 7px;
-      }
-      .round-col:not(:last-child) .bracket-pair-group:not(.has-sibling) .match-pair-box::after {
-        right: -16px;
-        width: 16px;
-      }
-      .champ-line {
-        font-size: 15px;
-      }
-      .glass-card {
-        padding: 12px;
-      }
+      body { padding: 10px 8px 44px; }
+      .zoom-group { display: none; }
+      .bracket-board { padding: 10px 6px 12px; zoom: 1 !important; }
+      .bracket-board.single-round-mode .round-pairs-list { grid-template-columns: 1fr; }
+      .round-col { min-width: 235px; flex: 0 0 235px; padding: 0 10px; }
+      .slot-name-text { max-width: 150px; }
     }
   </style>
 </head>
 <body>
   <div class="bg-video-wrap" aria-hidden="true">
-    <video autoplay loop muted playsinline preload="metadata">
+    <video autoplay loop muted playsinline preload="none">
       <source src="./black_background_f528bc47.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="bg-video-overlay" aria-hidden="true"></div>
-  <div class="corner-dark-mask" aria-hidden="true"></div>
 
   <div class="wrap">
     <div class="top-bar">
       <a href="./index.html" class="glass-btn">&larr; Home</a>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <a href="./register.html" class="glass-btn gold-btn" id="top-register-btn">Register Player</a>
         <a href="./rules.html" class="glass-btn">Rules</a>
         <a href="./admin.html" class="glass-btn">Admin Login</a>
@@ -767,22 +701,33 @@
       <div class="champ-line" id="champion-banner">Winner: Pending</div>
     </div>
 
+    <div class="bracket-toolbar">
+      <div class="round-tabs-bar" id="bracket-round-tabs"></div>
+      <div class="zoom-group">
+        <span style="font-size:10.5px;font-weight:800;color:#ffd84d;text-transform:uppercase;margin-right:2px;">Size:</span>
+        <button type="button" class="zoom-btn" data-zoom="0.68">68%</button>
+        <button type="button" class="zoom-btn is-active" data-zoom="0.82">82%</button>
+        <button type="button" class="zoom-btn" data-zoom="0.95">95%</button>
+        <button type="button" class="zoom-btn" data-zoom="1">100%</button>
+      </div>
+    </div>
+
     <section>
-      <div class="bracket-board" id="bracket-board"></div>
+      <div class="bracket-board" id="bracket-board" style="zoom:0.82;"></div>
     </section>
 
     <section class="bottom-info-grid">
       <div class="glass-card">
-        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">Check My Tag Status</h3>
+        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13px;letter-spacing:1px;text-transform:uppercase;">Check My Tag Status</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="status-tag-input" type="text" placeholder="Enter Player Tag (e.g. #2P9Q8L)" style="flex:1;min-width:170px;" />
+          <input id="status-tag-input" type="text" placeholder="Enter Player Tag (e.g. #2P9Q8L)" style="flex:1;min-width:160px;" />
           <button type="button" class="glass-btn gold-btn" id="check-status-btn">Check Status</button>
         </div>
         <div class="status-result-box" id="status-result-box">Enter your Player Tag to check bracket or waiting list placement.</div>
       </div>
 
       <div class="glass-card">
-        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">How a Match Is Decided</h3>
+        <h3 style="margin:0 0 8px;color:#ffd43b;font-size:13px;letter-spacing:1px;text-transform:uppercase;">How a Match Is Decided</h3>
         <ol class="decide-list" id="dynamic-rules-list">
           <li><strong>Format &amp; TH:</strong> 1v1 Knockout, Town Hall TH19 - TH1.</li>
           <li><strong>Schedule &amp; Attendance:</strong> Live stream at 7:30 PM IST, kickoff at 8:00 PM IST with 5-minute attendance rule.</li>
@@ -793,10 +738,10 @@
 
     <section class="glass-card roster-section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3 style="margin:0;color:#ffd43b;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
+        <h3 style="margin:0;color:#ffd43b;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">
           Main Bracket Players (<span id="roster-count">0</span> / <span id="roster-slot-cap">16</span>)
         </h3>
-        <span style="font-size:12px;color:#dfd6c7;">Green = Qualified / Winner &bull; Red = Eliminated / Lost</span>
+        <span style="font-size:11.5px;color:#dfd6c7;">Green = Qualified / Winner &bull; Red = Eliminated / Lost</span>
       </div>
       <div class="table-scroll">
         <table class="roster-table">
@@ -819,14 +764,12 @@
       </div>
     </section>
 
-    <!-- [EN: Separate Waiting List Table shown automatically when registrations exceed active bracket slots] -->
-    <!-- [ML: Bracket slots fill aayal Waiting List-il ullavare prathyekam kanikkunna table] -->
     <section class="glass-card waiting-card roster-section" id="waiting-list-section" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3 style="margin:0;color:#e2e8f0;font-size:14px;letter-spacing:1px;text-transform:uppercase;">
+        <h3 style="margin:0;color:#e2e8f0;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;">
           &#9203; Waiting List Players (<span id="waiting-count">0</span>)
         </h3>
-        <span style="font-size:12px;color:#cbd5e1;">Main Slots Full &bull; Reserve players promoted in order if a slot opens</span>
+        <span style="font-size:11.5px;color:#cbd5e1;">Main Slots Full &bull; Reserve players promoted automatically when a slot opens</span>
       </div>
       <div class="table-scroll">
         <table class="roster-table">
@@ -848,11 +791,14 @@
   </div>
 
   <script>
-    // Updated Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjE2R43m7OzmsJoYaNTKP7HaHd0q-1LO8k8FA6m7JutEyViSfnVHvBKXrUkTiADa48PQ/exec";
     const LOCAL_STATS_KEY = "mlys_players_stats_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
-    const LOCAL_BRACKET_HISTORY_KEY = "mlys_bracket_history_v1";
+    const LOCAL_PLAYERS_CACHE_KEY = "mlys_players_full_cache_v1";
+    const LOCAL_MATCH_WINNERS_KEY = "mlys_match_winners_v1";
+    const LOCAL_DELETED_PLAYERS_KEY = "mlys_deleted_players_v1";
+
+    let selectedBracketRound = window.innerWidth <= 768 ? "0" : "all";
 
     let appState = {
       players: [],
@@ -865,19 +811,43 @@
       rulesText: ""
     };
 
-    function getSlotLimit() {
-      const n = Number(appState.bracketSlots || 16);
-      return Number.isFinite(n) && n >= 2 ? Math.min(128, Math.floor(n)) : 16;
+    document.querySelectorAll("[data-zoom]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const z = btn.getAttribute("data-zoom") || "0.82";
+        const board = document.getElementById("bracket-board");
+        if (board) board.style.zoom = z;
+        document.querySelectorAll("[data-zoom]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    function loadDeletedPlayersSet() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DELETED_PLAYERS_KEY);
+        if (raw) return new Set(JSON.parse(raw));
+      } catch (_e) {}
+      return new Set();
     }
 
-    document.addEventListener("pointerdown", (e) => {
-      const ring = document.createElement("span");
-      ring.className = "click-ripple-ring";
-      ring.style.left = `${e.clientX}px`;
-      ring.style.top = `${e.clientY}px`;
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 550);
-    }, { passive: true });
+    function loadLocalMatchWinners() {
+      try {
+        const raw = localStorage.getItem(LOCAL_MATCH_WINNERS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return {};
+    }
+
+    function normalizeTag(tag) {
+      const clean = String(tag || "").replace(/\s+/g, "").trim().toUpperCase();
+      if (!clean) return "";
+      return clean.startsWith("#") ? clean : "#" + clean;
+    }
+
+    function getSlotLimit() {
+      const localCfg = loadLocalConfig() || {};
+      const n = Number(localCfg.bracketSlots || appState.bracketSlots || 16);
+      return Number.isFinite(n) && n >= 2 ? Math.min(128, Math.floor(n)) : 16;
+    }
 
     function parseMatchNotes(notes) {
       const text = String(notes || "");
@@ -893,16 +863,7 @@
           p2Time: p2New && p2New[3] !== "-" ? p2New[3].trim() : ""
         };
       }
-      const m1 = text.match(/P1\s*:\s*(\d+)/i);
-      const m2 = text.match(/P2\s*:\s*(\d+)/i);
-      return {
-        p1Stars: m1 ? Number(m1[1]) : 0,
-        p1Dmg: 0,
-        p1Time: "",
-        p2Stars: m2 ? Number(m2[1]) : 0,
-        p2Dmg: 0,
-        p2Time: ""
-      };
+      return { p1Stars: 0, p1Dmg: 0, p1Time: "", p2Stars: 0, p2Dmg: 0, p2Time: "" };
     }
 
     function parseStarsFromStatus(statusText) {
@@ -918,20 +879,6 @@
     function parseTimeFromStatus(statusText) {
       const m = String(statusText || "").match(/(\d+\s*m\s*\d+\s*s|\d+\s*:\s*\d+|\d+\s*s)/i);
       return m ? m[1].trim() : "";
-    }
-
-    function parseTimeToSeconds(timeStr) {
-      const s = String(timeStr || "").trim().toLowerCase();
-      if (!s || s === "-" || s === "—") return Infinity;
-      const minSec = s.match(/(\d+)\s*m\s*(\d+)\s*s?/);
-      if (minSec) return Number(minSec[1]) * 60 + Number(minSec[2]);
-      const colon = s.match(/(\d+)\s*:\s*(\d+)/);
-      if (colon) return Number(colon[1]) * 60 + Number(colon[2]);
-      const secOnly = s.match(/(\d+)\s*s/);
-      if (secOnly) return Number(secOnly[1]);
-      const minOnly = s.match(/(\d+)\s*m/);
-      if (minOnly) return Number(minOnly[1]) * 60;
-      return Infinity;
     }
 
     function formatTownHallLabel(rawTh) {
@@ -957,142 +904,85 @@
       return null;
     }
 
-    function loadBracketHistory() {
+    function loadCachedPlayers() {
       try {
-        const raw = localStorage.getItem(LOCAL_BRACKET_HISTORY_KEY);
+        const raw = localStorage.getItem(LOCAL_PLAYERS_CACHE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (_e) {}
-      return {};
-    }
-
-    function saveBracketHistory(historyObj) {
-      try {
-        localStorage.setItem(LOCAL_BRACKET_HISTORY_KEY, JSON.stringify(historyObj));
-      } catch (_e) {}
-    }
-
-    function findExplicitWinner(matchKey, p1, p2) {
-      const rawWinner = String(appState.winners[matchKey] || "").trim().toLowerCase();
-      if (!rawWinner) return null;
-
-      const matchesSlot = (slot) => {
-        if (!slot || !slot.playerObj) return false;
-        const ign = String(slot.playerObj.ign || "").trim().toLowerCase();
-        const tag = String(slot.playerObj.tag || "").trim().toLowerCase();
-        const tagNoHash = tag.replace(/^#/, "");
-        const label = String(slot.label || "").trim().toLowerCase();
-        return (
-          rawWinner === label ||
-          rawWinner === ign ||
-          (tag && rawWinner.includes(tag)) ||
-          (tagNoHash && rawWinner.includes(tagNoHash)) ||
-          (ign && rawWinner.includes(ign))
-        );
-      };
-
-      const m1 = matchesSlot(p1);
-      const m2 = matchesSlot(p2);
-      if (m1 && !m2) return p1;
-      if (m2 && !m1) return p2;
       return null;
     }
 
-    function getSavedWinner(history, matchKey, p1, p2) {
-      const savedId = history[matchKey];
-      if (!savedId) return null;
-      if (p1 && p1.playerObj && p1.id === savedId) return p1;
-      if (p2 && p2.playerObj && p2.id === savedId) return p2;
-      return null;
-    }
-
-    function comparePlayersByStats(p1, p2) {
-      const a = p1 && p1.playerObj;
-      const b = p2 && p2.playerObj;
-      if (!a || !b) return null;
-
-      const aStars = Number(a.stars || 0);
-      const bStars = Number(b.stars || 0);
-      if (aStars !== bStars) return aStars > bStars ? p1 : p2;
-
-      const aDmg = Number(a.damage || 0);
-      const bDmg = Number(b.damage || 0);
-      if (aDmg !== bDmg) return aDmg > bDmg ? p1 : p2;
-
-      const aTime = parseTimeToSeconds(a.finishTime);
-      const bTime = parseTimeToSeconds(b.finishTime);
-      if (aTime !== bTime && (Number.isFinite(aTime) || Number.isFinite(bTime))) {
-        return aTime < bTime ? p1 : p2;
-      }
-      return null;
-    }
-
-    async function fetchArenaState() {
-      const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
-      const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
-      const data = await res.json();
-      if (!data.ok) {
-        throw new Error(data.error || "Unable to fetch tournament data.");
-      }
-
-      const localCfg = loadLocalConfig() || {};
-      const cfg = Object.assign({}, localCfg, data.config || {});
-      const rawSlots = Number(cfg.bracketSlots || localCfg.bracketSlots || 16);
-      const slotLimit = Number.isFinite(rawSlots) && rawSlots >= 2 ? Math.min(128, Math.floor(rawSlots)) : 16;
-
-      const rawPlayers = Array.isArray(data.players) ? data.players : [];
-      const matches = Array.isArray(data.matches) ? data.matches : [];
+    // [EN: Strictly filter out blank/placeholder rows and admin-deleted players]
+    // [ML: Player Name illatha blank rows-um admin delete cheytha players-um ozhivakkunnu]
+    function buildNormalizedPlayerList(rawPlayers, slotLimit) {
       const cachedStats = loadLocalStatsMap();
+      const deletedSet = loadDeletedPlayersSet();
 
-      const players = rawPlayers.map((row, idx) => {
+      const validRows = (Array.isArray(rawPlayers) ? rawPlayers : []).filter((row, idx) => {
+        const ign = String(row["Player Name"] || row.ign || row.name || "").trim();
+        if (!ign) return false;
+        let tag = normalizeTag(row["Player Tag"] || row.tag || "") || "#TAG";
+        const uKey = `${tag}__${ign.toLowerCase()}`;
+        const slotKey = `SLOT_${idx + 1}__${ign.toLowerCase()}`;
+        return !deletedSet.has(uKey) && !deletedSet.has(slotKey);
+      });
+
+      return validRows.map((row, idx) => {
         const ign = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
-        let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
-        if (tag && !tag.startsWith("#")) tag = "#" + tag;
+        let tag = normalizeTag(row["Player Tag"] || row.tag || "") || "#TAG";
         const clan = String(row["Clan Name"] || row.clanName || row.clan || "-").trim();
-        const id = String(row.ID || row.id || tag || `p_${idx + 1}`);
+        const id = `${String(row.ID || row.id || tag || "p")}_${idx + 1}`;
         const rawStatus = String(row.Status || row.status || "Registered").trim();
         const statusLower = rawStatus.toLowerCase();
-        const isWaiting = idx >= slotLimit || statusLower.includes("wait");
-        const isEliminated = statusLower.includes("elim");
-        const isQualified = statusLower.includes("qual");
 
-        const localEntry = cachedStats[tag] || {};
+        const uKey = `${tag}__${ign.toLowerCase()}`;
+        const slotKey = `SLOT_${idx + 1}__${ign.toLowerCase()}`;
+        const localEntry = cachedStats[uKey] || cachedStats[slotKey] || (tag !== "#TAG" ? cachedStats[tag] : null) || {};
+        const useLocalRecent = localEntry._updatedAt && (Date.now() - localEntry._updatedAt < 120000);
+
+        const isEliminated = useLocalRecent
+          ? Boolean(localEntry.isEliminated)
+          : statusLower.includes("elim");
+        const isQualified = useLocalRecent
+          ? Boolean(localEntry.isQualified)
+          : (statusLower.includes("qual") && !isEliminated);
 
         const sheetStars = row.Stars !== undefined && row.Stars !== ""
           ? Number(row.Stars)
           : parseStarsFromStatus(rawStatus);
-        const stars = Number.isFinite(sheetStars) && sheetStars > 0
-          ? sheetStars
-          : (localEntry.stars !== undefined ? Number(localEntry.stars) : (Number.isFinite(sheetStars) ? sheetStars : 0));
+        const stars = useLocalRecent && localEntry.stars !== undefined
+          ? Number(localEntry.stars)
+          : (Number.isFinite(sheetStars) ? sheetStars : 0);
 
         const sheetDmg = row.Damage !== undefined && row.Damage !== ""
           ? Number(row.Damage)
           : parseDamageFromStatus(rawStatus);
-        const damage = Number.isFinite(sheetDmg) && sheetDmg > 0
-          ? sheetDmg
-          : (localEntry.damage !== undefined ? Number(localEntry.damage) : (Number.isFinite(sheetDmg) ? sheetDmg : 0));
+        const damage = useLocalRecent && localEntry.damage !== undefined
+          ? Number(localEntry.damage)
+          : (Number.isFinite(sheetDmg) ? sheetDmg : 0);
 
         const sheetTime = String(row["Finish Time"] || row.finishTime || parseTimeFromStatus(rawStatus) || "").trim();
-        const finishTime = sheetTime || String(localEntry.finishTime || "").trim();
+        const finishTime = useLocalRecent && localEntry.finishTime !== undefined
+          ? String(localEntry.finishTime)
+          : sheetTime;
 
         const sheetTh = String(row["Town Hall"] || row.townHall || row.TH || row.th || "").trim();
+        const isWaiting = idx >= slotLimit;
         const groupNum = Math.floor(idx / 2) + 1;
         const queueNum = idx - slotLimit + 1;
-        const groupLabel = isWaiting
-          ? `Waiting #${queueNum}`
-          : String(row["Group"] || row.group || `Group ${groupNum}`).trim();
 
         return {
           id,
           ign,
-          tag: tag || "#TAG",
+          tag,
           clan: clan || "-",
-          group: groupLabel,
+          group: isWaiting ? `Waiting #${queueNum}` : `Group ${groupNum}`,
           groupIdx: isWaiting ? "wait" : (groupNum - 1) % 8,
           th: formatTownHallLabel(sheetTh),
           stars: Number.isFinite(stars) ? stars : 0,
           damage: Number.isFinite(damage) ? damage : 0,
           finishTime,
-          status: rawStatus,
+          status: useLocalRecent && localEntry.status ? localEntry.status : rawStatus,
           isWaiting,
           queuePos: isWaiting ? queueNum : 0,
           isEliminated,
@@ -1101,17 +991,83 @@
           slot: idx + 1
         };
       });
+    }
+
+    function hydrateFromCacheFirst() {
+      const localCfg = loadLocalConfig() || {};
+      const slotLimit = getSlotLimit();
+      const cached = loadCachedPlayers();
+      const deletedSet = loadDeletedPlayersSet();
+
+      if (cached && Array.isArray(cached.players) && cached.players.length > 0) {
+        const cleanCached = cached.players.filter((p, idx) => {
+          const ign = String(p.ign || "").trim();
+          if (!ign) return false;
+          const tag = normalizeTag(p.tag) || "#TAG";
+          const uKey = `${tag}__${ign.toLowerCase()}`;
+          const slotKey = `SLOT_${idx + 1}__${ign.toLowerCase()}`;
+          return !deletedSet.has(uKey) && !deletedSet.has(slotKey);
+        });
+
+        appState.players = cleanCached.map((p, idx) => {
+          const isWaiting = idx >= slotLimit;
+          const groupNum = Math.floor(idx / 2) + 1;
+          const queueNum = idx - slotLimit + 1;
+          return {
+            ...p,
+            slot: idx + 1,
+            isWaiting,
+            queuePos: isWaiting ? queueNum : 0,
+            group: isWaiting ? `Waiting #${queueNum}` : `Group ${groupNum}`,
+            groupIdx: isWaiting ? "wait" : (groupNum - 1) % 8
+          };
+        });
+      }
+
+      appState.bracketSlots = slotLimit;
+      if (localCfg.homeTitleText || localCfg.series) appState.tournamentTitle = localCfg.homeTitleText || localCfg.series;
+      if (localCfg.format) appState.tournamentSeason = localCfg.format;
+      if (localCfg.rulesText) appState.rulesText = localCfg.rulesText;
+      renderBracket();
+    }
+
+    async function fetchArenaState() {
+      const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+      const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Unable to fetch tournament data.");
+
+      const localCfg = loadLocalConfig() || {};
+      const localUpdatedAt = Number(localCfg._updatedAt || 0);
+      const sheetCfg = data.config || {};
+      const sheetUpdatedAt = Number(sheetCfg._updatedAt || 0);
+
+      const cfg = (localUpdatedAt > 0 && localUpdatedAt >= sheetUpdatedAt)
+        ? Object.assign({}, sheetCfg, localCfg)
+        : Object.assign({}, localCfg, sheetCfg);
+
+      const rawSlots = Number(cfg.bracketSlots || localCfg.bracketSlots || 16);
+      const slotLimit = Number.isFinite(rawSlots) && rawSlots >= 2 ? Math.min(128, Math.floor(rawSlots)) : 16;
+
+      const rawPlayers = Array.isArray(data.players) ? data.players : [];
+      const matches = Array.isArray(data.matches) ? data.matches : [];
+      const players = buildNormalizedPlayerList(rawPlayers, slotLimit);
+
+      try {
+        localStorage.setItem(LOCAL_PLAYERS_CACHE_KEY, JSON.stringify({
+          players,
+          bracketSlots: slotLimit,
+          _updatedAt: Date.now()
+        }));
+      } catch (_e) {}
 
       const winners = {};
       const matchStats = {};
-
       matches.forEach((m, idx) => {
         const key = String(m["Match ID"] || `R1-M${idx + 1}`);
         const winnerText = String(m.Winner || "").trim();
         matchStats[key] = parseMatchNotes(m.Notes);
-        if (winnerText) {
-          winners[key] = winnerText;
-        }
+        if (winnerText) winners[key] = winnerText;
       });
 
       appState = {
@@ -1122,7 +1078,7 @@
         bracketSlots: slotLimit,
         tournamentTitle: cfg.homeTitleText || cfg.series || "MLYS Elite Series - Season 1",
         tournamentSeason: cfg.format || `1v1 Knockout (${slotLimit} Players)`,
-        rulesText: cfg.rulesText || ""
+        rulesText: cfg.rulesText || localCfg.rulesText || ""
       };
     }
 
@@ -1137,22 +1093,50 @@
       return `Round ${roundIndex + 1}`;
     }
 
+    function findExplicitWinner(matchKey, p1, p2) {
+      const localWinners = loadLocalMatchWinners();
+      const rawWinner = String(localWinners[matchKey] || appState.winners[matchKey] || "").trim().toLowerCase();
+      if (!rawWinner) return null;
+
+      const matchesSlot = (slot) => {
+        if (!slot || !slot.playerObj) return false;
+        const ign = String(slot.playerObj.ign || "").trim().toLowerCase();
+        const tag = String(slot.playerObj.tag || "").trim().toLowerCase();
+        const tagNoHash = tag.replace(/^#/, "");
+        const label = String(slot.label || "").trim().toLowerCase();
+        return (
+          rawWinner === label ||
+          rawWinner === ign ||
+          (tag && tag !== "#tag" && rawWinner.includes(tag)) ||
+          (tagNoHash && tagNoHash !== "tag" && rawWinner.includes(tagNoHash)) ||
+          (ign && rawWinner.includes(ign))
+        );
+      };
+
+      const m1 = matchesSlot(p1);
+      const m2 = matchesSlot(p2);
+      if (m1 && !m2) return p1;
+      if (m2 && !m1) return p2;
+      return null;
+    }
+
     function computeBracket() {
       const slotLimit = getSlotLimit();
       const allSorted = [...appState.players].sort((a, b) => (a.slot || 9999) - (b.slot || 9999));
-      const mainBracketPlayers = allSorted.filter((p) => !p.isWaiting).slice(0, slotLimit);
-      const waitingListPlayers = allSorted.filter((p) => p.isWaiting);
+
+      const mainBracketPlayers = allSorted.slice(0, slotLimit);
+      const waitingListPlayers = allSorted.slice(slotLimit);
       const activePlayers = mainBracketPlayers.filter((p) => !p.isEliminated);
-      const bracketHistory = loadBracketHistory();
 
       const playerSummary = {};
-      appState.players.forEach((p) => {
+      allSorted.forEach((p, idx) => {
+        const isWait = idx >= slotLimit;
         playerSummary[p.id] = {
           stars: Number(p.stars || 0),
           damage: Number(p.damage || 0),
           finishTime: String(p.finishTime || ""),
-          status: p.isWaiting ? "WAITING" : (p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")),
-          queuePos: p.queuePos || 0
+          status: isWait ? "WAITING" : (p.isEliminated ? "ELIMINATED" : (p.isQualified ? "QUALIFIED" : "ACTIVE")),
+          queuePos: isWait ? (idx - slotLimit + 1) : 0
         };
       });
 
@@ -1174,7 +1158,8 @@
       let currentSlots = mainBracketPlayers.map((p) => ({
         id: p.id,
         label: `${p.ign} (${p.tag})`,
-        playerObj: p
+        playerObj: p,
+        eliminatedInEarlierRound: false
       }));
 
       let r = 0;
@@ -1183,15 +1168,13 @@
         const nextSlots = [];
 
         for (let m = 0; m < currentSlots.length; m += 2) {
-          const s1 = currentSlots[m];
+          const s1 = currentSlots[m] || null;
           const s2 = currentSlots[m + 1] || null;
 
-          const p1Player = s1 && s1.playerObj
-            ? (mainBracketPlayers.find((pl) => pl.id === s1.playerObj.id) || null)
-            : null;
-          const p2Player = s2 && s2.playerObj
-            ? (mainBracketPlayers.find((pl) => pl.id === s2.playerObj.id) || null)
-            : null;
+          const p1Player = s1 && s1.playerObj ? s1.playerObj : null;
+          const p2Player = s2 && s2.playerObj ? s2.playerObj : null;
+          const p1AlreadyElim = Boolean(s1 && s1.eliminatedInEarlierRound);
+          const p2AlreadyElim = Boolean(s2 && s2.eliminatedInEarlierRound);
 
           const p1 = p1Player
             ? { id: p1Player.id, label: `${p1Player.ign} (${p1Player.tag})`, playerObj: p1Player, isWait: false }
@@ -1212,11 +1195,6 @@
           const p2Dmg = p2Player ? Number(p2Player.damage || 0) : 0;
           const p2Time = p2Player ? String(p2Player.finishTime || "") : "";
 
-          const p1Elim = Boolean(p1Player && p1Player.isEliminated);
-          const p2Elim = Boolean(p2Player && p2Player.isEliminated);
-          const p1Qual = Boolean(p1Player && p1Player.isQualified && !p1Elim);
-          const p2Qual = Boolean(p2Player && p2Player.isQualified && !p2Elim);
-
           let slot1Outcome = "PENDING";
           let slot2Outcome = "PENDING";
           let winner = null;
@@ -1228,84 +1206,26 @@
             slot1Outcome = winner.id === p1.id ? "QUALIFIED" : (p1Player ? "ELIMINATED" : "PENDING");
             slot2Outcome = winner.id === p2.id ? "QUALIFIED" : (p2Player ? "ELIMINATED" : "PENDING");
           } else if (r === 0) {
-            if (p1Qual && !p2Qual) {
+            const p1IsElim = Boolean(p1Player && p1Player.isEliminated);
+            const p2IsElim = Boolean(p2Player && p2Player.isEliminated);
+            const p1IsQual = Boolean(p1Player && p1Player.isQualified && !p1IsElim);
+            const p2IsQual = Boolean(p2Player && p2Player.isQualified && !p2IsElim);
+
+            if (p1IsQual && !p2IsQual) {
               winner = p1;
               slot1Outcome = "QUALIFIED";
               if (p2Player) slot2Outcome = "ELIMINATED";
-            } else if (p2Qual && !p1Qual) {
+            } else if (p2IsQual && !p1IsQual) {
               winner = p2;
               slot2Outcome = "QUALIFIED";
               if (p1Player) slot1Outcome = "ELIMINATED";
-            } else if (p1Elim && p2Elim) {
-              const preservedWinner =
-                getSavedWinner(bracketHistory, matchKey, p1, p2) ||
-                comparePlayersByStats(p1, p2);
-
-              if (preservedWinner) {
-                winner = preservedWinner;
-                slot1Outcome = winner.id === p1.id ? "QUALIFIED" : "ELIMINATED";
-                slot2Outcome = winner.id === p2.id ? "QUALIFIED" : "ELIMINATED";
-              } else {
-                slot1Outcome = "ELIMINATED";
-                slot2Outcome = "ELIMINATED";
-              }
-            } else if (p1Elim && !p2Player) {
-              const preservedByeWinner = getSavedWinner(bracketHistory, matchKey, p1, null);
-              if (preservedByeWinner) {
-                winner = preservedByeWinner;
-                slot1Outcome = "QUALIFIED";
-              } else {
-                slot1Outcome = "ELIMINATED";
-              }
             } else {
-              if (p1Elim) slot1Outcome = "ELIMINATED";
-              else if (p1Qual) slot1Outcome = "QUALIFIED";
-
-              if (p2Player) {
-                if (p2Elim) slot2Outcome = "ELIMINATED";
-                else if (p2Qual) slot2Outcome = "QUALIFIED";
-              }
+              if (p1IsElim) slot1Outcome = "ELIMINATED";
+              if (p2IsElim) slot2Outcome = "ELIMINATED";
             }
           } else {
-            if (p1Elim && p2Player && !p2Elim) {
-              winner = p2;
-              slot1Outcome = "ELIMINATED";
-              slot2Outcome = "QUALIFIED";
-            } else if (p2Elim && p1Player && !p1Elim) {
-              winner = p1;
-              slot2Outcome = "ELIMINATED";
-              slot1Outcome = "QUALIFIED";
-            } else if (p1Elim && p2Elim) {
-              const preservedWinner = getSavedWinner(bracketHistory, matchKey, p1, p2);
-              if (preservedWinner) {
-                winner = preservedWinner;
-                slot1Outcome = winner.id === p1.id ? "QUALIFIED" : "ELIMINATED";
-                slot2Outcome = winner.id === p2.id ? "QUALIFIED" : "ELIMINATED";
-              } else {
-                slot1Outcome = "ELIMINATED";
-                slot2Outcome = "ELIMINATED";
-              }
-            } else if (p1Elim && !p2Player) {
-              const preservedByeWinner = getSavedWinner(bracketHistory, matchKey, p1, null);
-              if (preservedByeWinner) {
-                winner = preservedByeWinner;
-                slot1Outcome = "QUALIFIED";
-              } else {
-                slot1Outcome = "ELIMINATED";
-              }
-            } else {
-              if (p1Elim) slot1Outcome = "ELIMINATED";
-              if (p2Elim) slot2Outcome = "ELIMINATED";
-            }
-          }
-
-          if (winner && winner.playerObj) {
-            bracketHistory[matchKey] = winner.id;
-          } else if (
-            (!p1Player || (!p1Elim && !p1Qual)) &&
-            (!p2Player || (!p2Elim && !p2Qual))
-          ) {
-            delete bracketHistory[matchKey];
+            if (p1AlreadyElim) slot1Outcome = "ELIMINATED";
+            if (p2AlreadyElim) slot2Outcome = "ELIMINATED";
           }
 
           matches.push({
@@ -1327,13 +1247,15 @@
             nextSlots.push({
               id: winner.id,
               label: winner.label,
-              playerObj: winner.playerObj
+              playerObj: winner.playerObj,
+              eliminatedInEarlierRound: false
             });
           } else {
             nextSlots.push({
               id: `tbd_${r}_${m}`,
               label: "TBD",
-              playerObj: null
+              playerObj: null,
+              eliminatedInEarlierRound: false
             });
           }
         }
@@ -1343,8 +1265,6 @@
         currentSlots = nextSlots;
         r++;
       }
-
-      saveBracketHistory(bracketHistory);
 
       const totalRounds = rounds.length;
       rounds.forEach((rd, idx) => {
@@ -1357,8 +1277,7 @@
         finalMatch && finalMatch.p2 && finalMatch.p2.playerObj ? finalMatch.p2.label : null
       ];
 
-      const champion = finalMatch && finalMatch.winner && finalMatch.winner.playerObj &&
-        !finalMatch.winner.playerObj.isEliminated
+      const champion = finalMatch && finalMatch.winner && finalMatch.winner.playerObj
         ? finalMatch.winner.label
         : null;
 
@@ -1400,10 +1319,9 @@
         const pl = slot ? slot.playerObj : null;
         const thHtml = isRealPlayer && pl.th ? `<span class="th-pill">${pl.th}</span>` : "";
         const clanHtml = isRealPlayer && pl.clan && pl.clan !== "-" ? `<span class="clan-pill">${pl.clan}</span>` : "";
-
         const starHtml = isRealPlayer ? `<span class="star-pill">&#9733; ${Number(stars || 0)}</span>` : "";
         const dmgHtml = isRealPlayer ? `<span class="dmg-pill">${Number(dmg || 0)}%</span>` : "";
-        const timeHtml = isRealPlayer ? `<span class="time-pill">&#9201; ${timeStr || "—"}</span>` : "";
+        const timeHtml = isRealPlayer && timeStr ? `<span class="time-pill">&#9201; ${timeStr}</span>` : "";
 
         const badgeHtml = outcome === "QUALIFIED"
           ? `<span class="badge-qualified">QUALIFIED</span>`
@@ -1413,11 +1331,10 @@
 
         box.innerHTML = `
           <div class="slot-top-row">
-            <span>${slot ? slot.label : "TBD"}</span>
-            <span class="slot-meta">${badgeHtml}</span>
+            <span class="slot-name-text" title="${slot ? slot.label : "TBD"}">${slot ? slot.label : "TBD"}</span>
+            <span>${badgeHtml}</span>
           </div>
-          ${isRealPlayer ? `<div class="slot-sub-info">${thHtml}${clanHtml}</div>` : ""}
-          ${isRealPlayer ? `<div class="slot-stats-row">${starHtml}${dmgHtml}${timeHtml}</div>` : ""}
+          ${isRealPlayer ? `<div class="slot-stats-row">${thHtml}${clanHtml}${starHtml}${dmgHtml}${timeHtml}</div>` : ""}
         `;
         return box;
       };
@@ -1470,7 +1387,7 @@
       document.getElementById("stats-strip").innerHTML = `
         <div class="stat-pill">Bracket Slots: <strong>${mainBracketPlayers.length} / ${slotLimit}</strong></div>
         <div class="stat-pill">Waiting List: <strong>${waitingListPlayers.length}</strong></div>
-        <div class="stat-pill">Active in Bracket: <strong>${activePlayers.length}</strong></div>
+        <div class="stat-pill">Active: <strong>${activePlayers.length}</strong></div>
         <div class="stat-pill">Stages: <strong>${rounds.length || 0}</strong></div>
       `;
 
@@ -1479,20 +1396,41 @@
       document.getElementById("champion-banner").textContent =
         champion ? `Winner / Champion: ${champion}` : "Winner: Pending";
 
+      const tabsEl = document.getElementById("bracket-round-tabs");
+      if (tabsEl) {
+        if (rounds.length > 0 && selectedBracketRound !== "all" && Number(selectedBracketRound) >= rounds.length) {
+          selectedBracketRound = "0";
+        }
+        tabsEl.innerHTML = `<button type="button" class="round-tab-btn ${selectedBracketRound === "all" ? "is-active" : ""}" data-bround="all">All Rounds</button>` +
+          rounds.map((rd, idx) =>
+            `<button type="button" class="round-tab-btn ${selectedBracketRound === String(idx) ? "is-active" : ""}" data-bround="${idx}">${rd.title}</button>`
+          ).join("");
+
+        tabsEl.querySelectorAll("[data-bround]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedBracketRound = btn.dataset.bround;
+            renderBracket();
+          });
+        });
+      }
+
       const board = document.getElementById("bracket-board");
       board.innerHTML = "";
+      board.classList.toggle("single-round-mode", selectedBracketRound !== "all");
 
       if (rounds.length === 0) {
         board.innerHTML = `
-          <div style="width:100%;text-align:center;padding:28px;">
+          <div style="width:100%;text-align:center;padding:24px;">
             <strong style="color:#ffd43b;font-size:15px;">Awaiting Players for ${slotLimit}-Player Bracket</strong>
             <p style="color:#e6dfd2;margin:6px 0 0;font-size:13px;">
-              Register at least 2 players via "Register Player" — bracket updates automatically from Google Sheets.
+              Register at least 2 players via "Register Player" — bracket updates automatically.
             </p>
           </div>
         `;
       } else {
-        rounds.forEach((round) => {
+        rounds.forEach((round, rIdx) => {
+          if (selectedBracketRound !== "all" && selectedBracketRound !== String(rIdx)) return;
+
           const col = document.createElement("section");
           col.className = "round-col";
           col.innerHTML = `<div class="round-header-pill">${round.title} (${round.matches.length})</div>`;
@@ -1509,7 +1447,6 @@
             if (hasSibling) {
               pairGroup.appendChild(createMatchCardElement(round.matches[i + 1], i + 1));
             }
-
             list.appendChild(pairGroup);
           }
 
@@ -1565,7 +1502,7 @@
 
         tr.innerHTML = `
           <td>${idx + 1}</td>
-          <td><span class="group-badge">${p.group}</span></td>
+          <td><span class="group-badge">Group ${Math.floor(idx / 2) + 1}</span></td>
           <td><strong>${p.ign}</strong></td>
           <td>${p.tag}</td>
           <td>${p.clan}</td>
@@ -1613,34 +1550,30 @@
     }
 
     document.getElementById("check-status-btn").addEventListener("click", async () => {
-      try {
-        await fetchArenaState();
-      } catch (_e) {}
-
+      try { await fetchArenaState(); } catch (_e) {}
       const { playerSummary } = computeBracket();
-      let rawTag = document.getElementById("status-tag-input").value.trim().toUpperCase();
+      const rawTag = normalizeTag(document.getElementById("status-tag-input").value);
       const box = document.getElementById("status-result-box");
       if (!rawTag) {
         box.textContent = "Please enter a Player Tag first.";
         return;
       }
-      if (!rawTag.startsWith("#")) rawTag = "#" + rawTag;
 
-      const found = appState.players.find((p) => (p.tag || "").toUpperCase() === rawTag);
+      const found = appState.players.find((p) => normalizeTag(p.tag) === rawTag);
       if (!found) {
-        box.innerHTML = `No entry found for <strong style="color:#ffd43b;margin:0 4px;">${rawTag}</strong>. Check tag or register via "Register Player".`;
+        box.innerHTML = `No entry found for <strong style="color:#ffd43b;margin:0 4px;">${rawTag}</strong>.`;
         return;
       }
 
       const info = playerSummary[found.id] || { stars: 0, damage: 0, finishTime: "", status: "ACTIVE", queuePos: 0 };
 
-      if (found.isWaiting || info.status === "WAITING") {
+      if (info.status === "WAITING") {
         box.innerHTML = `
           <span>
             <strong style="color:#ffd43b;">${found.ign}</strong> (${found.tag}) &bull;
             <span class="th-pill">${found.th}</span>
-            <span class="badge-waiting">Waiting List (#${found.queuePos || 1})</span>
-            <span style="font-size:11.5px;color:#cbd5e1;margin-left:4px;">— You will be promoted automatically if a slot opens!</span>
+            <span class="badge-waiting">Waiting List (#${info.queuePos || 1})</span>
+            <span style="font-size:11.5px;color:#cbd5e1;margin-left:4px;">— Auto-promoted if a bracket slot opens!</span>
           </span>
         `;
         return;
@@ -1675,9 +1608,13 @@
       }
     }
 
-    window.addEventListener("storage", refreshFromSheet);
+    window.addEventListener("storage", () => {
+      hydrateFromCacheFirst();
+    });
+
+    hydrateFromCacheFirst();
     refreshFromSheet();
-    setInterval(refreshFromSheet, 5000);
+    setInterval(refreshFromSheet, 7000);
   </script>
 </body>
 </html>
