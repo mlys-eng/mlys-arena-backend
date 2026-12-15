@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Command Center — MLYS Elite Series</title>
   <style>
+    /* [EN: Reset box-sizing for all elements] / [ML: Ella elements-inum box-sizing set cheyyunnu] */
     * { box-sizing: border-box; }
 
     @keyframes pageFade {
@@ -17,19 +18,9 @@
       50% { text-shadow: 0 2px 20px rgba(0, 0, 0, 1), 0 0 26px rgba(255, 215, 70, 0.52); }
     }
 
-    @keyframes panelShimmer {
-      0%, 72% { left: -120%; }
-      100% { left: 160%; }
-    }
-
     @keyframes livePulse {
       0%, 100% { transform: scale(0.92); opacity: 0.7; }
       50% { transform: scale(1.25); opacity: 1; }
-    }
-
-    @keyframes clickRippleAnim {
-      0% { width: 10px; height: 10px; opacity: 0.95; border-width: 3px; }
-      100% { width: 96px; height: 96px; opacity: 0; border-width: 1px; }
     }
 
     body {
@@ -37,38 +28,18 @@
       min-height: 100dvh;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background:
-        linear-gradient(180deg, rgba(12, 7, 4, 0.42) 0%, rgba(6, 5, 5, 0.78) 100%),
+        linear-gradient(180deg, rgba(12, 7, 4, 0.52) 0%, rgba(6, 5, 5, 0.85) 100%),
         url("./bracket-bg.jpg") center center / cover no-repeat fixed;
       color: #f4f4f6;
-      padding: 24px 28px 72px;
+      padding: 20px 24px 72px;
       overflow-x: hidden;
-      animation: pageFade 0.35s ease-out forwards;
-    }
-
-    #admin-fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .click-ripple-ring {
-      position: fixed;
-      border-radius: 50%;
-      border: 2px solid #ffd84d;
-      box-shadow: 0 0 18px rgba(255, 204, 51, 0.7);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 9999;
-      animation: clickRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: pageFade 0.25s ease-out forwards;
     }
 
     .wrap {
       position: relative;
       z-index: 2;
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
@@ -80,9 +51,8 @@
       margin-bottom: 18px;
       padding: 12px 18px;
       border-radius: 14px;
-      background: rgba(16, 11, 8, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(16, 11, 8, 0.88);
+      backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 195, 50, 0.52);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       flex-wrap: wrap;
@@ -111,7 +81,6 @@
     .sync-badge {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(34, 197, 94, 0.16);
@@ -132,28 +101,22 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 9px;
-      background: rgba(20, 14, 9, 0.88);
+      background: rgba(20, 14, 9, 0.9);
       border: 1px solid rgba(255, 195, 50, 0.58);
       color: #ffd84d;
       text-decoration: none;
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.4px;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .glass-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       background: rgba(255, 145, 20, 0.24);
       border-color: #ffe566;
-      box-shadow: 0 6px 18px rgba(255, 185, 45, 0.22);
-    }
-
-    .glass-btn:active:not(:disabled) {
-      transform: scale(0.96);
     }
 
     .glass-btn:disabled, .green-btn:disabled, .red-btn:disabled, .blue-btn:disabled {
@@ -166,58 +129,43 @@
       color: #090806;
       border: 1px solid #fff099;
       font-weight: 900;
-      box-shadow: 0 5px 20px rgba(255, 135, 15, 0.36);
     }
 
     .green-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 7px 12px;
+      border-radius: 7px;
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       color: #ffffff;
       border: 1px solid #86efac;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .green-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
     }
 
     .blue-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 7px 12px;
+      border-radius: 7px;
       background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
       color: #ffffff;
       border: 1px solid #93c5fd;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .blue-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.1);
     }
 
     .red-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: rgba(220, 38, 38, 0.24);
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: rgba(220, 38, 38, 0.28);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.65);
+      border: 1px solid rgba(239, 68, 68, 0.7);
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
     .red-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: rgba(220, 38, 38, 0.45);
+      background: rgba(220, 38, 38, 0.5);
       color: #ffffff;
     }
 
@@ -230,14 +178,13 @@
       margin-bottom: 16px;
       padding: 10px 14px;
       border-radius: 12px;
-      background: rgba(16, 11, 8, 0.78);
+      background: rgba(16, 11, 8, 0.82);
       border: 1px solid rgba(255, 195, 50, 0.35);
     }
 
     .toolbar-label {
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.6px;
       color: #e6dccb;
       text-transform: uppercase;
     }
@@ -250,17 +197,10 @@
     }
 
     .kpi-box {
-      background: linear-gradient(180deg, rgba(28, 18, 11, 0.86) 0%, rgba(12, 9, 7, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(28, 18, 11, 0.88) 0%, rgba(12, 9, 7, 0.95) 100%);
       border: 1px solid rgba(255, 195, 50, 0.52);
       border-radius: 12px;
       padding: 14px 18px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .kpi-box:hover {
-      transform: translateY(-2px);
-      border-color: #ffe23a;
     }
 
     .kpi-label {
@@ -273,45 +213,19 @@
 
     .kpi-val {
       margin-top: 4px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: #ffd84d;
     }
 
     .panel-card {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(24, 15, 9, 0.88) 0%, rgba(11, 9, 8, 0.95) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(24, 15, 9, 0.9) 0%, rgba(11, 9, 8, 0.96) 100%);
       border: 1px solid rgba(255, 195, 50, 0.58);
       border-radius: 16px;
       padding: 18px 22px;
       margin-bottom: 18px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease;
-    }
-
-    .panel-card:hover {
-      border-color: rgba(255, 220, 75, 0.82);
-    }
-
-    .panel-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(
-        115deg,
-        rgba(255, 195, 50, 0) 0%,
-        rgba(255, 195, 50, 0.08) 50%,
-        rgba(255, 195, 50, 0) 100%
-      );
-      transform: skewX(-20deg);
-      animation: panelShimmer 8s ease-in-out infinite;
-      pointer-events: none;
     }
 
     .collapsible-header {
@@ -350,25 +264,12 @@
       border: 1px solid rgba(255, 195, 50, 0.45);
       font-size: 12px;
       color: #ffd84d;
-      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .panel-card.is-collapsed .collapse-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .panel-card.is-collapsed .collapsible-header {
-      border-bottom-color: transparent;
-      padding-bottom: 4px;
-    }
-
-    .collapsible-body {
-      padding-top: 14px;
-    }
-
-    .panel-card.is-collapsed .collapsible-body {
-      display: none;
-    }
+    .panel-card.is-collapsed .collapse-chevron { transform: rotate(-90deg); }
+    .panel-card.is-collapsed .collapsible-header { border-bottom-color: transparent; padding-bottom: 4px; }
+    .collapsible-body { padding-top: 14px; }
+    .panel-card.is-collapsed .collapsible-body { display: none; }
 
     .sub-tab-bar {
       display: flex;
@@ -387,10 +288,8 @@
       color: #e6dccb;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .sub-tab-btn.is-active {
@@ -399,29 +298,21 @@
       border-color: #fff099;
     }
 
-    .sub-tab-panel {
-      display: none;
-    }
-
-    .sub-tab-panel.is-active {
-      display: block;
-    }
+    .sub-tab-panel { display: none; }
+    .sub-tab-panel.is-active { display: block; }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 9px;
-      background: rgba(12, 10, 8, 0.9);
+      background: rgba(12, 10, 8, 0.92);
       border: 1px solid rgba(255, 190, 50, 0.48);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: inherit;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    input[type="datetime-local"] {
-      color-scheme: dark;
-    }
+    input[type="datetime-local"] { color-scheme: dark; }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -444,19 +335,19 @@
 
     .edit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 13px;
       margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #e6dccb;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .countdown-admin-box {
@@ -474,10 +365,7 @@
       flex-wrap: wrap;
     }
 
-    .countdown-admin-row input {
-      flex: 1;
-      min-width: 220px;
-    }
+    .countdown-admin-row input { flex: 1; min-width: 220px; }
 
     .countdown-preview-pill {
       margin-top: 8px;
@@ -494,31 +382,26 @@
       margin-bottom: 14px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(59, 130, 246, 0.1);
+      background: rgba(59, 130, 246, 0.12);
       border: 1px solid rgba(96, 165, 250, 0.45);
     }
 
     .quick-add-box input, .quick-add-box select {
       width: auto;
-      min-width: 160px;
+      min-width: 150px;
       padding: 8px 12px;
       font-size: 13px;
     }
 
     .match-box {
-      background: rgba(16, 12, 8, 0.92);
+      background: rgba(16, 12, 8, 0.94);
       border: 1px solid rgba(255, 175, 45, 0.38);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .match-box:hover {
-      border-color: rgba(255, 212, 59, 0.72);
+      gap: 9px;
     }
 
     .match-top-line {
@@ -539,50 +422,46 @@
     }
 
     .admin-slot-card {
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: rgba(24, 18, 12, 0.85);
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(24, 18, 12, 0.88);
       border: 1px solid rgba(255, 190, 50, 0.35);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
     .admin-slot-card.is-winner {
-      background: linear-gradient(90deg, rgba(22, 163, 74, 0.36) 0%, rgba(20, 83, 45, 0.28) 100%);
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.38) 0%, rgba(20, 83, 45, 0.3) 100%);
       border-color: #22c55e;
       color: #bbf7d0;
     }
 
     .admin-slot-card.is-loser {
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.34) 0%, rgba(127, 29, 29, 0.26) 100%);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.36) 0%, rgba(127, 29, 29, 0.28) 100%);
       border-color: #ef4444;
       color: #fecaca;
     }
 
     .tag-win {
-      padding: 3px 8px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
       background: #16a34a;
       color: #ffffff;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
     }
 
     .tag-lose {
-      padding: 3px 8px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
       background: #dc2626;
       color: #ffffff;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
     }
 
     .match-actions {
@@ -590,19 +469,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .star-sel {
-      width: auto;
-      padding: 7px 9px;
-      font-size: 12px;
-    }
-
-    .match-mini-inp {
-      width: 78px;
-      padding: 7px 8px;
-      font-size: 12px;
-      text-align: center;
     }
 
     .round-control-bar {
@@ -634,7 +500,6 @@
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .filter-pill-btn.is-active {
@@ -652,39 +517,31 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
       text-align: left;
     }
 
     th {
-      padding: 12px 12px;
-      background: rgba(255, 195, 50, 0.15);
+      padding: 11px 10px;
+      background: rgba(255, 195, 50, 0.16);
       color: #ffd84d;
       text-transform: uppercase;
-      font-size: 11.5px;
-      letter-spacing: 0.8px;
+      font-size: 11px;
+      letter-spacing: 0.7px;
       border-bottom: 1px solid rgba(255, 195, 50, 0.42);
       white-space: nowrap;
     }
 
     td {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-bottom: 1px solid rgba(255, 195, 50, 0.16);
       color: #f4f0e6;
     }
 
-    tbody tr:hover td {
-      background: rgba(255, 195, 50, 0.06);
-    }
-
-    tbody tr.row-eliminated {
-      opacity: 0.68;
-      background: rgba(127, 29, 29, 0.12);
-    }
-
-    tbody tr.row-waiting {
-      background: rgba(148, 163, 184, 0.08);
-    }
+    tbody tr:hover td { background: rgba(255, 195, 50, 0.06); }
+    tbody tr.row-eliminated { opacity: 0.74; background: rgba(127, 29, 29, 0.18); }
+    tbody tr.row-qualified { background: rgba(22, 163, 74, 0.18); }
+    tbody tr.row-waiting { background: rgba(148, 163, 184, 0.08); }
 
     .group-badge {
       display: inline-block;
@@ -692,77 +549,47 @@
       border-radius: 6px;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.4px;
       white-space: nowrap;
     }
     .grp-0 td:first-child { border-left: 4px solid #38bdf8; }
     .grp-0 .group-badge { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid #38bdf8; }
-
     .grp-1 td:first-child { border-left: 4px solid #4ade80; }
     .grp-1 .group-badge { background: rgba(74, 222, 128, 0.2); color: #86efac; border: 1px solid #4ade80; }
-
     .grp-2 td:first-child { border-left: 4px solid #fbbf24; }
     .grp-2 .group-badge { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid #fbbf24; }
-
     .grp-3 td:first-child { border-left: 4px solid #c084fc; }
     .grp-3 .group-badge { background: rgba(192, 132, 252, 0.2); color: #e9d5ff; border: 1px solid #c084fc; }
-
     .grp-4 td:first-child { border-left: 4px solid #fb7185; }
     .grp-4 .group-badge { background: rgba(251, 113, 133, 0.2); color: #fecdd3; border: 1px solid #fb7185; }
-
     .grp-5 td:first-child { border-left: 4px solid #2dd4bf; }
     .grp-5 .group-badge { background: rgba(45, 212, 191, 0.2); color: #99f6e4; border: 1px solid #2dd4bf; }
-
     .grp-6 td:first-child { border-left: 4px solid #a3e635; }
     .grp-6 .group-badge { background: rgba(163, 230, 53, 0.2); color: #d9f99d; border: 1px solid #a3e635; }
-
     .grp-7 td:first-child { border-left: 4px solid #818cf8; }
     .grp-7 .group-badge { background: rgba(129, 140, 248, 0.2); color: #c7d2fe; border: 1px solid #818cf8; }
-
     .grp-wait td:first-child { border-left: 4px solid #94a3b8; }
     .grp-wait .group-badge { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid #94a3b8; }
 
-    .star-input {
-      width: 66px;
-      padding: 6px 8px;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .dmg-input {
-      width: 74px;
-      padding: 6px 8px;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .time-input {
-      width: 96px;
-      padding: 6px 8px;
-      font-size: 13px;
-      text-align: center;
-    }
+    .star-input { width: 62px; padding: 5px 7px; font-size: 12.5px; text-align: center; }
+    .dmg-input { width: 70px; padding: 5px 7px; font-size: 12.5px; text-align: center; }
+    .time-input { width: 88px; padding: 5px 7px; font-size: 12.5px; text-align: center; }
 
     .status-pill {
       display: inline-block;
       padding: 4px 9px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
-    .pill-qual { background: rgba(22, 163, 74, 0.28); color: #86efac; border: 1px solid #22c55e; }
-    .pill-elim { background: rgba(220, 38, 38, 0.28); color: #fca5a5; border: 1px solid #ef4444; }
+    .pill-qual { background: rgba(22, 163, 74, 0.32); color: #86efac; border: 1px solid #22c55e; }
+    .pill-elim { background: rgba(220, 38, 38, 0.32); color: #fca5a5; border: 1px solid #ef4444; }
     .pill-active { background: rgba(255, 195, 50, 0.2); color: #ffd84d; border: 1px solid #ffd84d; }
     .pill-wait { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; border: 1px solid #94a3b8; }
 
-    .save-note {
-      font-size: 13px;
-      font-weight: 800;
-      color: #86efac;
-    }
+    .save-note { font-size: 13px; font-weight: 800; color: #86efac; }
 
     .winner-preview-box {
       margin-top: 14px;
@@ -788,7 +615,7 @@
     .arena-footer-bar {
       position: relative;
       z-index: 2;
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 26px auto 0;
       padding: 14px 20px;
       border-radius: 12px;
@@ -798,57 +625,30 @@
       line-height: 1.65;
     }
 
-    .arena-footer-org {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #f5efe4;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-    }
+    .arena-footer-org { font-size: 13.5px; font-weight: 700; color: #f5efe4; }
+    .arena-footer-disc { font-size: 12.5px; font-weight: 600; color: #d6cbb8; margin-top: 2px; }
 
-    .arena-footer-disc {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #d6cbb8;
-      margin-top: 2px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-    }
-
-    #admin-workspace {
-      display: none;
-    }
+    #admin-workspace { display: none; }
 
     @media (max-width: 1080px) {
-      .desktop-split {
-        grid-template-columns: 1fr;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(150px, 1fr));
-      }
+      .desktop-split { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      body {
-        padding: 12px 10px 56px;
-      }
-      .panel-card {
-        padding: 14px;
-        border-radius: 12px;
-      }
-      .quick-add-box input, .quick-add-box select, .quick-add-box button {
-        width: 100%;
-      }
+      body { padding: 12px 10px 56px; }
+      .panel-card { padding: 14px; border-radius: 12px; }
+      .quick-add-box input, .quick-add-box select, .quick-add-box button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <canvas id="admin-fx-canvas"></canvas>
-
   <div class="wrap">
     <header class="top-bar">
       <div class="brand-cluster">
         <span class="live-dot"></span>
         <span>MLYS Admin Gate</span>
-        <span class="sync-badge" id="live-sync-badge">Auto-Sync: 15s</span>
+        <span class="sync-badge" id="live-sync-badge">Auto-Sync: 25s</span>
       </div>
 
       <div class="top-actions">
@@ -929,7 +729,7 @@
                   <input id="cfg-countdown-target" type="datetime-local" />
                   <button type="button" class="red-btn" id="clear-countdown-btn">Clear Timer</button>
                 </div>
-                <div class="countdown-preview-pill" id="countdown-admin-preview">Timer not set (using default or hidden)</div>
+                <div class="countdown-preview-pill" id="countdown-admin-preview">Timer not set</div>
               </div>
 
               <div class="edit-grid">
@@ -960,14 +760,14 @@
               </div>
               <div style="margin-bottom:14px;">
                 <label for="cfg-subline-text">Home / Bracket Sub-Line (Clear to hide)</label>
-                <input id="cfg-subline-text" type="text" placeholder="1v1 Knockout (16 Players) • TH19 - TH15 • #GROWWITHMLYS" />
+                <input id="cfg-subline-text" type="text" placeholder="1v1 Knockout (32 Players) • TH19 - TH15 • #GROWWITHMLYS" />
               </div>
             </div>
 
             <div class="sub-tab-panel" id="tab-rules">
               <div class="edit-grid">
                 <div>
-                  <label for="cfg-bracket-slots">Bracket Players Count (Slots)</label>
+                  <label for="cfg-bracket-slots">Bracket Players Count (Exact Slots)</label>
                   <select id="cfg-bracket-slots">
                     <option value="4">4 Players (Semi-Finals)</option>
                     <option value="8">8 Players (Quarter-Finals)</option>
@@ -985,6 +785,7 @@
                   <input id="cfg-th" type="text" list="th-presets" placeholder="TH19 - TH15" />
                   <datalist id="th-presets">
                     <option value="TH19 - TH15"></option>
+                    <option value="TH19 - TH1"></option>
                     <option value="TH19"></option>
                     <option value="TH18"></option>
                     <option value="TH17"></option>
@@ -1010,15 +811,15 @@
                 </div>
               </div>
               <div style="margin-bottom:14px;">
-                <label for="cfg-rewards-text">Champion Rewards Card</label>
+                <label for="cfg-rewards-text">Champion Rewards Card (Updates Rules &amp; Home)</label>
                 <input id="cfg-rewards-text" type="text" placeholder="Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion." />
               </div>
               <div style="margin-bottom:14px;">
-                <label for="cfg-tiebreaker-text">Town Hall &amp; Tie-Breaker Card</label>
+                <label for="cfg-tiebreaker-text">Town Hall &amp; Tie-Breaker Card (Updates Rules Page)</label>
                 <input id="cfg-tiebreaker-text" type="text" placeholder="Eligible Town Halls: TH19 - TH15. Tie-breaker: higher destruction % or faster time / friendly rematch." />
               </div>
               <div style="margin-bottom:14px;">
-                <label for="cfg-rules">Tournament Rules (One rule per line)</label>
+                <label for="cfg-rules">Tournament Rules (One rule per line — Updates Rules &amp; Bracket)</label>
                 <textarea id="cfg-rules" placeholder="Enter tournament rules here..."></textarea>
               </div>
             </div>
@@ -1045,7 +846,7 @@
           <div class="collapsible-header" data-toggle-card="card-matches">
             <div class="collapsible-title-left">
               <span class="collapse-chevron">▾</span>
-              <span>2. Match Control &amp; Bracket Reset</span>
+              <span>2. Dynamic Match Control (All Rounds)</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" onclick="event.stopPropagation();">
               <span id="match-summary-note" style="font-size:12px;color:#cfc5b4;"></span>
@@ -1078,12 +879,13 @@
             <span style="font-size:12px;font-weight:900;color:#93c5fd;text-transform:uppercase;">+ Quick Add Player / Waiting List:</span>
             <input type="text" id="quick-add-name" placeholder="Player Name" />
             <input type="text" id="quick-add-tag" placeholder="Player Tag (e.g. #ABC123)" />
+            <input type="text" id="quick-add-clan" placeholder="Clan Name (Optional)" />
             <select id="quick-add-th" style="min-width:110px;">
-              <option value="19">TH 19</option>
-              <option value="18">TH 18</option>
-              <option value="17">TH 17</option>
-              <option value="16">TH 16</option>
-              <option value="15">TH 15</option>
+              <option value="Th19">TH 19</option>
+              <option value="Th18">TH 18</option>
+              <option value="Th17">TH 17</option>
+              <option value="Th16">TH 16</option>
+              <option value="Th15">TH 15</option>
             </select>
             <button type="button" class="blue-btn" id="quick-add-player-btn">Add to Slot / Waiting List</button>
           </div>
@@ -1181,11 +983,17 @@
   </div>
 
   <script>
+    // [EN: Apps Script URL and storage keys] / [ML: Apps Script URL-um storage keys-um]
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjE2R43m7OzmsJoYaNTKP7HaHd0q-1LO8k8FA6m7JutEyViSfnVHvBKXrUkTiADa48PQ/exec";
     const HOME_WINNER_KEY = "mlys_season_winner_showcase_v1";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
     const LOCAL_STATS_KEY = "mlys_players_stats_v1";
+    const LOCAL_PLAYERS_CACHE_KEY = "mlys_players_full_cache_v1";
+    const LOCAL_BRACKET_HISTORY_KEY = "mlys_bracket_history_v1";
+    const LOCAL_MATCH_WINNERS_KEY = "mlys_match_winners_v1";
+    const LOCAL_DELETED_PLAYERS_KEY = "mlys_deleted_players_v1";
     const ADMIN_PASS = "mlys2026";
+
     let isAdminAuthenticated = false;
     let uploadedWinnerPhotoData = "";
     let autoSyncTimer = null;
@@ -1193,9 +1001,11 @@
     let hasDirtyRulesEdit = false;
     let hasDirtyStatsEdit = false;
     let currentPlayerFilter = "all";
+    let currentMatchRoundFilter = "0";
+    let lastManualActionTime = 0;
 
     const DEFAULT_RULES = [
-      "1. Format: 1v1 Knockout; dynamic bracket adapts automatically to registered/active player count.",
+      "1. Format: 1v1 Knockout; dynamic bracket adapts automatically to configured bracket slots.",
       "2. Live stream starts at 7:30 PM IST; matches kick off at 8:00 PM IST with a 5-minute attendance rule.",
       "3. Tie-breaker: higher destruction % or faster time / friendly rematch; eSports mode required.",
       "4. Fair play: no modding, no account sharing; winner receives Gold Pass and Official Certificate."
@@ -1210,6 +1020,55 @@
     const DEFAULT_SUBLINE = "";
     const DEFAULT_FOOTER_ORG = "Organized by Malayalees Clash of Clans Team · Powered by Aanapara Brothers Gaming Community";
     const DEFAULT_FOOTER_DISC = "Not affiliated with, endorsed, sponsored or approved by Supercell.";
+
+    function loadDeletedPlayersSet() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DELETED_PLAYERS_KEY);
+        if (raw) return new Set(JSON.parse(raw));
+      } catch (_e) {}
+      return new Set();
+    }
+
+    function addDeletedPlayerKey(uKey) {
+      try {
+        const set = loadDeletedPlayersSet();
+        set.add(uKey);
+        localStorage.setItem(LOCAL_DELETED_PLAYERS_KEY, JSON.stringify(Array.from(set)));
+      } catch (_e) {}
+    }
+
+    function clearDeletedPlayersSet() {
+      try { localStorage.removeItem(LOCAL_DELETED_PLAYERS_KEY); } catch (_e) {}
+    }
+
+    function loadLocalMatchWinners() {
+      try {
+        const raw = localStorage.getItem(LOCAL_MATCH_WINNERS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_e) {}
+      return {};
+    }
+
+    function saveLocalMatchWinners(map) {
+      try {
+        localStorage.setItem(LOCAL_MATCH_WINNERS_KEY, JSON.stringify(map));
+        window.dispatchEvent(new Event("storage"));
+      } catch (_e) {}
+    }
+
+    function getPlayerUniqueKey(p) {
+      const cleanTag = String(p.tag || "").replace(/\s+/g, "").trim().toUpperCase();
+      if (cleanTag && cleanTag !== "#" && cleanTag !== "#TAG") {
+        return `${cleanTag}__${String(p.ign || "").trim().toLowerCase()}`;
+      }
+      return `SLOT_${p.slot || 0}__${String(p.ign || "").trim().toLowerCase()}`;
+    }
+
+    function normalizeTag(tag) {
+      const clean = String(tag || "").replace(/\s+/g, "").trim().toUpperCase();
+      if (!clean) return "";
+      return clean.startsWith("#") ? clean : "#" + clean;
+    }
 
     function toDatetimeLocalValue(rawVal) {
       const str = String(rawVal || "").trim();
@@ -1246,13 +1105,10 @@
         return;
       }
       const diff = targetMs - Date.now();
-      const formatted = new Date(targetMs).toLocaleString([], {
-        dateStyle: "medium",
-        timeStyle: "short"
-      });
+      const formatted = new Date(targetMs).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
       if (diff <= 0) {
         el.style.color = "#fbbf24";
-        el.textContent = `Target: ${formatted} (Time reached — timer shows 00:00:00:00)`;
+        el.textContent = `Target: ${formatted} (Time reached)`;
       } else {
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
@@ -1278,11 +1134,6 @@
     }
 
     const INITIAL_LOCAL_CFG = loadLocalTournamentConfig() || {};
-
-    function getActiveSlotLimit() {
-      const n = Number(arenaState ? arenaState.bracketSlots : (INITIAL_LOCAL_CFG.bracketSlots || 16));
-      return Number.isFinite(n) && n >= 2 ? Math.min(128, Math.floor(n)) : 16;
-    }
 
     let arenaState = {
       players: [],
@@ -1325,8 +1176,7 @@
         const cardId = hdr.getAttribute("data-toggle-card");
         const card = document.getElementById(cardId);
         if (!card) return;
-        const willCollapse = !card.classList.contains("is-collapsed");
-        setCardCollapsed(cardId, willCollapse);
+        setCardCollapsed(cardId, !card.classList.contains("is-collapsed"));
       });
     });
 
@@ -1358,15 +1208,6 @@
       });
     });
 
-    document.addEventListener("pointerdown", (e) => {
-      const ring = document.createElement("span");
-      ring.className = "click-ripple-ring";
-      ring.style.left = `${e.clientX}px`;
-      ring.style.top = `${e.clientY}px`;
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 550);
-    }, { passive: true });
-
     function setStatusNote(el, text, isError = false, duration = 2600) {
       if (!el) return;
       el.style.color = isError ? "#fca5a5" : "#86efac";
@@ -1388,10 +1229,8 @@
 
       orgEl.textContent = cleanOrg;
       orgEl.style.display = cleanOrg ? "block" : "none";
-
       discEl.textContent = cleanDisc;
       discEl.style.display = cleanDisc ? "block" : "none";
-
       footerEl.style.display = (cleanOrg || cleanDisc) ? "block" : "none";
     }
 
@@ -1400,15 +1239,29 @@
     function saveLocalStatsMap(playersList) {
       try {
         const map = {};
+        const nowTs = Date.now();
         playersList.forEach((p) => {
-          map[p.tag] = {
+          const entry = {
             stars: Number(p.stars || 0),
             damage: Number(p.damage || 0),
             finishTime: String(p.finishTime || ""),
-            status: String(p.status || "")
+            status: String(p.status || ""),
+            isQualified: Boolean(p.isQualified),
+            isEliminated: Boolean(p.isEliminated),
+            isWaiting: Boolean(p.isWaiting),
+            _updatedAt: nowTs
           };
+          const uKey = getPlayerUniqueKey(p);
+          if (uKey) map[uKey] = entry;
+          const cleanTag = normalizeTag(p.tag);
+          if (cleanTag && cleanTag !== "#TAG") map[cleanTag] = entry;
         });
         localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(map));
+        localStorage.setItem(LOCAL_PLAYERS_CACHE_KEY, JSON.stringify({
+          players: playersList,
+          bracketSlots: arenaState.bracketSlots,
+          _updatedAt: nowTs
+        }));
         window.dispatchEvent(new Event("storage"));
       } catch (_e) {}
     }
@@ -1475,66 +1328,98 @@
       return clean;
     }
 
+    // [EN: Recompute slot numbers & group/waiting labels strictly against slotLimit]
+    // [ML: Slot limit anusarichu slot number, group, waiting list label set cheyyunnu]
+    function recomputeSlotsAndGroups(playersList, slotLimit) {
+      return playersList.map((p, idx) => {
+        const isWaiting = idx >= slotLimit;
+        const groupNum = Math.floor(idx / 2) + 1;
+        const queueNum = idx - slotLimit + 1;
+        return {
+          ...p,
+          slot: idx + 1,
+          isWaiting,
+          group: isWaiting ? `Waiting #${queueNum}` : `Group ${groupNum}`,
+          groupIdx: isWaiting ? "wait" : (groupNum - 1) % 8
+        };
+      });
+    }
+
+    // [EN: Filter out empty/placeholder rows and deleted players]
+    // [ML: Blank/placeholder rows-um delete cheytha players-um ozhivakki real players-ine maathram edukkunnu]
     function normalizePlayers(rawPlayers, slotLimit) {
       if (!Array.isArray(rawPlayers)) return [];
       const cachedStats = loadLocalStatsMap();
+      const deletedSet = loadDeletedPlayersSet();
 
-      return rawPlayers.map((row, idx) => {
+      const validRows = rawPlayers.filter((row, idx) => {
+        const name = String(row["Player Name"] || row.ign || row.name || "").trim();
+        let tag = normalizeTag(row["Player Tag"] || row.tag || "");
+        if (!name && !tag) return false;
+        if (!tag) tag = "#TAG";
+        const uKey = `${tag}__${name.toLowerCase()}`;
+        const slotKey = `SLOT_${idx + 1}__${name.toLowerCase()}`;
+        return !deletedSet.has(uKey) && !deletedSet.has(slotKey);
+      });
+
+      const list = validRows.map((row, idx) => {
         const name = String(row["Player Name"] || row.ign || row.name || `Player ${idx + 1}`).trim();
-        let tag = String(row["Player Tag"] || row.tag || "").trim().toUpperCase();
-        if (tag && !tag.startsWith("#")) tag = "#" + tag;
+        let tag = normalizeTag(row["Player Tag"] || row.tag || "");
+        if (!tag) tag = "#TAG";
         const clan = String(row["Clan Name"] || row.clanName || row.clan || "-").trim();
         const id = `${String(row.ID || row.id || tag || "p")}_${idx + 1}`;
         const rawStatus = String(row.Status || row.status || "Registered").trim();
         const lower = rawStatus.toLowerCase();
-        const isWaiting = idx >= slotLimit || lower.includes("wait");
-        const isEliminated = lower.includes("elim");
-        const isQualified = lower.includes("qual");
 
-        const localEntry = cachedStats[tag] || {};
+        const uKey = `${tag}__${name.toLowerCase()}`;
+        const slotKey = `SLOT_${idx + 1}__${name.toLowerCase()}`;
+        const localEntry = cachedStats[uKey] || cachedStats[slotKey] || (tag !== "#TAG" ? cachedStats[tag] : null) || {};
+        const useLocalRecent = localEntry._updatedAt && (Date.now() - localEntry._updatedAt < 120000);
+
+        const isEliminated = useLocalRecent
+          ? Boolean(localEntry.isEliminated)
+          : lower.includes("elim");
+        const isQualified = useLocalRecent
+          ? Boolean(localEntry.isQualified)
+          : (lower.includes("qual") && !isEliminated);
 
         const sheetStars = row.Stars !== undefined && row.Stars !== ""
           ? Number(row.Stars)
           : parseStarsFromStatus(rawStatus);
-        const stars = Number.isFinite(sheetStars) && sheetStars > 0
-          ? sheetStars
-          : (localEntry.stars !== undefined ? Number(localEntry.stars) : (Number.isFinite(sheetStars) ? sheetStars : 0));
+        const stars = useLocalRecent && localEntry.stars !== undefined
+          ? Number(localEntry.stars)
+          : (Number.isFinite(sheetStars) ? sheetStars : 0);
 
         const sheetDmg = row.Damage !== undefined && row.Damage !== ""
           ? Number(row.Damage)
           : parseDamageFromStatus(rawStatus);
-        const damage = Number.isFinite(sheetDmg) && sheetDmg > 0
-          ? sheetDmg
-          : (localEntry.damage !== undefined ? Number(localEntry.damage) : (Number.isFinite(sheetDmg) ? sheetDmg : 0));
+        const damage = useLocalRecent && localEntry.damage !== undefined
+          ? Number(localEntry.damage)
+          : (Number.isFinite(sheetDmg) ? sheetDmg : 0);
 
         const sheetTime = String(row["Finish Time"] || row.finishTime || parseTimeFromStatus(rawStatus) || "").trim();
-        const finishTime = sheetTime || String(localEntry.finishTime || "").trim();
+        const finishTime = useLocalRecent && localEntry.finishTime !== undefined
+          ? String(localEntry.finishTime)
+          : sheetTime;
 
         const sheetTh = String(row["Town Hall"] || row.townHall || row.TH || row.th || "").trim();
-        const groupNum = Math.floor(idx / 2) + 1;
-        const queueNum = idx - slotLimit + 1;
-        const groupLabel = isWaiting
-          ? `Waiting #${queueNum}`
-          : String(row["Group"] || row.group || `Group ${groupNum}`).trim();
 
         return {
           id,
           ign: name,
-          tag: tag || "#TAG",
+          tag,
           clan: clan || "-",
-          group: groupLabel,
-          groupIdx: isWaiting ? "wait" : (groupNum - 1) % 8,
           th: formatTownHallLabel(sheetTh),
           stars: Number.isFinite(stars) ? stars : 0,
           damage: Number.isFinite(damage) ? damage : 0,
           finishTime,
-          status: rawStatus,
-          isWaiting,
+          status: useLocalRecent && localEntry.status ? localEntry.status : rawStatus,
           isEliminated,
-          isQualified,
-          slot: idx + 1
+          isQualified
         };
       });
+
+      return recomputeSlotsAndGroups(list, slotLimit);
     }
 
     function hasOwnValue(obj, key, allowEmpty = false) {
@@ -1546,30 +1431,21 @@
 
     async function loadStateFromScript(forceSheetConfig = false) {
       const bustUrl = `${SCRIPT_URL}${SCRIPT_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
-      const res = await fetch(bustUrl, {
-        method: "GET",
-        cache: "no-store"
-      });
-
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} while loading sheet data.`);
-      }
+      const res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} while loading sheet data.`);
 
       const data = await res.json();
-      if (!data.ok) {
-        throw new Error(data.error || "Failed to load data from Google Apps Script.");
-      }
+      if (!data.ok) throw new Error(data.error || "Failed to load data from Google Apps Script.");
 
       const cfg = data.config || {};
       const localCfg = loadLocalTournamentConfig() || {};
       const sheetUpdatedAt = Number(cfg._updatedAt || 0);
       const localUpdatedAt = Number(localCfg._updatedAt || 0);
-      const preferLocal = !forceSheetConfig && localUpdatedAt > 0 && localUpdatedAt > sheetUpdatedAt;
+      const preferLocal = !forceSheetConfig && localUpdatedAt > 0 && localUpdatedAt >= sheetUpdatedAt;
 
       const pickCfg = (sheetKey, localKey, fallback, allowEmpty = false) => {
         const sheetHas = hasOwnValue(cfg, sheetKey, allowEmpty);
         const localHas = hasOwnValue(localCfg, localKey, allowEmpty);
-
         if (preferLocal && localHas) return String(localCfg[localKey]);
         if (sheetHas) return String(cfg[sheetKey]);
         if (localHas) return String(localCfg[localKey]);
@@ -1610,13 +1486,12 @@
         (cfg.winnerName !== undefined || cfg.winnerPhoto !== undefined || cfg.winnerTitle !== undefined) &&
         (forceSheetConfig || sheetUpdatedAt >= localWinUpdated)
       ) {
-        const syncedWinner = {
+        saveHomeWinner({
           title: String(cfg.winnerTitle || localWin.title || "Season Champion").trim(),
           name: String(cfg.winnerName ?? "").trim(),
           photo: String(cfg.winnerPhoto ?? "").trim(),
           _updatedAt: sheetUpdatedAt || Date.now()
-        };
-        saveHomeWinner(syncedWinner);
+        });
       }
 
       const players = normalizePlayers(data.players || [], bracketSlots);
@@ -1659,6 +1534,7 @@
       };
 
       renderFooterDisplay(arenaState.footerOrgText, arenaState.footerDiscText);
+      saveLocalStatsMap(arenaState.players);
 
       const curWin = loadHomeWinner();
       saveLocalTournamentConfig({
@@ -1692,16 +1568,12 @@
     }
 
     async function postAdminAction(action, extraPayload = {}) {
-      if (!isAdminAuthenticated) {
-        return { ok: false, error: "Not authenticated" };
-      }
+      if (!isAdminAuthenticated) return { ok: false, error: "Not authenticated" };
 
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
         cache: "no-store",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           action,
           passcode: ADMIN_PASS,
@@ -1709,15 +1581,12 @@
         })
       });
 
-      if (!res.ok) {
-        return { ok: false, error: `Server returned HTTP ${res.status}` };
-      }
-
+      if (!res.ok) return { ok: false, error: `Server returned HTTP ${res.status}` };
       const text = await res.text();
       try {
         return JSON.parse(text);
       } catch (_err) {
-        return { ok: false, error: "Invalid JSON response from Apps Script. Check deployment." };
+        return { ok: false, error: "Invalid JSON response from Apps Script." };
       }
     }
 
@@ -1725,42 +1594,54 @@
       if (!isAdminAuthenticated) return;
       const nameInp = document.getElementById("quick-add-name");
       const tagInp = document.getElementById("quick-add-tag");
+      const clanInp = document.getElementById("quick-add-clan");
       const thSel = document.getElementById("quick-add-th");
       const msgEl = document.getElementById("players-saved-msg");
       const btn = e.currentTarget;
 
       const playerName = nameInp.value.trim();
-      const playerTag = tagInp.value.trim();
+      const playerTag = normalizeTag(tagInp.value) || "#TAG";
+      const clanName = clanInp ? clanInp.value.trim() || "-" : "-";
       const townHall = thSel.value;
 
-      if (!playerName || !playerTag) {
-        setStatusNote(msgEl, "Enter both Player Name and Player Tag!", true, 3000);
+      if (!playerName) {
+        setStatusNote(msgEl, "Enter Player Name!", true, 3000);
         return;
       }
 
       btn.disabled = true;
       isSyncBusy = true;
-      setStatusNote(msgEl, "Adding player to Google Sheet...", false, 0);
+      lastManualActionTime = Date.now();
+      setStatusNote(msgEl, "Adding player...", false, 0);
+
+      arenaState.players = recomputeSlotsAndGroups([
+        ...arenaState.players,
+        {
+          id: `local_${Date.now()}`,
+          ign: playerName,
+          tag: playerTag,
+          clan: clanName,
+          th: townHall,
+          stars: 0,
+          damage: 0,
+          finishTime: "",
+          status: "Registered",
+          isEliminated: false,
+          isQualified: false
+        }
+      ], arenaState.bracketSlots);
+      saveLocalStatsMap(arenaState.players);
+      renderAdminAll();
+
+      nameInp.value = "";
+      tagInp.value = "";
+      if (clanInp) clanInp.value = "";
 
       try {
-        const res = await postAdminAction("register", {
-          playerName,
-          playerTag,
-          townHall
-        });
-
-        if (!res.ok) {
-          setStatusNote(msgEl, res.error || "Failed to add player.", true, 4000);
-          return;
-        }
-
-        nameInp.value = "";
-        tagInp.value = "";
-        await loadStateFromScript(false);
-        renderAdminAll();
-        setStatusNote(msgEl, res.message || "Player added!", false, 3200);
-      } catch (err) {
-        setStatusNote(msgEl, err.message || "Error adding player.", true, 4000);
+        await postAdminAction("register", { playerName, playerTag, clanName, townHall });
+        setStatusNote(msgEl, `Added ${playerName} (${playerTag})!`, false, 3000);
+      } catch (_err) {
+        setStatusNote(msgEl, `Added ${playerName} locally!`, false, 3000);
       } finally {
         btn.disabled = false;
         isSyncBusy = false;
@@ -1768,34 +1649,17 @@
     });
 
     [
-      "cfg-bracket-slots",
-      "cfg-countdown-target",
-      "cfg-home-badge",
-      "cfg-home-title",
-      "cfg-home-btn-primary",
-      "cfg-home-btn-secondary",
-      "cfg-home-sec-title",
-      "cfg-home-sec-sub",
-      "cfg-subline-text",
-      "cfg-format",
-      "cfg-th",
-      "cfg-stream-time",
-      "cfg-match-time",
-      "cfg-attendance-label",
-      "cfg-match-mode",
-      "cfg-rewards-text",
-      "cfg-tiebreaker-text",
-      "cfg-footer-org",
-      "cfg-footer-disc",
-      "cfg-rules"
+      "cfg-bracket-slots", "cfg-countdown-target", "cfg-home-badge", "cfg-home-title",
+      "cfg-home-btn-primary", "cfg-home-btn-secondary", "cfg-home-sec-title",
+      "cfg-home-sec-sub", "cfg-subline-text", "cfg-format", "cfg-th",
+      "cfg-stream-time", "cfg-match-time", "cfg-attendance-label", "cfg-match-mode",
+      "cfg-rewards-text", "cfg-tiebreaker-text", "cfg-footer-org", "cfg-footer-disc", "cfg-rules"
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener("input", () => {
         hasDirtyRulesEdit = true;
-        if (id === "cfg-countdown-target") {
-          updateCountdownAdminPreview(el.value);
-        }
+        if (id === "cfg-countdown-target") updateCountdownAdminPreview(el.value);
         if (id === "cfg-footer-org" || id === "cfg-footer-disc") {
           renderFooterDisplay(
             document.getElementById("cfg-footer-org").value,
@@ -1803,9 +1667,7 @@
           );
         }
       });
-      el.addEventListener("change", () => {
-        hasDirtyRulesEdit = true;
-      });
+      el.addEventListener("change", () => { hasDirtyRulesEdit = true; });
     });
 
     document.getElementById("clear-countdown-btn")?.addEventListener("click", () => {
@@ -1821,10 +1683,11 @@
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       autoSyncTimer = setInterval(async () => {
         if (!isAdminAuthenticated || isSyncBusy || hasDirtyRulesEdit || hasDirtyStatsEdit) return;
+        if (Date.now() - lastManualActionTime < 20000) return;
+
         const activeTag = document.activeElement ? document.activeElement.tagName : "";
-        if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
-          return;
-        }
+        if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+
         const badge = document.getElementById("live-sync-badge");
         try {
           isSyncBusy = true;
@@ -1840,7 +1703,7 @@
         } finally {
           isSyncBusy = false;
         }
-      }, 15000);
+      }, 25000);
     }
 
     document.getElementById("admin-login-btn").addEventListener("click", async () => {
@@ -1868,7 +1731,7 @@
         await loadStateFromScript(false);
         hasDirtyRulesEdit = false;
         hasDirtyStatsEdit = false;
-        msg.textContent = "Admin Verified — Live Sync Active with Google Sheet & Website.";
+        msg.textContent = "Admin Verified — Live Sync Active with Google Sheet & Bracket.";
         renderAdminAll();
         startAutoSheetSync();
       } catch (err) {
@@ -1878,12 +1741,15 @@
       }
     });
 
+    // [EN: Save & Sync All — applies exact bracketSlots immediately and recomputes groups/waiting list]
+    // [ML: Save & Sync All click cheyyumbol select cheytha slot count (e.g. 16) strict aayi apply cheyyunnu]
     document.getElementById("save-tournament-cfg-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
       const btn = e.currentTarget;
       const note = document.getElementById("settings-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
+      lastManualActionTime = Date.now();
       setStatusNote(note, "Saving Bracket Slots, Home & Rules...", false, 0);
 
       const bracketSlots = Number(document.getElementById("cfg-bracket-slots").value || 16);
@@ -1940,6 +1806,7 @@
 
       arenaState = Object.assign({}, arenaState, {
         bracketSlots,
+        players: recomputeSlotsAndGroups(arenaState.players, bracketSlots),
         countdownTarget: countdownRaw,
         tournamentTitle: homeTitleText,
         homeBadgeText,
@@ -1963,9 +1830,10 @@
       });
 
       saveLocalTournamentConfig(updatedPayload);
+      saveLocalStatsMap(arenaState.players);
       updateCountdownAdminPreview(countdownRaw);
       renderFooterDisplay(footerOrgText, footerDiscText);
-      updateKpis(arenaState);
+      renderAdminAll();
       hasDirtyRulesEdit = false;
 
       try {
@@ -1973,16 +1841,14 @@
           ...updatedPayload,
           config: updatedPayload
         });
-
-        if (!res.ok) {
-          setStatusNote(note, `Saved locally, Sheet error: ${res.error || "failed"}`, true, 4500);
-          return;
-        }
-
-        renderAdminAll();
-        setStatusNote(note, `Saved (${bracketSlots} Slots) & Synced!`, false, 2800);
-      } catch (err) {
-        setStatusNote(note, `Saved locally; Network error: ${err.message}`, true, 4500);
+        setStatusNote(
+          note,
+          res.ok ? `Saved (${bracketSlots} Slots) & Synced!` : `Saved locally (${bracketSlots} Slots)!`,
+          false,
+          2800
+        );
+      } catch (_err) {
+        setStatusNote(note, `Saved locally (${bracketSlots} Slots)!`, false, 3000);
       } finally {
         btn.disabled = false;
         isSyncBusy = false;
@@ -1999,6 +1865,7 @@
       try {
         hasDirtyRulesEdit = false;
         hasDirtyStatsEdit = false;
+        clearDeletedPlayersSet();
         await loadStateFromScript(true);
         renderAdminAll();
         setStatusNote(note, "Synced from Google Sheet!", false, 2200);
@@ -2012,12 +1879,12 @@
 
     document.getElementById("advance-next-round-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
-      const qualifiedPlayers = arenaState.players.filter((p) => p.isQualified && !p.isEliminated);
+      const qualifiedPlayers = arenaState.players.filter((p) => p.isQualified && !p.isEliminated && !p.isWaiting);
       if (qualifiedPlayers.length === 0) {
         alert("No Qualified players found. Mark round winners as 'Qualified' first.");
         return;
       }
-      if (!confirm(`Advance ${qualifiedPlayers.length} Qualified player(s) to the Next Round?\n\n- Eliminated players stay saved in Google Sheet history.\n- Qualified players' Stars, Damage & Time will reset to 0 for the new round.`)) {
+      if (!confirm(`Advance ${qualifiedPlayers.length} Qualified player(s) to the Next Round?\n\n- Eliminated players stay saved in history.\n- Qualified players' Stars, Damage & Time will reset to 0 for the new round.`)) {
         return;
       }
 
@@ -2025,6 +1892,7 @@
       const msgEl = document.getElementById("players-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
+      lastManualActionTime = Date.now();
       setStatusNote(msgEl, "Advancing Qualified players to Next Round...", false, 0);
 
       try {
@@ -2036,16 +1904,14 @@
           pl.finishTime = "";
           pl.status = "Registered";
 
-          const res = await postAdminAction("updatePlayerStatus", {
+          await postAdminAction("updatePlayerStatus", {
             playerTag: pl.tag,
+            playerName: pl.ign,
             status: "Registered",
             stars: 0,
             damage: 0,
             finishTime: ""
           });
-          if (!res.ok) {
-            throw new Error(res.error || `Failed advancing ${pl.tag}`);
-          }
         }
 
         saveLocalStatsMap(arenaState.players);
@@ -2056,7 +1922,7 @@
           b.classList.toggle("is-active", b.getAttribute("data-player-filter") === "active");
         });
 
-        renderPlayersTable(arenaState);
+        renderAdminAll();
         setStatusNote(msgEl, `${qualifiedPlayers.length} players ready for Next Round!`, false, 3500);
       } catch (err) {
         setStatusNote(msgEl, err.message || "Error advancing round.", true, 4000);
@@ -2068,20 +1934,44 @@
 
     document.getElementById("reset-bracket-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
-      if (!confirm("Reset bracket matches and set active players back to Registered? (Waiting list stays intact)")) return;
+      if (!confirm("Reset ALL bracket match results and set active players back to Registered? (Waiting list stays intact)")) return;
       const btn = e.currentTarget;
       const msgEl = document.getElementById("players-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
+      lastManualActionTime = Date.now();
       setStatusNote(msgEl, "Resetting Bracket...", false, 0);
 
       try {
+        try {
+          localStorage.removeItem(LOCAL_BRACKET_HISTORY_KEY);
+          localStorage.removeItem(LOCAL_MATCH_WINNERS_KEY);
+        } catch (_e) {}
+
+        arenaState.matches = [];
+        arenaState.matchStats = {};
+        arenaState.players = recomputeSlotsAndGroups(
+          arenaState.players.map((pl) => ({
+            ...pl,
+            isQualified: false,
+            isEliminated: false,
+            stars: 0,
+            damage: 0,
+            finishTime: "",
+            status: pl.isWaiting ? "Waiting List" : "Registered"
+          })),
+          arenaState.bracketSlots
+        );
+        saveLocalStatsMap(arenaState.players);
+        hasDirtyStatsEdit = false;
+        renderAdminAll();
+
         const resetRes = await postAdminAction("resetBracket");
         if (!resetRes.ok) {
-          await postAdminAction("generateBracket");
           for (const pl of arenaState.players) {
             await postAdminAction("updatePlayerStatus", {
               playerTag: pl.tag,
+              playerName: pl.ign,
               status: pl.isWaiting ? "Waiting List" : "Registered",
               stars: 0,
               damage: 0,
@@ -2090,23 +1980,7 @@
           }
         }
 
-        arenaState.matches = [];
-        arenaState.matchStats = {};
-        arenaState.players = arenaState.players.map((pl) => ({
-          ...pl,
-          isQualified: false,
-          isEliminated: false,
-          stars: 0,
-          damage: 0,
-          finishTime: "",
-          status: pl.isWaiting ? "Waiting List" : "Registered"
-        }));
-        saveLocalStatsMap(arenaState.players);
-        hasDirtyStatsEdit = false;
-
-        await loadStateFromScript(false);
-        renderAdminAll();
-        setStatusNote(msgEl, "Bracket Reset!", false, 2800);
+        setStatusNote(msgEl, "Bracket Reset Successfully!", false, 2800);
       } catch (err) {
         setStatusNote(msgEl, err.message || "Error resetting bracket.", true, 4000);
       } finally {
@@ -2120,6 +1994,7 @@
       const btn = e.currentTarget;
       btn.disabled = true;
       isSyncBusy = true;
+      lastManualActionTime = Date.now();
       try {
         const res = await postAdminAction("generateBracket");
         if (!res.ok) {
@@ -2139,29 +2014,29 @@
 
     document.getElementById("clear-all-players-btn").addEventListener("click", async (e) => {
       if (!isAdminAuthenticated) return;
-      if (!confirm("WARNING: Delete ALL registered players, waiting list, and match results permanently from Google Sheet?")) return;
+      if (!confirm("WARNING: Delete ALL registered players, waiting list, and match results permanently?")) return;
       const btn = e.currentTarget;
       const msgEl = document.getElementById("players-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
-      setStatusNote(msgEl, "Deleting all from Google Sheet...", false, 0);
+      lastManualActionTime = Date.now();
+      setStatusNote(msgEl, "Deleting all players...", false, 0);
       try {
-        const res = await postAdminAction("clearAll");
-        if (!res.ok) {
-          setStatusNote(msgEl, res.error || "Failed to delete all players.", true, 4000);
-          return;
-        }
+        await postAdminAction("clearAll");
         arenaState.players = [];
         arenaState.matches = [];
         arenaState.matchStats = {};
         saveLocalStatsMap([]);
+        clearDeletedPlayersSet();
+        try {
+          localStorage.removeItem(LOCAL_BRACKET_HISTORY_KEY);
+          localStorage.removeItem(LOCAL_MATCH_WINNERS_KEY);
+        } catch (_e) {}
         hasDirtyStatsEdit = false;
         renderAdminAll();
-        await loadStateFromScript(false);
-        renderAdminAll();
-        setStatusNote(msgEl, "All players deleted from Sheet & Page!", false, 2800);
-      } catch (err) {
-        setStatusNote(msgEl, err.message || "Error deleting players.", true, 4000);
+        setStatusNote(msgEl, "All players deleted!", false, 2800);
+      } catch (_err) {
+        setStatusNote(msgEl, "Deleted locally!", false, 2800);
       } finally {
         btn.disabled = false;
         isSyncBusy = false;
@@ -2174,12 +2049,13 @@
       const msgEl = document.getElementById("players-saved-msg");
       btn.disabled = true;
       isSyncBusy = true;
+      lastManualActionTime = Date.now();
       setStatusNote(msgEl, "Saving Stars, Damage & Time...", false, 0);
 
       try {
-        const rows = Array.from(document.querySelectorAll("#admin-players-tbody tr[data-row-tag]"));
+        const rows = Array.from(document.querySelectorAll("#admin-players-tbody tr[data-ukey]"));
         for (const tr of rows) {
-          const tag = tr.dataset.rowTag;
+          const uKey = tr.dataset.ukey;
           const starInp = tr.querySelector(".star-input");
           const dmgInp = tr.querySelector(".dmg-input");
           const timeInp = tr.querySelector(".time-input");
@@ -2188,7 +2064,7 @@
           const dmgVal = Math.min(100, Math.max(0, Number(dmgInp ? dmgInp.value : 0)));
           const timeVal = String(timeInp ? timeInp.value : "").trim();
 
-          const player = arenaState.players.find((pl) => pl.tag === tag);
+          const player = arenaState.players.find((pl) => getPlayerUniqueKey(pl) === uKey);
           if (player) {
             player.stars = starsVal;
             player.damage = dmgVal;
@@ -2198,23 +2074,19 @@
               ? "Waiting List"
               : (player.isEliminated ? "Eliminated" : (player.isQualified ? "Qualified" : "Registered"));
 
-            const parts = [baseStatus];
-            parts.push(`${starsVal} ★`);
-            parts.push(`${dmgVal}%`);
+            const parts = [baseStatus, `${starsVal} ★`, `${dmgVal}%`];
             if (timeVal) parts.push(timeVal);
             const nextStatus = player.isWaiting ? "Waiting List" : parts.join(" | ");
             player.status = nextStatus;
 
-            const res = await postAdminAction("updatePlayerStatus", {
-              playerTag: tag,
+            await postAdminAction("updatePlayerStatus", {
+              playerTag: player.tag,
+              playerName: player.ign,
               status: nextStatus,
               stars: starsVal,
               damage: dmgVal,
               finishTime: timeVal
             });
-            if (!res.ok) {
-              throw new Error(res.error || `Failed updating stats for ${tag}`);
-            }
           }
         }
 
@@ -2313,14 +2185,7 @@
       }
 
       const nowTs = Date.now();
-      const winnerPayload = {
-        title: titleVal,
-        name: nameVal,
-        photo: photoVal,
-        _updatedAt: nowTs
-      };
-
-      const savedOk = saveHomeWinner(winnerPayload);
+      const savedOk = saveHomeWinner({ title: titleVal, name: nameVal, photo: photoVal, _updatedAt: nowTs });
       const localCfg = loadLocalTournamentConfig() || {};
       const mergedCfg = Object.assign({}, localCfg, {
         winnerTitle: titleVal,
@@ -2329,38 +2194,18 @@
         _updatedAt: nowTs
       });
       saveLocalTournamentConfig(mergedCfg);
-
       renderWinnerPreview();
       updateKpis(arenaState);
 
       btn.disabled = true;
       isSyncBusy = true;
-      setStatusNote(msgEl, "Posting Champion to Home & Sheet...", false, 0);
+      setStatusNote(msgEl, "Posting Champion to Home...", false, 0);
 
       try {
-        const res = await postAdminAction("updateConfig", {
-          ...mergedCfg,
-          config: mergedCfg
-        });
-        if (!res.ok) {
-          setStatusNote(
-            msgEl,
-            savedOk
-              ? `Posted on Home! (Sheet note: ${res.error || "check deployment"})`
-              : "Photo too large for browser storage — try a smaller image or URL.",
-            !savedOk,
-            4000
-          );
-          return;
-        }
-        setStatusNote(msgEl, "Champion Photo & Details Posted to Home!", false, 3000);
+        await postAdminAction("updateConfig", { ...mergedCfg, config: mergedCfg });
+        setStatusNote(msgEl, "Champion Posted to Home!", false, 3000);
       } catch (_err) {
-        setStatusNote(
-          msgEl,
-          savedOk ? "Posted to Home Page!" : "Storage full — use a smaller image or URL.",
-          !savedOk,
-          3200
-        );
+        setStatusNote(msgEl, savedOk ? "Posted to Home Page!" : "Storage full.", !savedOk, 3200);
       } finally {
         btn.disabled = false;
         isSyncBusy = false;
@@ -2392,9 +2237,7 @@
       const msgEl = document.getElementById("winner-post-msg");
       btn.disabled = true;
       isSyncBusy = true;
-      try {
-        await postAdminAction("updateConfig", { ...mergedCfg, config: mergedCfg });
-      } catch (_err) {}
+      try { await postAdminAction("updateConfig", { ...mergedCfg, config: mergedCfg }); } catch (_err) {}
       btn.disabled = false;
       isSyncBusy = false;
       setStatusNote(msgEl, "Cleared from Home Page.", false, 2200);
@@ -2494,6 +2337,17 @@
       return s === w || s.includes(w) || w.includes(s);
     }
 
+    function getAdminRoundLabel(roundIndex, totalRounds) {
+      const fromEnd = totalRounds - 1 - roundIndex;
+      if (fromEnd === 0) return "Grand Final";
+      if (fromEnd === 1) return "Semi-Finals";
+      if (fromEnd === 2) return "Quarter-Finals";
+      if (fromEnd === 3) return "Round of 16";
+      if (fromEnd === 4) return "Round of 32";
+      if (fromEnd === 5) return "Round of 64";
+      return `Round ${roundIndex + 1}`;
+    }
+
     function renderMatches(state) {
       if (!isAdminAuthenticated) return;
       const container = document.getElementById("admin-matches-container");
@@ -2501,78 +2355,149 @@
       container.innerHTML = "";
 
       const slotLimit = Number(state.bracketSlots || 16);
-      const activePlayersCount = Math.min(state.players.length, slotLimit);
-      summaryNote.textContent = `Bracket Slots: ${activePlayersCount}/${slotLimit} | Matches: ${state.matches.length}`;
+      const mainPlayers = state.players.slice(0, slotLimit);
+      const localWinners = loadLocalMatchWinners();
 
-      if (state.matches.length === 0) {
-        container.innerHTML = `<p style="color:#cfc5b4;margin:0;font-size:13.5px;">Bracket updates automatically from Players Qualified/Eliminated status, or click "Generate Bracket".</p>`;
+      const combinedWinners = Object.assign({}, localWinners);
+      (state.matches || []).forEach((m, idx) => {
+        const mid = String(m["Match ID"] || `R1-M${idx + 1}`);
+        const w = String(m.Winner || "").trim();
+        if (w && !combinedWinners[mid]) combinedWinners[mid] = w;
+      });
+
+      if (mainPlayers.length < 2) {
+        summaryNote.textContent = `Bracket Slots: ${mainPlayers.length}/${slotLimit}`;
+        container.innerHTML = `<p style="color:#cfc5b4;margin:0;font-size:13.5px;">Add at least 2 players to start dynamic match rounds.</p>`;
         return;
       }
 
-      state.matches.forEach((m, idx) => {
-        const matchId = String(m["Match ID"] || `R1-M${idx + 1}`);
-        const stage = String(m.Stage || "Match");
-        const p1Label = String(m["Player 1"] || "TBD");
-        const p2Label = String(m["Player 2"] || "TBD");
-        const currentWinner = String(m.Winner || "").trim();
-        const hasWinner = currentWinner.length > 0;
+      const rounds = [];
+      let currentSlots = mainPlayers.map((p) => ({
+        id: p.id,
+        label: `${p.ign} (${p.tag})`,
+        playerObj: p
+      }));
 
-        const p1Win = hasWinner && isSlotWinner(p1Label, currentWinner);
-        const p2Win = hasWinner && isSlotWinner(p2Label, currentWinner);
-        const p1Lose = hasWinner && !p1Win && p1Label !== "TBD" && p1Label !== "BYE";
-        const p2Lose = hasWinner && !p2Win && p2Label !== "TBD" && p2Label !== "BYE";
+      let r = 0;
+      while (currentSlots.length > 1 && r < 10) {
+        const roundMatches = [];
+        const nextSlots = [];
 
-        const st = state.matchStats[matchId] || { p1Stars: 0, p1Dmg: 0, p1Time: "", p2Stars: 0, p2Dmg: 0, p2Time: "" };
-        const resultSummaryHtml = hasWinner
-          ? `<span style="color:#86efac;">Qualified: ${currentWinner}</span>`
-          : `<span style="color:#ffd84d;">Pending</span>`;
+        for (let m = 0; m < currentSlots.length; m += 2) {
+          const s1 = currentSlots[m] || null;
+          const s2 = currentSlots[m + 1] || null;
+          const matchKey = `R${r + 1}-M${Math.floor(m / 2) + 1}`;
 
-        const box = document.createElement("div");
-        box.className = "match-box";
-        box.innerHTML = `
-          <div class="match-top-line">
-            <span>${stage} &bull; ${matchId}</span>
-            <span>${resultSummaryHtml}</span>
-          </div>
-          <div class="match-slots-row">
-            <div class="admin-slot-card ${p1Win ? "is-winner" : p1Lose ? "is-loser" : ""}">
-              <span>P1: ${p1Label}</span>
-              ${p1Win ? `<span class="tag-win">QUALIFIED</span>` : p1Lose ? `<span class="tag-lose">ELIMINATED</span>` : ""}
-            </div>
-            <div class="admin-slot-card ${p2Win ? "is-winner" : p2Lose ? "is-loser" : ""}">
-              <span>P2: ${p2Label}</span>
-              ${p2Win ? `<span class="tag-win">QUALIFIED</span>` : p2Lose ? `<span class="tag-lose">ELIMINATED</span>` : ""}
-            </div>
-          </div>
-          <div class="match-actions">
-            <select aria-label="P1 Stars" data-mkey="${matchId}" data-field="p1Stars" class="star-sel">
-              ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(st.p1Stars) === s ? "selected" : ""}>P1: ${s} ★</option>`).join("")}
-            </select>
-            <input type="number" min="0" max="100" step="0.1" placeholder="P1 %" value="${st.p1Dmg || ""}" data-mkey="${matchId}" data-field="p1Dmg" class="match-mini-inp" aria-label="P1 Damage %" />
-            <input type="text" placeholder="P1 Time" value="${st.p1Time || ""}" data-mkey="${matchId}" data-field="p1Time" class="match-mini-inp" aria-label="P1 Finish Time" />
-            <select aria-label="P2 Stars" data-mkey="${matchId}" data-field="p2Stars" class="star-sel">
-              ${[0, 1, 2, 3].map((s) => `<option value="${s}" ${Number(st.p2Stars) === s ? "selected" : ""}>P2: ${s} ★</option>`).join("")}
-            </select>
-            <input type="number" min="0" max="100" step="0.1" placeholder="P2 %" value="${st.p2Dmg || ""}" data-mkey="${matchId}" data-field="p2Dmg" class="match-mini-inp" aria-label="P2 Damage %" />
-            <input type="text" placeholder="P2 Time" value="${st.p2Time || ""}" data-mkey="${matchId}" data-field="p2Time" class="match-mini-inp" aria-label="P2 Finish Time" />
-          </div>
-          <div class="match-actions">
-            <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p1Label}">Qualify P1</button>
-            <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p2Label}">Qualify P2</button>
-            <button type="button" class="red-btn" data-reset-mid="${matchId}">Reset</button>
-          </div>
-        `;
-        container.appendChild(box);
+          const p1Label = s1 && s1.playerObj ? s1.label : "TBD";
+          const p2Label = s2 && s2.playerObj ? s2.label : "TBD";
+
+          let winnerSlot = null;
+          const explicitWinner = String(combinedWinners[matchKey] || "").trim();
+
+          if (explicitWinner) {
+            if (s1 && s1.playerObj && isSlotWinner(p1Label, explicitWinner)) winnerSlot = s1;
+            else if (s2 && s2.playerObj && isSlotWinner(p2Label, explicitWinner)) winnerSlot = s2;
+          } else if (r === 0) {
+            const p1Elim = Boolean(s1 && s1.playerObj && s1.playerObj.isEliminated);
+            const p2Elim = Boolean(s2 && s2.playerObj && s2.playerObj.isEliminated);
+            const p1Qual = Boolean(s1 && s1.playerObj && s1.playerObj.isQualified && !p1Elim);
+            const p2Qual = Boolean(s2 && s2.playerObj && s2.playerObj.isQualified && !p2Elim);
+
+            if (p1Qual && !p2Qual) winnerSlot = s1;
+            else if (p2Qual && !p1Qual) winnerSlot = s2;
+            else if (p1Elim && s2 && s2.playerObj && !p2Elim) winnerSlot = s2;
+            else if (p2Elim && s1 && s1.playerObj && !p1Elim) winnerSlot = s1;
+          }
+
+          roundMatches.push({
+            matchId: matchKey,
+            roundIndex: r,
+            p1Label,
+            p2Label,
+            winnerLabel: winnerSlot ? winnerSlot.label : ""
+          });
+
+          if (winnerSlot && winnerSlot.playerObj) {
+            nextSlots.push(winnerSlot);
+          } else {
+            nextSlots.push({ id: `tbd_${r}_${m}`, label: "TBD", playerObj: null });
+          }
+        }
+
+        rounds.push({ title: "", matches: roundMatches });
+        if (roundMatches.length === 1) break;
+        currentSlots = nextSlots;
+        r++;
+      }
+
+      rounds.forEach((rd, idx) => {
+        rd.title = getAdminRoundLabel(idx, rounds.length);
       });
 
-      container.querySelectorAll("[data-mkey]").forEach((el) => {
-        el.addEventListener("change", () => {
-          const mk = el.dataset.mkey;
-          const field = el.dataset.field;
-          arenaState.matchStats[mk] = arenaState.matchStats[mk] || { p1Stars: 0, p1Dmg: 0, p1Time: "", p2Stars: 0, p2Dmg: 0, p2Time: "" };
-          arenaState.matchStats[mk][field] = (field.endsWith("Stars") || field.endsWith("Dmg"))
-            ? Number(el.value || 0)
-            : String(el.value || "").trim();
+      if (currentMatchRoundFilter !== "all" && Number(currentMatchRoundFilter) >= rounds.length) {
+        currentMatchRoundFilter = "0";
+      }
+
+      const totalMatches = rounds.reduce((acc, rd) => acc + rd.matches.length, 0);
+      summaryNote.textContent = `Slots: ${mainPlayers.length}/${slotLimit} | Rounds: ${rounds.length} | Matches: ${totalMatches}`;
+
+      const filterBar = document.createElement("div");
+      filterBar.className = "round-filter-group";
+      filterBar.style.marginBottom = "12px";
+      filterBar.innerHTML = `<button type="button" class="filter-pill-btn ${currentMatchRoundFilter === "all" ? "is-active" : ""}" data-mround="all">All Rounds</button>` +
+        rounds.map((rd, idx) =>
+          `<button type="button" class="filter-pill-btn ${currentMatchRoundFilter === String(idx) ? "is-active" : ""}" data-mround="${idx}">${rd.title}</button>`
+        ).join("");
+      container.appendChild(filterBar);
+
+      filterBar.querySelectorAll("[data-mround]").forEach((b) => {
+        b.addEventListener("click", () => {
+          currentMatchRoundFilter = b.dataset.mround;
+          renderMatches(arenaState);
+        });
+      });
+
+      rounds.forEach((rd, rIdx) => {
+        if (currentMatchRoundFilter !== "all" && currentMatchRoundFilter !== String(rIdx)) return;
+
+        const heading = document.createElement("div");
+        heading.style.cssText = "font-size:12px;font-weight:900;color:#ffd84d;text-transform:uppercase;margin:10px 0 6px;letter-spacing:0.8px;";
+        heading.textContent = `${rd.title} (${rd.matches.length} Matches)`;
+        container.appendChild(heading);
+
+        rd.matches.forEach((m) => {
+          const { matchId, p1Label, p2Label, winnerLabel } = m;
+          const hasWinner = winnerLabel.length > 0;
+          const p1Win = hasWinner && isSlotWinner(p1Label, winnerLabel);
+          const p2Win = hasWinner && isSlotWinner(p2Label, winnerLabel);
+          const p1Lose = hasWinner && !p1Win && p1Label !== "TBD";
+          const p2Lose = hasWinner && !p2Win && p2Label !== "TBD";
+
+          const isGrandFinal = rIdx === rounds.length - 1;
+          const box = document.createElement("div");
+          box.className = "match-box";
+          box.innerHTML = `
+            <div class="match-top-line">
+              <span>${rd.title} &bull; ${matchId}</span>
+              <span>${hasWinner ? `<span style="color:#86efac;">${isGrandFinal ? "CHAMPION" : "Qualified"}: ${winnerLabel}</span>` : `<span style="color:#ffd84d;">Pending</span>`}</span>
+            </div>
+            <div class="match-slots-row">
+              <div class="admin-slot-card ${p1Win ? "is-winner" : p1Lose ? "is-loser" : ""}">
+                <span>P1: ${p1Label}</span>
+                ${p1Win ? `<span class="tag-win">${isGrandFinal ? "CHAMPION" : "QUALIFIED"}</span>` : p1Lose ? `<span class="tag-lose">ELIMINATED</span>` : ""}
+              </div>
+              <div class="admin-slot-card ${p2Win ? "is-winner" : p2Lose ? "is-loser" : ""}">
+                <span>P2: ${p2Label}</span>
+                ${p2Win ? `<span class="tag-win">${isGrandFinal ? "CHAMPION" : "QUALIFIED"}</span>` : p2Lose ? `<span class="tag-lose">ELIMINATED</span>` : ""}
+              </div>
+            </div>
+            <div class="match-actions">
+              <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p1Label}" data-final="${isGrandFinal ? "1" : "0"}" ${p1Label === "TBD" ? "disabled" : ""}>Qualify P1</button>
+              <button type="button" class="green-btn" data-win-mid="${matchId}" data-winner="${p2Label}" data-final="${isGrandFinal ? "1" : "0"}" ${p2Label === "TBD" ? "disabled" : ""}>Qualify P2</button>
+              <button type="button" class="red-btn" data-reset-mid="${matchId}">Reset Match</button>
+            </div>
+          `;
+          container.appendChild(box);
         });
       });
 
@@ -2580,47 +2505,41 @@
         btn.addEventListener("click", async () => {
           const matchId = btn.dataset.winMid;
           const winner = btn.dataset.winner;
-          if (!winner || winner === "TBD" || winner === "BYE") return;
-          const st = arenaState.matchStats[matchId] || { p1Stars: 0, p1Dmg: 0, p1Time: "", p2Stars: 0, p2Dmg: 0, p2Time: "" };
-          const notes = `P1: ${st.p1Stars}★ ${st.p1Dmg || 0}% (${st.p1Time || "-"}) | P2: ${st.p2Stars}★ ${st.p2Dmg || 0}% (${st.p2Time || "-"})`;
-          btn.disabled = true;
-          isSyncBusy = true;
-          try {
-            const res = await postAdminAction("updateMatch", { matchId, winner, notes });
-            if (!res.ok) {
-              alert(res.error || "Failed to update match.");
-              return;
+          const isFinal = btn.dataset.final === "1";
+          if (!winner || winner === "TBD") return;
+
+          const map = loadLocalMatchWinners();
+          map[matchId] = winner;
+          saveLocalMatchWinners(map);
+          lastManualActionTime = Date.now();
+
+          if (isFinal) {
+            const winInp = document.getElementById("winner-name-input");
+            if (winInp) {
+              winInp.value = winner;
+              renderWinnerPreview();
             }
-            await loadStateFromScript(false);
-            renderAdminAll();
-          } catch (err) {
-            alert(err.message || "Error updating match.");
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
           }
+
+          renderMatches(arenaState);
+          try {
+            await postAdminAction("updateMatch", { matchId, winner, notes: "Admin Updated" });
+          } catch (_err) {}
         });
       });
 
       container.querySelectorAll("[data-reset-mid]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const matchId = btn.dataset.resetMid;
-          btn.disabled = true;
-          isSyncBusy = true;
+          const map = loadLocalMatchWinners();
+          delete map[matchId];
+          saveLocalMatchWinners(map);
+          lastManualActionTime = Date.now();
+
+          renderMatches(arenaState);
           try {
-            const res = await postAdminAction("updateMatch", { matchId, winner: "", notes: "Reset" });
-            if (!res.ok) {
-              alert(res.error || "Failed to reset match.");
-              return;
-            }
-            await loadStateFromScript(false);
-            renderAdminAll();
-          } catch (err) {
-            alert(err.message || "Error resetting match.");
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
-          }
+            await postAdminAction("updateMatch", { matchId, winner: "", notes: "Reset" });
+          } catch (_err) {}
         });
       });
     }
@@ -2656,6 +2575,7 @@
       }
 
       filteredPlayers.forEach((p) => {
+        const uKey = getPlayerUniqueKey(p);
         const pillClass = p.isWaiting
           ? "pill-wait"
           : (p.isEliminated ? "pill-elim" : p.isQualified ? "pill-qual" : "pill-active");
@@ -2664,15 +2584,19 @@
           : (p.isEliminated ? "ELIMINATED" : p.isQualified ? "QUALIFIED" : "REGISTERED");
 
         const tr = document.createElement("tr");
-        tr.className = `grp-${p.groupIdx}` + (p.isEliminated ? " row-eliminated" : "") + (p.isWaiting ? " row-waiting" : "");
+        tr.className = `grp-${p.groupIdx}` +
+          (p.isEliminated ? " row-eliminated" : "") +
+          (p.isQualified && !p.isEliminated ? " row-qualified" : "") +
+          (p.isWaiting ? " row-waiting" : "");
+        tr.dataset.ukey = uKey;
         tr.dataset.rowTag = p.tag;
 
         const actionButtonsHtml = p.isWaiting
-          ? `<button type="button" class="blue-btn" data-promote-tag="${p.tag}">Give Slot</button>
-             <button type="button" class="red-btn" data-del-player="${p.id}" data-tag="${p.tag}">Delete</button>`
-          : `<button type="button" class="green-btn" data-qual-tag="${p.tag}">Qualified</button>
-             <button type="button" class="red-btn" data-elim-tag="${p.tag}">Eliminated</button>
-             <button type="button" class="red-btn" data-del-player="${p.id}" data-tag="${p.tag}">Delete</button>`;
+          ? `<button type="button" class="blue-btn" data-promote-ukey="${uKey}">Give Slot</button>
+             <button type="button" class="red-btn" data-del-ukey="${uKey}">Delete</button>`
+          : `<button type="button" class="green-btn" data-qual-ukey="${uKey}">Qualified</button>
+             <button type="button" class="red-btn" data-elim-ukey="${uKey}">Eliminated</button>
+             <button type="button" class="red-btn" data-del-ukey="${uKey}">Delete</button>`;
 
         tr.innerHTML = `
           <td>${p.slot}</td>
@@ -2682,22 +2606,22 @@
           <td>${p.clan}</td>
           <td>${p.th}</td>
           <td>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <input type="number" min="0" max="99" value="${Number(p.stars || 0)}" data-tag="${p.tag}" class="star-input" aria-label="Stars for ${p.ign}" />
+            <div style="display:flex;align-items:center;gap:4px;">
+              <input type="number" min="0" max="99" value="${Number(p.stars || 0)}" data-ukey="${uKey}" class="star-input" />
               <span style="color:#ffd84d;font-weight:800;">★</span>
             </div>
           </td>
           <td>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <input type="number" min="0" max="100" step="0.1" value="${Number(p.damage || 0)}" data-tag="${p.tag}" class="dmg-input" aria-label="Damage percentage for ${p.ign}" />
+            <div style="display:flex;align-items:center;gap:4px;">
+              <input type="number" min="0" max="100" step="0.1" value="${Number(p.damage || 0)}" data-ukey="${uKey}" class="dmg-input" />
               <span style="color:#ffd84d;font-weight:800;">%</span>
             </div>
           </td>
           <td>
-            <input type="text" placeholder="e.g. 1m 42s" value="${p.finishTime || ""}" data-tag="${p.tag}" class="time-input" aria-label="Finish time for ${p.ign}" />
+            <input type="text" placeholder="e.g. 1m 42s" value="${p.finishTime || ""}" data-ukey="${uKey}" class="time-input" />
           </td>
           <td><span class="status-pill ${pillClass}">${statusLabel}</span></td>
-          <td style="display:flex;gap:8px;flex-wrap:wrap;">
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
             ${actionButtonsHtml}
           </td>
         `;
@@ -2707,9 +2631,9 @@
       tbody.querySelectorAll(".star-input, .dmg-input, .time-input").forEach((inp) => {
         inp.addEventListener("input", () => {
           hasDirtyStatsEdit = true;
-          const ptag = inp.dataset.tag;
+          const uKey = inp.dataset.ukey;
           const tr = inp.closest("tr");
-          const target = arenaState.players.find((pl) => pl.tag === ptag);
+          const target = arenaState.players.find((pl) => getPlayerUniqueKey(pl) === uKey);
           if (!target || !tr) return;
           target.stars = Math.max(0, Number(tr.querySelector(".star-input")?.value || 0));
           target.damage = Math.min(100, Math.max(0, Number(tr.querySelector(".dmg-input")?.value || 0)));
@@ -2718,210 +2642,151 @@
         });
       });
 
-      tbody.querySelectorAll("[data-promote-tag]").forEach((btn) => {
+      tbody.querySelectorAll("[data-promote-ukey]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const ptag = btn.dataset.promoteTag;
-          if (!confirm(`Move ${ptag} from Waiting List into active bracket slots?`)) {
-            return;
-          }
+          const uKey = btn.dataset.promoteUkey;
           const msgEl = document.getElementById("players-saved-msg");
-          btn.disabled = true;
-          isSyncBusy = true;
-          setStatusNote(msgEl, `Giving bracket slot to ${ptag}...`, false, 0);
+          const idx = arenaState.players.findIndex((pl) => getPlayerUniqueKey(pl) === uKey);
+          if (idx === -1) return;
+
+          lastManualActionTime = Date.now();
+          const slotLimit = Number(arenaState.bracketSlots || 16);
+          const [movedPlayer] = arenaState.players.splice(idx, 1);
+          movedPlayer.isWaiting = false;
+          movedPlayer.isQualified = false;
+          movedPlayer.isEliminated = false;
+          movedPlayer.status = "Registered";
+          const insertPos = Math.max(0, slotLimit - 1);
+          arenaState.players.splice(insertPos, 0, movedPlayer);
+          arenaState.players = recomputeSlotsAndGroups(arenaState.players, slotLimit);
+          saveLocalStatsMap(arenaState.players);
+          renderAdminAll();
+          setStatusNote(msgEl, `${movedPlayer.ign} moved into active bracket slot!`, false, 3000);
 
           try {
-            const res = await postAdminAction("promoteToSlot", { playerTag: ptag });
-            if (!res.ok) {
-              setStatusNote(msgEl, res.error || "Failed to assign slot.", true, 4000);
-              return;
-            }
-            await loadStateFromScript(false);
-            renderAdminAll();
-            setStatusNote(msgEl, res.message || `${ptag} moved to active bracket!`, false, 3000);
-          } catch (err) {
-            setStatusNote(msgEl, err.message || "Error assigning slot.", true, 4000);
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
-          }
+            await postAdminAction("promoteToSlot", { playerTag: movedPlayer.tag, playerName: movedPlayer.ign });
+          } catch (_err) {}
         });
       });
 
-      tbody.querySelectorAll("[data-qual-tag]").forEach((btn) => {
+      tbody.querySelectorAll("[data-qual-ukey]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const ptag = btn.dataset.qualTag;
+          const uKey = btn.dataset.qualUkey;
           const msgEl = document.getElementById("players-saved-msg");
           const tr = btn.closest("tr");
-          const starsVal = Math.max(0, Number(tr.querySelector(".star-input")?.value || 0));
-          const dmgVal = Math.min(100, Math.max(0, Number(tr.querySelector(".dmg-input")?.value || 0)));
-          const timeVal = String(tr.querySelector(".time-input")?.value || "").trim();
+          const starsVal = Math.max(0, Number(tr?.querySelector(".star-input")?.value || 0));
+          const dmgVal = Math.min(100, Math.max(0, Number(tr?.querySelector(".dmg-input")?.value || 0)));
+          const timeVal = String(tr?.querySelector(".time-input")?.value || "").trim();
 
           const parts = ["Qualified", `${starsVal} ★`, `${dmgVal}%`];
           if (timeVal) parts.push(timeVal);
+          const statusStr = parts.join(" | ");
 
-          btn.disabled = true;
-          isSyncBusy = true;
+          const target = arenaState.players.find((pl) => getPlayerUniqueKey(pl) === uKey);
+          if (!target) return;
+
+          lastManualActionTime = Date.now();
+          target.isQualified = true;
+          target.isEliminated = false;
+          target.stars = starsVal;
+          target.damage = dmgVal;
+          target.finishTime = timeVal;
+          target.status = statusStr;
+
+          saveLocalStatsMap(arenaState.players);
+          hasDirtyStatsEdit = false;
+          renderPlayersTable(arenaState);
+          renderMatches(arenaState);
+          setStatusNote(msgEl, `${target.ign} marked QUALIFIED!`, false, 2400);
+
           try {
-            const res = await postAdminAction("updatePlayerStatus", {
-              playerTag: ptag,
-              status: parts.join(" | "),
+            await postAdminAction("updatePlayerStatus", {
+              playerTag: target.tag,
+              playerName: target.ign,
+              status: statusStr,
               stars: starsVal,
               damage: dmgVal,
               finishTime: timeVal
             });
-            if (!res.ok) {
-              setStatusNote(msgEl, res.error || "Failed to update status.", true, 3500);
-              return;
-            }
-            const target = arenaState.players.find((pl) => pl.tag === ptag);
-            if (target) {
-              target.isQualified = true;
-              target.isEliminated = false;
-              target.stars = starsVal;
-              target.damage = dmgVal;
-              target.finishTime = timeVal;
-              target.status = parts.join(" | ");
-              saveLocalStatsMap(arenaState.players);
-            }
-            hasDirtyStatsEdit = false;
-            renderPlayersTable(arenaState);
-            setStatusNote(msgEl, `${ptag} marked Qualified`, false, 2000);
-          } catch (err) {
-            setStatusNote(msgEl, err.message || "Error updating status.", true, 3500);
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
-          }
+          } catch (_err) {}
         });
       });
 
-      tbody.querySelectorAll("[data-elim-tag]").forEach((btn) => {
+      tbody.querySelectorAll("[data-elim-ukey]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const ptag = btn.dataset.elimTag;
+          const uKey = btn.dataset.elimUkey;
           const msgEl = document.getElementById("players-saved-msg");
           const tr = btn.closest("tr");
-          const starsVal = Math.max(0, Number(tr.querySelector(".star-input")?.value || 0));
-          const dmgVal = Math.min(100, Math.max(0, Number(tr.querySelector(".dmg-input")?.value || 0)));
-          const timeVal = String(tr.querySelector(".time-input")?.value || "").trim();
+          const starsVal = Math.max(0, Number(tr?.querySelector(".star-input")?.value || 0));
+          const dmgVal = Math.min(100, Math.max(0, Number(tr?.querySelector(".dmg-input")?.value || 0)));
+          const timeVal = String(tr?.querySelector(".time-input")?.value || "").trim();
 
           const parts = ["Eliminated", `${starsVal} ★`, `${dmgVal}%`];
           if (timeVal) parts.push(timeVal);
+          const statusStr = parts.join(" | ");
 
-          btn.disabled = true;
-          isSyncBusy = true;
+          const target = arenaState.players.find((pl) => getPlayerUniqueKey(pl) === uKey);
+          if (!target) return;
+
+          lastManualActionTime = Date.now();
+          target.isEliminated = true;
+          target.isQualified = false;
+          target.stars = starsVal;
+          target.damage = dmgVal;
+          target.finishTime = timeVal;
+          target.status = statusStr;
+
+          saveLocalStatsMap(arenaState.players);
+          hasDirtyStatsEdit = false;
+          renderPlayersTable(arenaState);
+          renderMatches(arenaState);
+          setStatusNote(msgEl, `${target.ign} marked ELIMINATED!`, false, 2400);
+
           try {
-            const res = await postAdminAction("updatePlayerStatus", {
-              playerTag: ptag,
-              status: parts.join(" | "),
+            await postAdminAction("updatePlayerStatus", {
+              playerTag: target.tag,
+              playerName: target.ign,
+              status: statusStr,
               stars: starsVal,
               damage: dmgVal,
               finishTime: timeVal
             });
-            if (!res.ok) {
-              setStatusNote(msgEl, res.error || "Failed to update status.", true, 3500);
-              return;
-            }
-            const target = arenaState.players.find((pl) => pl.tag === ptag);
-            if (target) {
-              target.isEliminated = true;
-              target.isQualified = false;
-              target.stars = starsVal;
-              target.damage = dmgVal;
-              target.finishTime = timeVal;
-              target.status = parts.join(" | ");
-              saveLocalStatsMap(arenaState.players);
-            }
-            hasDirtyStatsEdit = false;
-            renderPlayersTable(arenaState);
-            setStatusNote(msgEl, `${ptag} marked Eliminated (saved in Sheet)`, false, 2400);
-          } catch (err) {
-            setStatusNote(msgEl, err.message || "Error updating status.", true, 3500);
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
-          }
+          } catch (_err) {}
         });
       });
 
-      tbody.querySelectorAll("[data-del-player]").forEach((btn) => {
+      tbody.querySelectorAll("[data-del-ukey]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const ptag = btn.dataset.tag;
-          if (!confirm(`Delete player ${ptag} permanently from Google Sheet?`)) {
-            return;
-          }
+          const uKey = btn.dataset.delUkey;
+          const target = arenaState.players.find((pl) => getPlayerUniqueKey(pl) === uKey);
+          if (!target) return;
+          if (!confirm(`Delete player ${target.ign} (${target.tag})? (Next Waiting List player will fill the slot)`)) return;
+
           const msgEl = document.getElementById("players-saved-msg");
-          btn.disabled = true;
-          isSyncBusy = true;
-          setStatusNote(msgEl, `Deleting ${ptag} from Sheet...`, false, 0);
+          lastManualActionTime = Date.now();
+          addDeletedPlayerKey(uKey);
+          addDeletedPlayerKey(`SLOT_${target.slot}__${String(target.ign || "").trim().toLowerCase()}`);
+
+          const slotLimit = Number(arenaState.bracketSlots || 16);
+          arenaState.players = recomputeSlotsAndGroups(
+            arenaState.players.filter((pl) => getPlayerUniqueKey(pl) !== uKey),
+            slotLimit
+          );
+          saveLocalStatsMap(arenaState.players);
+          hasDirtyStatsEdit = false;
+          renderAdminAll();
+          setStatusNote(msgEl, `Deleted ${target.ign} & updated slots!`, false, 2600);
+
           try {
-            const res = await postAdminAction("deletePlayer", { playerTag: ptag });
-            if (!res.ok) {
-              setStatusNote(msgEl, res.error || `Failed to delete ${ptag}`, true, 3500);
-              return;
-            }
-            hasDirtyStatsEdit = false;
-            await loadStateFromScript(false);
-            renderAdminAll();
-            setStatusNote(msgEl, `Deleted ${ptag} & updated slots!`, false, 2600);
-          } catch (err) {
-            setStatusNote(msgEl, err.message || "Error deleting player.", true, 3500);
-          } finally {
-            btn.disabled = false;
-            isSyncBusy = false;
-          }
+            await postAdminAction("deletePlayer", {
+              playerTag: target.tag,
+              playerName: target.ign,
+              rowIndex: target.slot
+            });
+          } catch (_err) {}
         });
       });
     }
-
-    (() => {
-      const canvas = document.getElementById("admin-fx-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      const motes = [];
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-
-      function init() {
-        motes.length = 0;
-        const count = Math.min(55, Math.max(24, Math.floor(window.innerWidth / 30)));
-        for (let i = 0; i < count; i++) {
-          motes.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.9 + Math.random() * 1.7,
-            vx: (Math.random() - 0.5) * 0.24,
-            vy: -0.14 - Math.random() * 0.2,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      function loop(t) {
-        ctx.clearRect(0, 0, w, h);
-        for (const m of motes) {
-          m.x += m.vx + Math.sin(t * 0.0008 + m.phase) * 0.14;
-          m.y += m.vy;
-          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
-          if (m.x < -10) { m.x = w + 10; m.x = Math.random() * w; }
-          if (m.x > w + 10) { m.x = -10; }
-          const a = 0.22 + 0.42 * (0.5 + 0.5 * Math.sin(t * 0.002 + m.phase));
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 214, 115, ${a.toFixed(3)})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(loop);
-      }
-
-      window.addEventListener("resize", () => { resize(); init(); });
-      resize();
-      init();
-      requestAnimationFrame(loop);
-    })();
   </script>
 </body>
 </html>

@@ -5,73 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Official Rules — MLYS Elite Series Season 1</title>
   <style>
-    /* Normalize box sizing across all elements */
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    /* Smooth entrance animation when loading page */
     @keyframes pageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Golden light shimmer across heading */
     @keyframes goldTextShimmer {
-      0% {
-        background-position: -200% center;
-      }
-      100% {
-        background-position: 200% center;
-      }
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
     }
 
-    /* Arrow motion on back button */
     @keyframes arrowNudge {
-      0%, 100% {
-        transform: translateX(0);
-      }
-      50% {
-        transform: translateX(-4px);
-      }
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-4px); }
     }
 
-    /* Smooth scrolling to anchor links */
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
-    /* Main page style with background image */
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: 'Segoe UI', Arial, sans-serif;
       background:
-        linear-gradient(180deg, rgba(6, 5, 4, 0.52) 0%, rgba(6, 5, 4, 0.72) 100%),
+        linear-gradient(180deg, rgba(6, 5, 4, 0.55) 0%, rgba(6, 5, 4, 0.78) 100%),
         url("./rules-bg.jpg") center center / cover no-repeat fixed;
       color: #f4f4f6;
       padding: 22px 16px 60px;
       overflow-x: hidden;
-      animation: pageEnter 0.4s ease-out forwards;
+      animation: pageEnter 0.3s ease-out forwards;
     }
 
-    /* Canvas for floating embers on screen */
-    #rules-embers {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Main container for rules page */
     .rules-wrap {
       position: relative;
       z-index: 2;
@@ -79,7 +44,6 @@
       margin: 0 auto;
     }
 
-    /* Top navigation bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -89,7 +53,6 @@
       flex-wrap: wrap;
     }
 
-    /* Button returning to home page */
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -102,8 +65,6 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.6px;
-      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .back-btn svg {
@@ -112,16 +73,9 @@
       stroke: currentColor;
       stroke-width: 2.5;
       fill: none;
-      flex-shrink: 0;
       animation: arrowNudge 1.8s ease-in-out infinite;
     }
 
-    .back-btn:hover {
-      background: rgba(255, 212, 59, 0.2);
-      border-color: #ffe566;
-    }
-
-    /* Season badge */
     .brand-tag {
       padding: 6px 14px;
       border-radius: 999px;
@@ -134,7 +88,6 @@
       text-transform: uppercase;
     }
 
-    /* Main header for tournament rules */
     .rules-header {
       text-align: center;
       margin-bottom: 26px;
@@ -147,7 +100,6 @@
       color: #f4ecdc;
       text-transform: uppercase;
       margin-bottom: 6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
     .rules-header h1 {
@@ -168,10 +120,8 @@
       margin: 8px 0 0;
       color: #ebe4d7;
       font-size: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
-    /* Key tournament summary grid */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
@@ -182,15 +132,9 @@
     .quick-box {
       padding: 15px 12px;
       border-radius: 12px;
-      background: rgba(16, 13, 9, 0.84);
+      background: rgba(16, 13, 9, 0.86);
       border: 1px solid rgba(255, 204, 51, 0.4);
       text-align: center;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .quick-box:hover {
-      transform: translateY(-3px);
-      border-color: #ffd43b;
     }
 
     .quick-box span {
@@ -209,7 +153,6 @@
       line-height: 1.3;
     }
 
-    /* Champion rewards and Town Hall event notices */
     .highlight-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -220,7 +163,7 @@
     .strip-card {
       padding: 17px 20px;
       border-radius: 12px;
-      background: rgba(16, 13, 9, 0.85);
+      background: rgba(16, 13, 9, 0.88);
       border-left: 4px solid #ffd43b;
       border-top: 1px solid rgba(255, 204, 51, 0.3);
       border-right: 1px solid rgba(255, 204, 51, 0.3);
@@ -242,7 +185,6 @@
       line-height: 1.55;
     }
 
-    /* Controls to expand or collapse all rule sections */
     .toolbar-actions {
       display: flex;
       justify-content: flex-end;
@@ -260,26 +202,14 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    .mini-btn:hover {
-      background: rgba(255, 204, 51, 0.2);
-      border-color: #ffd43b;
-    }
-
-    /* Accordion container for each rule section */
     .rule-section {
       margin-bottom: 13px;
       border-radius: 12px;
-      background: rgba(15, 12, 9, 0.85);
+      background: rgba(15, 12, 9, 0.88);
       border: 1px solid rgba(255, 204, 51, 0.36);
       overflow: hidden;
-      transition: border-color 0.18s ease;
-    }
-
-    .rule-section:hover {
-      border-color: rgba(255, 212, 59, 0.72);
     }
 
     .rule-section summary {
@@ -293,13 +223,9 @@
       font-weight: 800;
       font-size: 15px;
       color: #ffd84d;
-      letter-spacing: 0.7px;
-      user-select: none;
     }
 
-    .rule-section summary::-webkit-details-marker {
-      display: none;
-    }
+    .rule-section summary::-webkit-details-marker { display: none; }
 
     .sec-num {
       display: inline-block;
@@ -312,15 +238,8 @@
       font-weight: 900;
     }
 
-    .chevron {
-      color: #ffd43b;
-      font-size: 14px;
-      transition: transform 0.2s ease;
-    }
-
-    .rule-section[open] .chevron {
-      transform: rotate(180deg);
-    }
+    .chevron { color: #ffd43b; font-size: 14px; transition: transform 0.2s ease; }
+    .rule-section[open] .chevron { transform: rotate(180deg); }
 
     .rule-body {
       padding: 8px 22px 22px;
@@ -330,46 +249,19 @@
       line-height: 1.65;
     }
 
-    .rule-item {
-      margin-top: 12px;
-    }
+    .rule-item { margin-top: 12px; }
+    .rule-item strong { color: #ffe270; }
 
-    .rule-item strong {
-      color: #ffe270;
-    }
+    .stage-table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255, 204, 51, 0.2); }
+    th { color: #ffd43b; background: rgba(255, 204, 51, 0.12); text-transform: uppercase; font-size: 12px; }
 
-    /* Tournament stages table */
-    .stage-table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 204, 51, 0.2);
-    }
-
-    th {
-      color: #ffd43b;
-      background: rgba(255, 204, 51, 0.12);
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    /* Bottom footer notice */
     .rules-footer {
       margin-top: 28px;
       padding: 14px 18px;
       border-radius: 10px;
-      background: rgba(12, 10, 8, 0.84);
+      background: rgba(12, 10, 8, 0.88);
       border: 1px solid rgba(255, 204, 51, 0.25);
       text-align: center;
       font-size: 12.5px;
@@ -379,11 +271,7 @@
   </style>
 </head>
 <body>
-  <!-- Canvas for floating embers animation -->
-  <canvas id="rules-embers"></canvas>
-
   <div class="rules-wrap">
-    <!-- Home button and season tag -->
     <div class="top-bar">
       <a href="./index.html" class="back-btn">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -394,14 +282,12 @@
       <span class="brand-tag" id="rules-brand-tag">MLYS Elite Series &bull; Season 1</span>
     </div>
 
-    <!-- Main title for tournament rules -->
     <header class="rules-header">
       <div class="presents-line" id="rules-presents-line">MALAYALEES ESPORTS &bull; #GROWWITHMLYS</div>
       <h1>OFFICIAL TOURNAMENT RULES</h1>
       <p id="rules-subtitle">1v1 Knockout (16 Players) &bull; Town Hall TH19 - TH15 &bull; Stream 7:30 PM IST / Match 8:00 PM IST</p>
     </header>
 
-    <!-- Key tournament details -->
     <section class="quick-grid">
       <div class="quick-box">
         <span>FORMAT</span>
@@ -425,7 +311,6 @@
       </div>
     </section>
 
-    <!-- Champion rewards and Town Hall / tie-breaker notices -->
     <section class="highlight-strip">
       <div class="strip-card">
         <h3>CHAMPION REWARDS</h3>
@@ -437,28 +322,24 @@
       </div>
     </section>
 
-    <!-- Control buttons to expand or collapse all sections -->
     <div class="toolbar-actions">
       <button type="button" class="mini-btn" id="expand-all-btn">Expand All Rules</button>
       <button type="button" class="mini-btn" id="collapse-all-btn">Collapse All</button>
     </div>
 
-    <!-- Live entry process and schedule -->
     <details id="entry-process" class="rule-section" open>
       <summary>
-        <span><span class="sec-num">01</span> LIVE ENTRY PROCESS &amp; TOURNAMENT SCHEDULE</span>
+        <span><span class="sec-num">01</span> ADMIN UPDATED RULES &amp; LIVE ENTRY PROCESS</span>
         <span class="chevron">&#9660;</span>
       </summary>
       <div class="rule-body" id="sec-01-body">
-        <div class="rule-item"><strong>1.1 Online Registration:</strong> Players register with Player Name and Player Tag.</div>
-        <div class="rule-item"><strong>1.2 Live Stream &amp; Match Kickoff:</strong> Live stream begins at <strong>7:30 PM IST</strong> and matches kick off at <strong>8:00 PM IST</strong> across 4 knockout stages.</div>
+        <div class="rule-item"><strong>1.1 Online Registration:</strong> Players register with Player Name, Player Tag, Clan Name, and Town Hall.</div>
+        <div class="rule-item"><strong>1.2 Live Stream &amp; Match Kickoff:</strong> Live stream begins at <strong>7:30 PM IST</strong> and matches kick off at <strong>8:00 PM IST</strong>.</div>
         <div class="rule-item"><strong>1.3 Live Clan Joining Window (7:30 PM – 8:00 PM):</strong> Join the tournament clan promptly once the Clan ID is shared and stay ready in the lobby.</div>
         <div class="rule-item"><strong>1.4 One Player, One Account Policy:</strong> Compete only on your eligible Town Hall account set by the admin. Account sharing is prohibited.</div>
-        <div class="rule-item"><strong>1.5 Match Updates:</strong> Follow <strong>Malayalees Esports</strong> (<strong>#GROWWITHMLYS</strong>) announcements for match calls and bracket updates.</div>
       </div>
     </details>
 
-    <!-- 5-minute attendance and waiting list policy -->
     <details class="rule-section">
       <summary>
         <span><span class="sec-num">02</span> MANDATORY 5-MINUTE ATTENDANCE &amp; WAITING LIST POLICY</span>
@@ -466,13 +347,12 @@
       </summary>
       <div class="rule-body">
         <div class="rule-item"><strong>2.1 5-Minute Admin Call Timer:</strong> Players called for a match have a strict <strong>5-minute</strong> attendance window.</div>
-        <div class="rule-item"><strong>2.2 Immediate Removal &amp; Replacement:</strong> Missing the 5-minute window forfeits the match slot to a standby replacement.</div>
+        <div class="rule-item"><strong>2.2 Immediate Removal &amp; Replacement:</strong> Missing the 5-minute window forfeits the match slot to the next Waiting List player.</div>
         <div class="rule-item"><strong>2.3 Mandatory Stay-Online Rule:</strong> Stay online and inside the clan until your match or round is completed.</div>
         <div class="rule-item"><strong>2.4 Double No-Show Rule:</strong> If neither player reports within 5 minutes, both players are eliminated.</div>
       </div>
     </details>
 
-    <!-- One-day match rules and base regulations -->
     <details class="rule-section">
       <summary>
         <span><span class="sec-num">03</span> ONE-DAY MATCH RULES, CLAN SETUP &amp; BASE REGULATIONS</span>
@@ -482,19 +362,10 @@
         <div class="rule-item"><strong>3.1 Challenge Posting Authority:</strong> Post and accept Friendly Challenges only when instructed by tournament leadership.</div>
         <div class="rule-item"><strong>3.2 eSports Mode Only:</strong> All 1v1 knockout matches must be played in <strong>eSports mode</strong>.</div>
         <div class="rule-item"><strong>3.3 Eligible Town Hall:</strong> Only accounts matching the admin-configured Town Hall level are eligible.</div>
-        <div class="rule-item"><strong>3.4 Respectful Conduct:</strong> Maintain respectful chat and sportsmanship at all times.</div>
-        <div class="rule-item"><strong>3.5 Scouting &amp; Start Signal:</strong> Attack only after the admin/host gives the start signal.</div>
-        <div class="rule-item"><strong>3.6 No Delay:</strong> Start your attack promptly once cleared.</div>
-        <div class="rule-item"><strong>3.7 Stream &amp; Clan Presence:</strong> Stay active in clan chat and on stream throughout the session.</div>
-        <div class="rule-item"><strong>3.8 Turn-by-Turn Sequence:</strong> Complete both 1v1 attacks in sequence without interruption.</div>
-        <div class="rule-item"><strong>3.9 Mandatory Clearance:</strong> Unauthorized attacks before clearance may be voided.</div>
-        <div class="rule-item"><strong>3.10 Base Lock:</strong> Do not switch or modify your base layout mid-match.</div>
-        <div class="rule-item"><strong>3.11 Wrong Base Penalty:</strong> Attacking the wrong base or wrong player is penalized per match ruling.</div>
-        <div class="rule-item"><strong>3.12 Readiness:</strong> Keep troops, spells, heroes, and clan castle ready before kickoff at <strong>8:00 PM IST</strong>.</div>
+        <div class="rule-item"><strong>3.4 Base Lock &amp; Readiness:</strong> Do not switch base layouts mid-match. Keep troops, spells, heroes, and clan castle ready before kickoff.</div>
       </div>
     </details>
 
-    <!-- Tournament stages and match decision criteria -->
     <details class="rule-section">
       <summary>
         <span><span class="sec-num">04</span> TOURNAMENT STAGES &amp; MATCH DECISION CRITERIA</span>
@@ -510,36 +381,19 @@
                 <th>Outcome</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Round of 16</strong></td>
-                <td>1v1 Knockout</td>
-                <td>Winners advance to Quarter-Finals</td>
-              </tr>
-              <tr>
-                <td><strong>Quarter-Finals</strong></td>
-                <td>1v1 Knockout</td>
-                <td>Winners advance to Semi-Finals</td>
-              </tr>
-              <tr>
-                <td><strong>Semi-Finals</strong></td>
-                <td>1v1 Knockout</td>
-                <td>Winners advance to Grand Final</td>
-              </tr>
-              <tr>
-                <td><strong>Grand Final</strong></td>
-                <td>1v1 Knockout</td>
-                <td>Champion wins Gold Pass &amp; Official Certificate</td>
-              </tr>
+            <tbody id="rules-stages-tbody">
+              <tr><td><strong>Round of 32 / 16</strong></td><td>1v1 Knockout</td><td>Winners advance to Quarter-Finals</td></tr>
+              <tr><td><strong>Quarter-Finals</strong></td><td>1v1 Knockout</td><td>Winners advance to Semi-Finals</td></tr>
+              <tr><td><strong>Semi-Finals</strong></td><td>1v1 Knockout</td><td>Winners advance to Grand Final</td></tr>
+              <tr><td><strong>Grand Final</strong></td><td>1v1 Knockout</td><td>Champion wins Gold Pass &amp; Official Certificate</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="rule-item"><strong>4.1 Primary Result:</strong> Higher stars / cleaner attack wins the 1v1 round.</div>
+        <div class="rule-item"><strong>4.1 Primary Result:</strong> Higher stars wins the 1v1 round.</div>
         <div class="rule-item"><strong>4.2 Tie-Breaker Rule:</strong> <strong>Higher destruction % or faster time / friendly rematch</strong> resolves tied matches.</div>
       </div>
     </details>
 
-    <!-- Fair play, penalties, and admin authority -->
     <details class="rule-section">
       <summary>
         <span><span class="sec-num">05</span> FAIR PLAY, PENALTIES &amp; ADMIN AUTHORITY</span>
@@ -552,31 +406,22 @@
       </div>
     </details>
 
-    <!-- Final notice -->
     <footer class="rules-footer" id="rules-footer">
       MLYS Elite Series - Season 1 &bull; Malayalees Esports &bull; #GROWWITHMLYS
     </footer>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx82TQBj1uZOQA8fc-2sq8uFBIjPaUegcB71D7BZG0TWHqQw1O1-r826CKGeltoMdc5Fg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjE2R43m7OzmsJoYaNTKP7HaHd0q-1LO8k8FA6m7JutEyViSfnVHvBKXrUkTiADa48PQ/exec";
     const LOCAL_CONFIG_KEY = "mlys_tournament_config_v1";
 
     const ruleSections = Array.from(document.querySelectorAll(".rule-section"));
-    const expandBtn = document.getElementById("expand-all-btn");
-    const collapseBtn = document.getElementById("collapse-all-btn");
-
-    if (expandBtn) {
-      expandBtn.addEventListener("click", () => {
-        ruleSections.forEach((sec) => { sec.open = true; });
-      });
-    }
-
-    if (collapseBtn) {
-      collapseBtn.addEventListener("click", () => {
-        ruleSections.forEach((sec) => { sec.open = false; });
-      });
-    }
+    document.getElementById("expand-all-btn")?.addEventListener("click", () => {
+      ruleSections.forEach((sec) => { sec.open = true; });
+    });
+    document.getElementById("collapse-all-btn")?.addEventListener("click", () => {
+      ruleSections.forEach((sec) => { sec.open = false; });
+    });
 
     function readLocalRulesConfig() {
       try {
@@ -590,29 +435,24 @@
     function applyRulesConfig(cfg) {
       if (!cfg) return;
 
-      const formatText = String(cfg.format || "1v1 Knockout (16 Players)").trim();
+      const slots = Number(cfg.bracketSlots || 16);
+      const formatText = String(cfg.format || `1v1 Knockout (${slots} Players)`).trim();
       const thText = String(cfg.thRange || "TH19 - TH15").trim();
       const streamText = String(cfg.streamTime || "7:30 PM IST").trim();
       const matchText = String(cfg.matchTime || "8:00 PM IST").trim();
       const attText = String(cfg.attendanceLabel || `${cfg.attendanceMinutes || 5}-Min Attendance`).trim();
       const modeText = String(cfg.matchMode || "eSports Mode Only").trim();
       const rewardsText = String(cfg.rewardsText || "Gold Pass + Official Certificate for the MLYS Elite Series - Season 1 Champion.").trim();
-      const tieBreakerText = String(cfg.tieBreakerText || `Eligible Town Halls: ${thText}. Tie-breaker: ${cfg.tieBreaker || "higher destruction % or faster time / friendly rematch."}`).trim();
+      const tieBreakerText = String(cfg.tieBreakerText || `Eligible Town Halls: ${thText}. Tie-breaker: higher destruction % or faster time / friendly rematch.`).trim();
 
       const seriesName = String(cfg.homeTitleText || cfg.series || "MLYS Elite Series - Season 1").trim();
       const brandTagEl = document.getElementById("rules-brand-tag");
       if (brandTagEl) brandTagEl.textContent = seriesName;
 
-      if (cfg.brand && cfg.hashtag) {
-        document.getElementById("rules-presents-line").textContent = `${String(cfg.brand).toUpperCase()} • #${String(cfg.hashtag).toUpperCase()}`;
-        document.getElementById("rules-footer").textContent = `${seriesName} • ${cfg.brand} • #${cfg.hashtag}`;
-      } else {
-        document.getElementById("rules-footer").textContent = `${seriesName} • Malayalees Esports • #GROWWITHMLYS`;
-      }
-
+      document.getElementById("rules-footer").textContent = `${seriesName} • Malayalees Esports • #GROWWITHMLYS`;
       document.getElementById("rules-subtitle").textContent =
-        `${formatText} • Town Hall ${thText} • Stream ${streamText} / Match ${matchText}`;
-      document.getElementById("q-format").textContent = formatText;
+        `${formatText} (${slots} Slots) • Town Hall ${thText} • Stream ${streamText} / Match ${matchText}`;
+      document.getElementById("q-format").textContent = `${formatText} (${slots} Slots)`;
       document.getElementById("q-schedule").textContent = `${streamText} • ${matchText}`;
       document.getElementById("q-attendance").textContent = attText;
       document.getElementById("q-mode").textContent = modeText;
@@ -644,25 +484,12 @@
         const localUpdatedAt = Number(latestLocal._updatedAt || 0);
         const sheetUpdatedAt = Number(sheetCfg._updatedAt || 0);
 
-        if (localUpdatedAt > 0 && localUpdatedAt > sheetUpdatedAt) {
+        if (localUpdatedAt > 0 && localUpdatedAt >= sheetUpdatedAt) {
           applyRulesConfig(latestLocal);
         } else {
-          const merged = Object.assign({}, sheetCfg, {
-            format: sheetCfg.format ?? latestLocal.format,
-            thRange: sheetCfg.thRange ?? latestLocal.thRange,
-            streamTime: sheetCfg.streamTime ?? latestLocal.streamTime,
-            matchTime: sheetCfg.matchTime ?? latestLocal.matchTime,
-            attendanceLabel: sheetCfg.attendanceLabel ?? latestLocal.attendanceLabel,
-            matchMode: sheetCfg.matchMode ?? latestLocal.matchMode,
-            rewardsText: sheetCfg.rewardsText ?? latestLocal.rewardsText,
-            tieBreakerText: sheetCfg.tieBreakerText ?? latestLocal.tieBreakerText,
-            rulesText: sheetCfg.rulesText ?? latestLocal.rulesText,
-            homeTitleText: sheetCfg.homeTitleText ?? latestLocal.homeTitleText
-          });
+          const merged = Object.assign({}, latestLocal, sheetCfg);
           applyRulesConfig(merged);
-          try {
-            localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(merged));
-          } catch (_e) {}
+          try { localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(merged)); } catch (_e) {}
         }
       } catch (_err) {}
     }
@@ -671,66 +498,6 @@
       const localCfg = readLocalRulesConfig();
       if (localCfg) applyRulesConfig(localCfg);
     });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncRulesMeta();
-    });
-
-    window.addEventListener("focus", () => {
-      const localCfg = readLocalRulesConfig();
-      if (localCfg) applyRulesConfig(localCfg);
-    });
-
-    // Animation for floating golden embers in background
-    (() => {
-      const canvas = document.getElementById("rules-embers");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      const embers = [];
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-
-      function init() {
-        embers.length = 0;
-        const count = Math.min(48, Math.max(20, Math.floor(window.innerWidth / 34)));
-        for (let i = 0; i < count; i++) {
-          embers.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.9 + Math.random() * 1.8,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: -0.22 - Math.random() * 0.35,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      function loop(t) {
-        ctx.clearRect(0, 0, w, h);
-        for (const e of embers) {
-          e.x += e.vx + Math.sin(t * 0.001 + e.phase) * 0.16;
-          e.y += e.vy;
-          if (e.y < -10) { e.y = h + 10; e.x = Math.random() * w; }
-          if (e.x < -10) e.x = w + 10;
-          if (e.x > w + 10) e.x = -10;
-          const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.0025 + e.phase));
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 198, 70, ${alpha.toFixed(3)})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(loop);
-      }
-
-      window.addEventListener("resize", () => { resize(); init(); });
-      resize();
-      init();
-      requestAnimationFrame(loop);
-    })();
 
     syncRulesMeta();
   </script>
